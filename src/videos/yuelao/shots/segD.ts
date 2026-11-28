@@ -104,9 +104,12 @@ export const SEG: Segment = {
       return [hangR.clone().lerp(H(-0.05 + 0.012 * Math.cos(a), 0.7 + 0.014 * Math.sin(a), 0.33), e), hangL.clone().lerp(H(0.05 - 0.012 * Math.cos(a), 0.7 - 0.014 * Math.sin(a), 0.33), e)];
     };
     /** both hands thrown up beside his head (alarm), staged for her lens so they never cross his face */
+    // (v9: they go up from where the wringing left them, not from his sides, and up in FRONT of him on an arc: the
+    // straight way from the wring to beside his head passed through his shoulder, and his elbow flipped over on the way)
     const flailH = (k: number): [THREE.Vector3, THREE.Vector3] => {
-      const e = smooth(k), sh = 0.02 * Math.sin(f * 1.6);
-      return [hangR.clone().lerp(VERBS.staged(w, at, -0.27, 1.0 + sh, 0.06), e), hangL.clone().lerp(VERBS.staged(w, at, 0.27, 1.0 - sh, 0.06), e)];   // (0.27: at 0.3 his left sleeve brushed her cloud)
+      const e = smooth(k), sh = 0.012 * Math.sin(f * 0.3), from = worryK > 0.001 ? wringH(worryK) : [hangR, hangL];
+      const fwd = H(0, 0, 0.16 * Math.sin(Math.PI * e)).sub(H(0, 0, 0));
+      return [from[0].clone().lerp(VERBS.staged(w, at, -0.27, 1.0 + sh, 0.06), e).add(fwd), from[1].clone().lerp(VERBS.staged(w, at, 0.27, 1.0 - sh, 0.06), e).add(fwd)];   // (0.27: at 0.3 his left sleeve brushed her cloud)
     };
     // v8 (the owner at 1:41: "Clipping, please fix"): he held the slip by its top edge with his hand up beside his face,
     // and the paper hung down THROUGH the wide sleeve's cuff. Now it STANDS in his fist, held by its foot (the fist covers
@@ -157,7 +160,7 @@ export const SEG: Segment = {
     const bob = 0.012 * Math.sin(f * 0.11), mAt = SMOKE.clone().add(V(0.076, FEET + bob, 0.026));   // (8 cm further from him than the burner's axis: his sleeves clear her cloud)
     const mFace = faceTo(SMOKE, BURN) * 0.6 + faceTo(SMOKE, camP) * 0.4;
     if (seen) {
-      const down = ky(f, [[notUp + 4, 0], [notUp + 12, 1]]), pray = 0.5 + 0.5 * Math.sin(f * 0.21), beg = Math.sin(f * 0.85), bow = Math.max(down, 0.3 * pray * (f < d03 - 4 ? 1 : 0.3));
+      const down = ky(f, [[notUp + 4, 0], [notUp + 12, 1]]), pray = 0.5 + 0.5 * Math.sin(f * 0.21), beg = Math.sin(f * 0.36), bow = Math.max(down, 0.3 * pray * (f < d03 - 4 ? 1 : 0.3));
       const mh = (dx: number, y: number, z: number) => rel(mAt, mFace, dx * MS, y * MS, z * MS);
       // (the palms meet below her chin, in front of her chest; bowed, they rest on the cloud's front rim)
       const palm = (side: number) => mh(0.028 * side, 0.84 + 0.05 * beg * (1 - down) - 0.08 * bow * (1 - down) - 0.18 * down, 0.22 + 0.03 * bow * (1 - down) + 0.14 * down);
@@ -196,7 +199,12 @@ export const SEG: Segment = {
       w.prop("slip").put(two.lerp(one, oneK).add(V(Math.sin(facing), 0, Math.cos(facing)).multiplyScalar(0.035 - 0.075 * oneK)), { yaw: facing, pitch: -0.15 * (1 - oneK) - 0.04 * oneK, scale: tuck });
     }
     // the spool: out of his robe, shown, thrown underhand at her lens, its thread paying out behind it from his fingers
-    if (f >= d05 + 2 && f < thrown) inHand(w, "spool", r, 0, { dy: -0.03, yaw: facing });
+    // (v9: his sleeves now reach his hands, the owner's note at 0:10; the spool sits 4.5 cm on past the fist along the
+    // forearm, out of the cuff: at the fist its upper rim went up inside the sleeve)
+    if (f >= d05 + 2 && f < thrown) {
+      const fist = r.handWorld(0), fore = fist.clone().sub(r.elbowWorld(0)).normalize();
+      w.prop("spool").put(fist.addScaledVector(fore, 0.045).add(V(0, -0.03, 0)), { yaw: facing });
+    }
     else if (f >= thrown) {
       const u = Math.min(1, (f - thrown) / (land - thrown)), from = r.handWorld(0), p = from.clone().lerp(lensPt, u); p.y += 0.16 * 4 * u * (1 - u);
       w.prop("spool").put(p, { yaw: facing + 7 * u, pitch: 1.3 + 9 * u });

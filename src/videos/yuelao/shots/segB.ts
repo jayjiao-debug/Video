@@ -89,7 +89,7 @@ export const SEG: Segment = {
     const snapK = ky(f, [[cut - 1, 0], [cut + 3, 1], [cut + 14, 0.55]]);
     const pointK = ky(f, [[short - 9, 0], [short - 1, 1], [tonight + 6, 1], [tonight + 16, 0]]);
     const chest = (dx: number, dy = 0, dz = 0) => rel(AT, 0, dx, 0.8 + dy, 0.33 + dz);
-    const hx = 0.105 - 0.08 * smooth(tieK) + 0.03 * (f >= TIED ? 1 : 0) * (1 - smooth(tieK)) + 0.05 * snapK, wind = tieK > 0.5 ? (f - tied) * 0.9 : 0;
+    const hx = 0.105 - 0.08 * smooth(tieK) + 0.03 * (f >= TIED ? 1 : 0) * (1 - smooth(tieK)) + 0.05 * snapK, wind = tieK > 0.5 ? (f - tied) * 0.42 : 0;
     const rest = (sg: number) => rel(AT, 0, sg * 0.1, OFFICE.book.top + 0.032, 0.35);   // where his hands lie: on the book, not in it
     const hands = knotK > 0.02 ? [rest(-1).lerp(chest(-hx, 0.012 * Math.sin(wind) * tieK + 0.02 * snapK, 0.012 * Math.cos(wind) * tieK), smooth(knotK)), rest(1).lerp(chest(hx, -0.012 * Math.sin(wind) * tieK + 0.02 * snapK, -0.012 * Math.cos(wind) * tieK), smooth(knotK))] as [ReturnType<typeof V>, ReturnType<typeof V>]
       : proudK > 0.02 ? (() => { const s = stroke(AT, 0, f, proudK); return s ? [s[0]!.add(V(0, -0.02, 0.07)), null] as [ReturnType<typeof V>, null] : undefined; })()

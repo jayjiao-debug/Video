@@ -146,12 +146,12 @@ export const turnTo = (a: number, b: number, k: number) => { let d = (b - a) % (
 // point sits on which px of the 1080 x 1920 frame; her hand's breathing goes on top (mood, amp, walk).
 import { lensCam, handheld } from "../cam";
 import type { LensKey, HandO } from "../../../kit/day/cam";
-export type ShotKey = { f: number; pos: readonly number[] | ((f: number) => readonly number[]); at: readonly number[] | THREE.Vector3 | ((f: number) => THREE.Vector3 | readonly number[]); sx: number; sy: number; fov: number; roll?: number };
+export type ShotKey = { f: number; pos: readonly number[] | ((f: number) => readonly number[]); at: readonly number[] | THREE.Vector3 | ((f: number) => THREE.Vector3 | readonly number[]); sx: number; sy: number; fov: number; roll?: number; ease?: (t: number) => number };
 export const shotCam = (place: Place, f: number, keys: ShotKey[], o: HandO = {}) => {
   const off = ISLAND[place];
   const pt = (p: readonly number[] | THREE.Vector3, local: boolean): [number, number, number] => p instanceof THREE.Vector3 ? [p.x, p.y, p.z] : [p[0] + (local ? off : 0), p[1], p[2]];
   const ks: LensKey[] = keys.map((k) => ({
-    f: k.f, sx: k.sx, sy: k.sy, fov: k.fov, roll: k.roll,
+    f: k.f, sx: k.sx, sy: k.sy, fov: k.fov, roll: k.roll, ease: k.ease,
     pos: typeof k.pos === "function" ? (g: number) => pt((k.pos as (f: number) => readonly number[])(g), true) : pt(k.pos, true),
     at: typeof k.at === "function" ? (g: number) => pt((k.at as (f: number) => THREE.Vector3 | readonly number[])(g), true) : pt(k.at, true),
   }));

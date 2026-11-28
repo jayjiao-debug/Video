@@ -14,14 +14,15 @@
 //   一个时辰    him small on the step, the rider lingering above  the WIDE again                          back: the speaker changes
 //   完了        him and the knot he drops                         medium (slow push, 3 s)                 the thought lands
 //   the moon    the moon over the podium roof                     the sky                                 she looks at the night's clock: the join to H
+//               (v9: an even tilt up, held; scene H opens on the same frame of the moon, 40 minutes later, and tilts
+//               back down to him: the owner at 2:44, "the transition back is not coherent")
 import * as THREE from "three";
 import { seg, type Segment } from "../story";
 import { zoomBy } from "../cam";
 import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, win, shotCam, through, turnTo, kick, VERBS, type ShotKey, hit } from "./kit";
 import { act, YL, XM, QS, type MoodKey } from "./act";
 import { lensThreads, mittenCover } from "./fx";
-import { CAMN, STAND_AT, stepSeat, STEP, DOOR_HER, DOOR_RIDER, WAY_OUT, LIFT_OUT, RIDER_UP, COIL_AT, oldLine, cushion } from "./night";
-import { MOON_LOCAL } from "../sets/street";
+import { CAMN, STAND_AT, stepSeat, STEP, DOOR_HER, DOOR_RIDER, WAY_OUT, LIFT_OUT, RIDER_UP, COIL_AT, oldLine, cushion, moonPt } from "./night";
 
 const S = seg("G"), HALF = Math.PI / 2;
 /** where he searches (1.5 m from her lens), where his face fills it (0.85 m), where he backs to with the knot */
@@ -58,11 +59,11 @@ export const SEG: Segment = {
     // ---------------------------------------------------------------------------------------------- the camera
     const CLOSE = { pos: CAMN, at: [-0.3, 1.19, 0.9], sx: 540, sy: 890, fov: 56 }, ECU = { pos: CAMN, at: [-0.3, 1.24, 1.55], sx: 540, sy: 815, fov: 56 }, KNOT = { pos: CAMN, at: [-0.3, 1.165, 1.0], sx: 430, sy: 720, fov: 56 };
     const WIDE = { pos: CAMN, at: [0.08, 1.7, -3.2], sx: 690, sy: 561, fov: 46 }, PAIR = { pos: CAMN, at: [0.08, 1.62, -3.2], sx: 540, sy: 700, fov: zoomBy(46, 0.62) };
-    const HIM = { pos: CAMN, at: [-0.85, 0.8, -2.18], sx: 340, sy: 800, fov: 28 }, MOON = { pos: CAMN, at: MOON_LOCAL, sx: 540, sy: 700, fov: 34 };   // (scene H opens with his head on this spot)
+    const HIM = { pos: CAMN, at: [-0.85, 0.8, -2.18], sx: 340, sy: 800, fov: 28 }, MOON = { pos: CAMN, at: moonPt(CAMN, 4.7), sx: 540, sy: 700, fov: 34 };   // (scene H opens on this same frame of the moon: segH MOON_G)
     const keys: ShotKey[] = [
       { f: S.from, ...CLOSE }, { f: creep0, ...CLOSE }, { f: creep1, ...ECU }, { f: back0, ...ECU }, { f: back1, ...KNOT },
       { f: g03 - 7, ...KNOT }, { f: g03 + 9, ...WIDE }, { f: again - 5, ...WIDE }, { f: again, ...PAIR }, { f: x04 + 2, ...PAIR }, { f: g05 + 6, ...WIDE },
-      { f: g05 + 46, ...WIDE }, { f: over + 2, ...HIM }, { f: up0, ...HIM }, { f: S.to - 5, ...MOON }, { f: S.to, ...MOON },
+      { f: g05 + 46, ...WIDE }, { f: over + 2, ...HIM }, { f: up0, ...HIM }, { f: S.to - 8, ...MOON }, { f: S.to, ...MOON },
     ];
     let camera = shotCam("street", f, keys, { mood: "calm", amp: 0.5 });
     for (const on of pulls) camera = kick(camera, f, on + 1, 0.006);   // (v6c: half as hard: at her lens the jolts read as a flicker)
@@ -87,7 +88,7 @@ export const SEG: Segment = {
     const turned = f >= walk0 - 4 && f < arrive + 10, trudging = f >= walk0 && f < arrive, sway = trudging ? Math.sin((f - walk0) * 0.36) * Math.min(1, (f - walk0) / 8, (arrive - f) / 8) : 0;
     // his hands: patting himself down; empty (我的线呢！); at the lens, one at each lower corner of the picture: each pull is
     // a reach in and up, then a jerk down and out; then together round the knot; on his knees
-    const pat = Math.sin(f * 0.85), patR = H(-0.12, 0.8 + 0.07 * pat, 0.2), patL = H(0.12, 0.74 - 0.07 * pat, 0.205), sh = 0.012 * Math.sin(f * 1.5) * (f < x01 + 2 ? 1 : 0);
+    const pat = Math.sin(f * 0.4), patR = H(-0.12, 0.8 + 0.07 * pat, 0.2), patL = H(0.12, 0.74 - 0.07 * pat, 0.205), sh = 0.008 * Math.sin(f * 0.45) * (f < x01 + 2 ? 1 : 0);
     // each pull: that hand goes up and out of the picture on its own side, to the lens (there it is the big soft mitten
     // of the lens overlay, which pinches the strand and takes it off), and comes back with what it pulled
     const awayOf = (i: number) => win(f, pulls[i] - 10, pulls[i] + 9, 5, 5), aR = Math.max(awayOf(1), awayOf(3)), aL = Math.max(awayOf(2), awayOf(0));
@@ -97,7 +98,7 @@ export const SEG: Segment = {
     // beard, and looked at; carried at his side on the trudge; set down on the step beside his hip as he sits, his hand
     // left on it; lifted out once more for a last look (一个时辰 … ) and dropped onto the old thread (COIL_AT) on 完了.
     // It always hangs just under his fist (knotAt). His right hand hangs, then rests on his right knee.
-    const fid = 0.01 * Math.sin(f * 0.55), lapR = SH(-0.13 - fid, 0.45 + 0.005 * Math.sin(f * 0.8), 0.29), lapL = SH(0.13 + fid * 0.6, 0.45 - 0.005 * Math.sin(f * 0.8), 0.29);
+    const fid = 0.01 * Math.sin(f * 0.3), lapR = SH(-0.13 - fid, 0.45 + 0.005 * Math.sin(f * 0.3), 0.29), lapL = SH(0.13 + fid * 0.6, 0.45 - 0.005 * Math.sin(f * 0.3), 0.29);
     const hangR = H(-0.228, 0.59, 0.05), hold = H(0.21, 0.86 + 0.006 * Math.sin(f * 0.4), 0.26), carry = H(0.27, 0.68, 0.1 + 0.03 * sway);
     const onKnot = KNOT_REST.clone().add(V(-0.02, 0.145, 0)), out = COIL_AT.clone().add(V(0.04, 0.42, 0)), shakeK = win(f, tug + 8, drop0 - 2, 4, 4);
     let hands: [THREE.Vector3 | null, THREE.Vector3 | null] | undefined;
@@ -115,7 +116,7 @@ export const SEG: Segment = {
     } else {
       // one last look: he lifts it out at his side, gives it a shake, lets go on 完了, holds the empty hand there while it
       // falls, and it sinks to his knee
-      const shake = V(0.012 * Math.sin(f * 1.6) * shakeK, 0.008 * Math.sin(f * 2.3) * shakeK, 0);
+      const shake = V(0.01 * Math.sin(f * 0.45) * shakeK, 0.006 * Math.sin(f * 0.6) * shakeK, 0);
       hands = [lapR, f < drop0 + 12 ? through(f, [[tug, onKnot], [tug + 10, out]]).add(shake) : through(f, [[drop0 + 12, out], [drop0 + 30, lapL]])];
     }
     const faces: MoodKey[] = [
@@ -150,7 +151,7 @@ export const SEG: Segment = {
     const RH = (dx: number, y: number, z: number) => rel(rAt, rFace, dx, y, z);
     const giveK = ky(f, [[out1 - 8, 0], [out1 + 4, 1], [take + 2, 1], [take + 12, 0]]), shyK = ky(f, [[again + 8, 0], [again + 16, 1], [x04 + 34, 1], [x04 + 44, 0]]), callK = ky(f, [[rtop - 2, 0], [rtop + 6, 1]]) * (1 - giveK);
     const rCarry = RH(0.22, 0.66, 0.06), rHandL = f < take + 2 ? rCarry.clone().lerp(RH(0.17, 0.86, 0.26), callK).lerp(HAND_PT.clone().add(V(0.035, 0, 0.02)), giveK)
-      : HAND_PT.clone().add(V(0.035, 0, 0.02)).lerp(hang(rAt, rFace, 1), smooth((f - take - 2) / 10)).lerp(RH(0.1, 1.1 + 0.012 * Math.sin(f * 0.9), -0.3), shyK);
+      : HAND_PT.clone().add(V(0.035, 0, 0.02)).lerp(hang(rAt, rFace, 1), smooth((f - take - 2) / 10)).lerp(RH(0.1, 1.1 + 0.012 * Math.sin(f * 0.35), -0.3), shyK);
     const rd = act(w, f, QS, {
       at: rAt, facing: rFace, pose: legR.moving ? legR.pose : undefined, hands: going && !legR.moving ? undefined : [null, f >= take + 14 && shyK < 0.01 ? null : rHandL],
       faces: [[S.from, "smile"], [g03 - 3, "beam"], [x03 + 6, "smile"], [again + 9, "shy", "take", 0.5], [x04 + 40, "tender"], [down0 + 6, "smile"]],
@@ -204,7 +205,7 @@ export const SEG: Segment = {
         if (f >= land) knot = KNOT_DROP.clone().add(V(0, 0.016 * Math.max(0, Math.sin(((f - land) / 6) * Math.PI)) * (f < land + 6 ? 1 : 0), 0));
         yaw = 1.5 + 0.25 * Math.max(0, 1 - (f - land) / 8) * (f >= land ? 1 : 0);
       }
-      w.prop("tangle", "his").put(knot, { yaw: yaw + (shakeK ? 0.12 * Math.sin(f * 1.6) * shakeK : 0), scale: sc });
+      w.prop("tangle", "his").put(knot, { yaw: yaw + (shakeK ? 0.1 * Math.sin(f * 0.45) * shakeK : 0), scale: sc });
     }
     // his cloud cushion puffs up on the step as he comes round to sit on it
     cushion(w, smooth((f - (sit0 - 12)) / 10));

@@ -1,17 +1,26 @@
-// SCENE H · 22:40, the same step. THE QUIET SCENE: no effects, no meter, no stamp, one slow move. From the moon we
-// cut to his round white head (the match): forty minutes later she has sat down on the step a little way off, her
-// camera level with him and a little in front, the dim shop window behind his head. She asks about his own thread. He meant to tie one for
-// himself once this busy spell was over; the busy spell has lasted twelve hundred years. File his as 缘分未到 too.
+// SCENE H · 22:40, the same step. THE QUIET SCENE: no effects, no meter, no stamp. The join from G is the moon: scene G
+// tilts up to it at 22:00, scene H opens on the very same frame of it forty minutes later (the clock reads 22:40, the
+// moon is brighter) and she lowers her lens back down to him, alone on the step where he sat down, the knot beside him.
+// She asks about his own thread as she comes over and sits down on the step a little way off, her camera level with
+// him and a little in front, the dim shop window behind his head. He meant to tie one for himself once this busy spell
+// was over; the busy spell has lasted twelve hundred years. File his as 缘分未到 too.
 // What plays: his head turning to her and away, his eyes, a small tying gesture that comes to nothing.
-// CAMERA PLAN (her eyes, one take; 22 s, ONE move):
-//   open        LOOK AT his round head where the moon was        medium wide, level, from his left        still (the match cut from G)
-//   那您自己呢  him taking the question                          the same, slowly tighter                 ONE slow push (5 s), done before he tells it
-//   当年…一千二百年 / 也记  his face                              medium close                             still to the end
+// v9 (the owner at 2:44: "the transition back is not coherent"): v8 cut from the moon straight to his head seen from
+// the step, side-on, the shop window behind him: a new place, a new angle and a new time in one cut. Now the cut is on
+// the moon (nothing in the frame changes but the clock and the moon's glow), the way back down is a tilt, and the move
+// to her seat on the step is her walking over: the place stays the place we left.
+// CAMERA PLAN (her eyes, one take; 21 s):
+//   the moon    the same moon as G's last frame, held            the sky                                  still (the cut is on it: the match)
+//   down        him small on the step below the dark lobby       wide, from where she stood, a little     a tilt down (0.8 s, as G's tilt up): back to him
+//                                                                from above
+//   那您自己呢  him taking the question                          from wide to medium, then level           she walks over to him as she asks, and sits down
+//                                                                                                         on the step beside him (the push of v8)
+//   当年…一千二百年 / 也记  his face                              medium close, level, from his left       still to the end
 import * as THREE from "three";
 import { seg, type Segment } from "../story";
 import { startOf, endOf, wordAt, ky, rel, V, smooth, win, shotCam, type ShotKey } from "./kit";
 import { act, YL, type MoodKey } from "./act";
-import { STEP, COIL_AT, oldLine, cushion } from "./night";
+import { STEP, COIL_AT, CAMN, moonPt, oldLine, cushion } from "./night";
 
 const S = seg("H");
 /** she sits on the same step, a little way off: the camera at his head's height */
@@ -27,9 +36,20 @@ export const SEG: Segment = {
     const h01 = startOf("H01"), h02 = startOf("H02"), x02 = endOf("H02"), h03 = startOf("H03"), plan = wordAt("H03", "想着"), tie = wordAt("H03", "绑"), x03 = endOf("H03");
     const h04 = startOf("H04"), years = wordAt("H04", "一千"), x04 = endOf("H04"), h05 = startOf("H05"), fate = wordAt("H05", "缘分"), x05 = endOf("H05");
     // ---------------------------------------------------------------------------------------------- the camera
+    // (the moon: segG MOON exactly; down: him on the step from where she stood; then her walk over, a light step in her
+    // eyes, a stop beside him, and down onto the step: END_H, where scene I starts)
+    const down0 = S.from + 8, down1 = down0 + 25, walk0 = down1 + 3, walk1 = h02 + 8, seat1 = h03 - 11;
+    // a walk: 15 frames to get going, an even pace (about 1.4 m/s), 15 frames to stop (an in-out curve made it a lunge);
+    // sitting down: a soft in-out
+    const rr = 15 / (walk1 - walk0), vmax = 1 / (1 - rr), pace = (t: number) => t < rr ? 0.5 * vmax * t * t / rr : t > 1 - rr ? 1 - 0.5 * vmax * (1 - t) * (1 - t) / rr : vmax * (t - rr / 2);
+    const sitE = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+    const bob = (g: number) => 0.011 * Math.sin(((g - walk0) / 15) * Math.PI * 2) * smooth((g - walk0) / 10) * smooth((walk1 - 6 - g) / 10);
+    const STOOD: [number, number, number] = [0.5, 1.48, -1.22];
+    const MOON_G = { pos: CAMN, at: moonPt(CAMN, 4.7), sx: 540, sy: 700, fov: 34 }, BELOW = { pos: CAMN, at: HEAD_H, sx: 540, sy: 880, fov: 40 };
     const keys: ShotKey[] = [
-      { f: S.from, pos: CAM_H, at: HEAD_H, sx: 540, sy: 700, fov: 78 }, { f: h01 + 12, pos: CAM_H, at: HEAD_H, sx: 540, sy: 700, fov: 78 },   // (his head lands where scene G's moon was: MOON in segG)
-      { f: h03 - 4, ...END_H }, { f: S.to, ...END_H },
+      { f: S.from, ...MOON_G }, { f: down0, ...MOON_G }, { f: down1, ...BELOW }, { f: walk0, ...BELOW, pos: (g: number) => [CAMN[0], CAMN[1] + bob(g), CAMN[2]] },
+      { f: walk1, pos: (g: number) => [STOOD[0], STOOD[1] + bob(g), STOOD[2]], at: HEAD_H, sx: 552, sy: 800, fov: 52, ease: pace },
+      { f: seat1, ...END_H, ease: sitE }, { f: S.to, ...END_H },
     ];
     const camera = shotCam("street", f, keys, { mood: "calm", amp: 0.22 });
     w.setCamera(camera);

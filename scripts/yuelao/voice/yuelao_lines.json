@@ -123,8 +123,7 @@
    "after": 1.2,
    "emo": "hissed through a thread in his teeth, dead serious",
    "tts": "别动！一动，三对离婚。",
-   "tts_v5": "[urgent, hissing] 别动！一动，三对离婚。",
-   "gain_db": -10.33
+   "tts_v5": "[urgent, hissing] 别动！一动，三对离婚。"
   },
   {
    "n": 3,
@@ -145,8 +144,7 @@
    ],
    "pre": 1.15,
    "emo": "suspicious, then fawning",
-   "tts": "[suspicious] 等等……[nervous, fawning] 您是天庭派来考核的吧？",
-   "gain_db": -6.48
+   "tts": "[suspicious] 等等……[nervous, fawning] 您是天庭派来考核的吧？"
   },
   {
    "n": 4,
@@ -179,8 +177,7 @@
    "after": 2.1,
    "emo": "cuts her off, bowing",
    "tts": "懂！暗访。您记，随便记。",
-   "tts_v5": "[cutting in, eager] 懂！暗访。[fawning] 您记，随便记。",
-   "gain_db": -8.26
+   "tts_v5": "[cutting in, eager] 懂！暗访。[fawning] 您记，随便记。"
   },
   {
    "n": 6,
@@ -201,8 +198,7 @@
    ],
    "pre": 0.5,
    "emo": "complaining, proud of it",
-   "tts": "[sighs] 姻缘司，上下就我一个。别人九九六，[dry] 我零零七。",
-   "gain_db": -6.82
+   "tts": "[sighs] 姻缘司，上下就我一个。别人九九六，[dry] 我零零七。"
   },
   {
    "n": 7,
@@ -231,8 +227,7 @@
      "en": "Eighteen thousand."
     }
    ],
-   "emo": "proud",
-   "gain_db": -7.82
+   "emo": "proud"
   },
   {
    "n": 9,
@@ -247,16 +242,14 @@
      "en": "And seven and a half thousand split, the same day."
     }
    ],
-   "after": 2.47,
+   "after": 2.5,
    "emo": "deflating",
    "tts": "[deflated] 可一天，也散七千五。",
    "card": {
     "zh": "2025年结婚676.3万对，离婚274.3万对（民政部）",
     "en": "2025: 6.763M marriages, 2.743M divorces (Ministry of Civil Affairs)"
    },
-   "card_hold": 2.6,
-   "after_v7": 2.5,
-   "gain_db": -2.31
+   "card_hold": 2.6
   },
   {
    "n": 10,
@@ -275,8 +268,7 @@
      "en": "tie it, they cut it."
     }
    ],
-   "emo": "grumbling",
-   "gain_db": -8.59
+   "emo": "grumbling"
   },
   {
    "n": 11,
@@ -295,8 +287,7 @@
      "en": "one couple short. Deadline: midnight."
     }
    ],
-   "emo": "tapping the board, anxious",
-   "gain_db": -8.67
+   "emo": "tapping the board, anxious"
   },
   {
    "n": 12,
@@ -325,12 +316,10 @@
      "en": "They dock my elixir. And I write a self-criticism."
     }
    ],
-   "after": 0.35,
+   "after": 0.5,
    "emo": "miserable",
    "tts": "扣仙丹。还得写检讨。",
-   "tts_v5": "[miserable] 扣仙丹。还得写检讨。",
-   "after_v7": 0.5,
-   "gain_db": -6.51
+   "tts_v5": "[miserable] 扣仙丹。还得写检讨。"
   },
   {
    "n": 14,
@@ -346,8 +335,7 @@
     }
    ],
    "pre": 0.5,
-   "emo": "brightening, showing off",
-   "gain_db": -7.92
+   "emo": "brightening, showing off"
   },
   {
    "n": 15,
@@ -364,8 +352,7 @@
    ],
    "emo": "very proud",
    "tts": "牛郎织女。我绑的。牢吧？",
-   "tts_v5": "[proud] 牛郎织女。我绑的！牢吧？",
-   "gain_db": -8.9
+   "tts_v5": "[proud] 牛郎织女。我绑的！牢吧？"
   },
   {
    "n": 16,
@@ -397,8 +384,7 @@
    "after": 0.4,
    "emo": "small",
    "tts": "……异地恋，也算成。",
-   "tts_v5": "[awkward, quiet] ……异地恋，也算成。",
-   "gain_db": -6.35
+   "tts_v5": "[awkward, quiet] ……异地恋，也算成。"
   },
   {
    "n": 18,
@@ -424,8 +410,7 @@
    "after": 0.3,
    "emo": "proud, then sees the file, shuts it fast",
    "tts": "梁山伯祝英台。……变蝴蝶了。这单别记。",
-   "tts_v5": "梁山伯祝英台。[hesitates] ……变蝴蝶了。[quickly] 这单别记。",
-   "gain_db": -7.2
+   "tts_v5": "梁山伯祝英台。[hesitates] ……变蝴蝶了。[quickly] 这单别记。"
   },
   {
    "n": 19,
@@ -444,8 +429,7 @@
      "en": "Cross-species: approval took a thousand years."
     }
    ],
-   "emo": "bureaucratic sigh",
-   "gain_db": -9.19
+   "emo": "bureaucratic sigh"
   },
   {
    "n": 20,
@@ -465,8 +449,7 @@
     }
    ],
    "emo": "guilty",
-   "tts": "宝玉黛玉。[guilty, small] 手一抖，绑成了宝钗。",
-   "gain_db": -0.43
+   "tts": "宝玉黛玉。[guilty, small] 手一抖，绑成了宝钗。"
   },
   {
    "n": 21,
@@ -482,8 +465,7 @@
     }
    ],
    "after": 0.3,
-   "emo": "wounded",
-   "gain_db": -9.36
+   "emo": "wounded"
   },
   {
    "n": 22,
@@ -504,8 +486,7 @@
    ],
    "emo": "whispering the second half",
    "tts": "董永七仙女，那是玉帝的亲闺女。",
-   "tts_v5": "董永七仙女——[whispers] 那是玉帝的亲闺女。",
-   "gain_db": -10.65
+   "tts_v5": "董永七仙女——[whispers] 那是玉帝的亲闺女。"
   },
   {
    "n": 23,
@@ -534,11 +515,9 @@
      "en": "Docked three hundred years of elixir."
     }
    ],
-   "after": 0.49,
+   "after": 0.6,
    "emo": "flat, defeated",
-   "tts": "[flat] 扣了我三百年仙丹。",
-   "after_v7": 0.6,
-   "gain_db": -4.51
+   "tts": "[flat] 扣了我三百年仙丹。"
   },
   {
    "n": 25,
@@ -556,8 +535,7 @@
    "pre": 0.6,
    "emo": "jumping up",
    "tts": "来单了。月老庙，加急。",
-   "tts_v5": "[excited] 来单了！月老庙，加急！",
-   "gain_db": -8.26
+   "tts_v5": "[excited] 来单了！月老庙，加急！"
   },
   {
    "n": 26,
@@ -613,8 +591,7 @@
      "en": "Tied by tonight."
     }
    ],
-   "emo": "decisive",
-   "gain_db": -8.74
+   "emo": "decisive"
   },
   {
    "n": 29,
@@ -630,8 +607,7 @@
     }
    ],
    "after": 0.5,
-   "emo": "thrusting the spool at the lens",
-   "gain_db": -9.51
+   "emo": "thrusting the spool at the lens"
   },
   {
    "n": 30,
@@ -649,8 +625,7 @@
    "pre": 0.7,
    "emo": "whisper",
    "tts": "嘘。凡人看不见咱们。",
-   "tts_v5": "[whispers] 嘘。凡人看不见咱们。",
-   "gain_db": -4.18
+   "tts_v5": "[whispers] 嘘。凡人看不见咱们。"
   },
   {
    "n": 31,
@@ -685,15 +660,13 @@
      "en": "Wrists are a TV invention."
     }
    ],
-   "after": 2.0,
+   "after": 2.2,
    "emo": "offended professional",
    "card": {
     "zh": "唐《定婚店》：赤绳“以系夫妻之足”",
     "en": "Tang tale 'The Inn of Betrothal': the red cord 'ties the feet of husband and wife'"
    },
-   "card_hold": 2.4,
-   "after_v7": 2.2,
-   "gain_db": -6.95
+   "card_hold": 2.4
   },
   {
    "n": 33,
@@ -731,8 +704,7 @@
    ],
    "emo": "panicking",
    "tts": "哎哎哎！她左滑一下，我断一根！",
-   "tts_v5": "[panicking] 哎哎哎！她左滑一下，我断一根！",
-   "gain_db": -7.28
+   "tts_v5": "[panicking] 哎哎哎！她左滑一下，我断一根！"
   },
   {
    "n": 35,
@@ -751,11 +723,9 @@
      "en": "'not fated yet'."
     }
    ],
-   "after": 0.55,
+   "after": 0.6,
    "emo": "recovering, to the lens, a weak smile",
-   "tts": "[embarrassed] 这个……您记成，缘分未到。",
-   "after_v7": 0.6,
-   "gain_db": -6.27
+   "tts": "[embarrassed] 这个……您记成，缘分未到。"
   },
   {
    "n": 36,
@@ -775,8 +745,7 @@
     }
    ],
    "pre": 0.6,
-   "emo": "confident again",
-   "gain_db": -7.78
+   "emo": "confident again"
   },
   {
    "n": 37,
@@ -856,13 +825,11 @@
      "en": "'Not fated yet.'"
     }
    ],
-   "after": 0.35,
+   "after": 0.66,
    "emo": "desperate",
    "tts": "这个也记成，缘分未到。",
    "tts_v5": "[defeated] ……这个，也记，缘分未到。",
-   "tts_v7": "这个也记，缘分未到。",
-   "after_v7": 0.8,
-   "gain_db": -7.78
+   "after_v7": 0.8
   },
   {
    "n": 42,
@@ -880,8 +847,7 @@
    "pre": 0.5,
    "emo": "frantic",
    "tts": "线呢？我的线呢！",
-   "tts_v5": "[frantic] 线呢？我的线呢！",
-   "gain_db": -9.87
+   "tts_v5": "[frantic] 线呢？我的线呢！"
   },
   {
    "n": 43,
@@ -903,8 +869,7 @@
    "after": 0.5,
    "emo": "picking at the lens, close",
    "tts_v5": "别动别动——缠您法器上了。",
-   "tts": "[calmly] 别动，别动。缠您法器上了。",
-   "gain_db": -5.5
+   "tts": "[calmly] 别动，别动。缠您法器上了。"
   },
   {
    "n": 44,
@@ -955,11 +920,9 @@
      "en": "...I'm done for."
     }
    ],
-   "after": 0.77,
+   "after": 0.9,
    "emo": "sinking onto the step",
-   "tts": "还剩一个时辰。[sighs, hopeless] ……完了。",
-   "after_v7": 0.9,
-   "gain_db": -3.19
+   "tts": "还剩一个时辰。[sighs, hopeless] ……完了。"
   },
   {
    "n": 47,
@@ -991,12 +954,10 @@
      "en": "...Me?"
     }
    ],
-   "after": 0.89,
+   "after": 1.0,
    "emo": "caught, very quiet",
    "tts": "……我？",
-   "tts_v5": "[quietly] ……我？",
-   "after_v7": 1.0,
-   "gain_db": -0.57
+   "tts_v5": "[quietly] ……我？"
   },
   {
    "n": 49,
@@ -1019,12 +980,10 @@
      "en": "rush, I'll tie one for myself."
     }
    ],
-   "after": 0.69,
+   "after": 0.7,
    "emo": "quiet, looking at the cut thread",
    "tts": "当年太忙。想着忙完这阵，就给自己绑一根。",
-   "tts_v5": "[softly, slowly] 当年太忙。想着忙完这阵，就给自己绑一根。",
-   "after_v7": 0.7,
-   "gain_db": -7.98
+   "tts_v5": "[softly, slowly] 当年太忙。想着忙完这阵，就给自己绑一根。"
   },
   {
    "n": 50,
@@ -1039,12 +998,10 @@
      "en": "The rush has lasted twelve hundred years."
     }
    ],
-   "after": 1.1,
+   "after": 1.2,
    "emo": "a small dry laugh",
    "tts": "这一阵，忙了一千二百年。",
-   "tts_v5": "[soft, wry] 这一阵，忙了一千二百年。",
-   "after_v7": 1.2,
-   "gain_db": -7.43
+   "tts_v5": "[soft, wry] 这一阵，忙了一千二百年。"
   },
   {
    "n": 51,
@@ -1066,9 +1023,7 @@
    "after": 1.8,
    "emo": "the gag, soft",
    "tts": "我这个……也记成，缘分未到吧。",
-   "tts_v5": "[very softly] 我这个……也记，缘分未到吧。",
-   "tts_v7": "我这个……也记，缘分未到吧。",
-   "gain_db": -7.98
+   "tts_v5": "[very softly] 我这个……也记，缘分未到吧。"
   },
   {
    "n": 52,
@@ -1089,8 +1044,7 @@
    ],
    "pre": 0.6,
    "emo": "noticing, slow",
-   "tts": "[noticing] 等等。[puzzled] 这根线……不是我绑的。",
-   "gain_db": -6.72
+   "tts": "[noticing] 等等。[puzzled] 这根线……不是我绑的。"
   },
   {
    "n": 53,
@@ -1110,8 +1064,7 @@
     }
    ],
    "after": 0.5,
-   "emo": "wonder",
-   "gain_db": -6.39
+   "emo": "wonder"
   },
   {
    "n": 54,
@@ -1126,11 +1079,9 @@
      "en": "What was I rushing for."
     }
    ],
-   "after": 0.83,
+   "after": 0.9,
    "emo": "a breath, a smile",
-   "tts": "[soft laugh] 我急什么呢。",
-   "after_v7": 0.9,
-   "gain_db": -3.46
+   "tts": "[soft laugh] 我急什么呢。"
   },
   {
    "n": 55,
@@ -1188,8 +1139,7 @@
    ],
    "emo": "exploding with joy",
    "tts": "成了。快记，我绑的。全是我绑的。",
-   "tts_v5": "[shouting, overjoyed] 成了！快记！我绑的！全是我绑的！",
-   "gain_db": -7.11
+   "tts_v5": "[shouting, overjoyed] 成了！快记！我绑的！全是我绑的！"
   },
   {
    "n": 58,
@@ -1223,11 +1173,9 @@
      "en": "'fated at last'."
     }
    ],
-   "after": 0.35,
+   "after": 1.0,
    "emo": "cough, dignified",
-   "tts": "[coughs] 咳……这句，记成，缘分已到。",
-   "after_v7": 1.0,
-   "gain_db": -7.24
+   "tts": "[coughs] 咳……这句，记成，缘分已到。"
   },
   {
    "n": 60,
@@ -1259,11 +1207,9 @@
      "en": "Yours? Tied long ago."
     }
    ],
-   "after": 0.4,
+   "after": 0.6,
    "emo": "flips the book, smiles at the lens",
-   "tts": "[warm] 你的？早绑好了。",
-   "after_v7": 0.6,
-   "gain_db": -7.57
+   "tts": "[warm] 你的？早绑好了。"
   },
   {
    "n": 62,
@@ -1280,8 +1226,7 @@
    ],
    "after": 3.6,
    "emo": "warm, to the lens, slow",
-   "tts": "[warm, slowly] 是你已经见过的人。",
-   "gain_db": -6.63
+   "tts": "[warm, slowly] 是你已经见过的人。"
   }
  ]
 }

@@ -120,7 +120,7 @@ export const SEG: Segment = {
     // ON HIS FEET. arms flung up as he leaps and runs (成了！快记！); 我绑的！ fists on his hips (out on the robe, not in it);
     // 全是我绑的！ his right fist at the sky, twice; caught: it sinks; 咳…这句: a hand cupped beside his mouth, on the side of
     // the two (they must not hear). His hands hang where his wide sleeves fall clear (never the kit's hang: it is in his robe).
-    const shake = (0.05 + 0.04 * win(f, quick - 2, quick + 14, 3, 6)) * Math.sin(f * 0.9), upY = 0.93 + 0.37 * leapK;
+    const shake = (0.05 + 0.04 * win(f, quick - 2, quick + 14, 3, 6)) * Math.sin(f * 0.4), upY = 0.93 + 0.37 * leapK;
     const hip = (s: number) => H(0.25 * s, 0.73, 0.06), down = (s: number) => H(0.228 * s, 0.59, 0.05), cup = H(0.21, 1.04, 0.2), sky = H(-0.26, 1.3 + 0.06 * (hit(f, mineB, 7) + hit(f, mineB + 13, 7)), 0.1);
     const standL = through(f, [[leap0, seatL], [leap0 + 6, H(0.3, upY + shake, 0.1)], [arrive - 2, H(0.3, upY + shake, 0.1)], [mineA - 1, hip(1)], [caught + 12, hip(1)], [caught + 28, down(1)], [thisLine - 9, down(1)], [thisLine - 1, cup], [x08 + 4, cup], [x08 + 16, down(1)]]);
     const standR = through(f, [[leap0, seatR], [leap0 + 6, H(-0.3, upY - shake, 0.1)], [arrive - 2, H(-0.3, upY - shake, 0.1)], [mineA - 1, hip(-1)], [mineB - 6, hip(-1)], [mineB, sky], [caught + 4, sky], [caught + 30, down(-1)]]);
@@ -159,7 +159,7 @@ export const SEG: Segment = {
     const nape = (u: number) => { const y = 1.135 + 0.024 * u, side = 0.11, out = Math.sqrt(Math.max(0, 0.236 ** 2 - ((y - 1.214) / 0.939) ** 2 - side ** 2)); return RH(side, y, -(0.024 + out + 0.023 + 0.005)); };
     const rd = act(w, f, QS, {
       at: rAt, facing: rFace, pose: legR.moving ? legR.pose : phoneK > 0.5 ? { kind: "phone", t, amount: 0, arm: 1 } : undefined,
-      hands: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [null, hang(rAt, rFace, 1).lerp(nape(Math.sin(f * 0.9)), smooth(shyK))] : undefined,
+      hands: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [null, hang(rAt, rFace, 1).lerp(nape(Math.sin(f * 0.4)), smooth(shyK))] : undefined,
       armFront: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [undefined, true] : undefined,   // (the hand shows against his own head)
       faces: [[S.from, "calm"], [doorOpen + 22, "look"], [i04 - 3, "smile"], [today - 3, "shy"], [x04 + 6, "smile"], [ask + 8, "look", "take", 0.5], [x05 + 8, "beam"]],
       talkGaze: 0, gaze: f >= rthere ? -1 : phoneK > 0.5 ? 0 : -0.5, lookDown: 11 * phoneK + 4 * smooth(shyK), turn: f >= rgo ? 0.55 : 0.75,
