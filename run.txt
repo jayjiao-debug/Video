@@ -1,0 +1,250 @@
+plan: {'tier': 'creator', 'character_count': 124109, 'character_limit': 178898, 'status': 'active', 'next_character_count_reset_unix': 1797012816, 'voice_slots_used': 30, 'voice_limit': 30}
+models: ['eleven_v4', 'eleven_v4_turbo', 'eleven_v3', 'eleven_v3_conversational', 'eleven_multilingual_v2', 'eleven_flash_v2_5', 'eleven_turbo_v2_5', 'eleven_turbo_v2', 'eleven_flash_v2', 'eleven_english_sts_v2', 'eleven_multilingual_sts_v2']
+model: eleven_v4
+{"name": "mus_ab", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": 0, "file": "mus_ab.mp3", "bytes": 1202732}
+{"name": "mus_cd", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": 0, "file": "mus_cd.mp3", "bytes": 1327724}
+{"name": "mus_ef", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": 0, "file": "mus_ef.mp3", "bytes": 1052972}
+{"name": "mus_g", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": 0, "file": "mus_g.mp3", "bytes": 367532}
+{"name": "mus_ij", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": 0, "file": "mus_ij.mp3", "bytes": 1036844}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 4270.80it/s]
+mus_ab [['Music', 0.705], ['Pizzicato', 0.205], ['Traditional music', 0.147], ['Musical instrument', 0.096], ['Wood block', 0.066], ['Percussion', 0.044], ['Folk music', 0.039], ['Violin, fiddle', 0.031]]
+mus_cd [['Music', 0.589], ['Zither', 0.27], ['Pizzicato', 0.214], ['Ringtone', 0.042], ['Harp', 0.033], ['Musical instrument', 0.031], ['Keyboard (musical)', 0.028], ['Jingle, tinkle', 0.026]]
+mus_ef [['Music', 0.884], ['Ringtone', 0.092], ['Electronica', 0.055], ['Background music', 0.048], ['Electronic music', 0.044], ['New-age music', 0.03], ['Sampler', 0.024], ['Dubstep', 0.023]]
+mus_g [['Zither', 0.582], ['Music', 0.438], ['Pizzicato', 0.322], ['Harp', 0.037], ['Traditional music', 0.024], ['Musical instrument', 0.014], ['Sad music', 0.011], ['New-age music', 0.01]]
+mus_ij [['Music', 0.642], ['Electric piano', 0.355], ['Keyboard (musical)', 0.353], ['Piano', 0.341], ['Musical instrument', 0.13], ['Silence', 0.046], ['Electronic tuner', 0.03], ['New-age music', 0.026]]
+[
+ {
+  "name": "mus_ab",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "mus_ab.mp3",
+  "bytes": 1202732,
+  "seconds": 50.11,
+  "tags": [
+   [
+    "Music",
+    0.705
+   ],
+   [
+    "Pizzicato",
+    0.205
+   ],
+   [
+    "Traditional music",
+    0.147
+   ],
+   [
+    "Musical instrument",
+    0.096
+   ],
+   [
+    "Wood block",
+    0.066
+   ],
+   [
+    "Percussion",
+    0.044
+   ],
+   [
+    "Folk music",
+    0.039
+   ],
+   [
+    "Violin, fiddle",
+    0.031
+   ]
+  ]
+ },
+ {
+  "name": "mus_cd",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "mus_cd.mp3",
+  "bytes": 1327724,
+  "seconds": 55.32,
+  "tags": [
+   [
+    "Music",
+    0.589
+   ],
+   [
+    "Zither",
+    0.27
+   ],
+   [
+    "Pizzicato",
+    0.214
+   ],
+   [
+    "Ringtone",
+    0.042
+   ],
+   [
+    "Harp",
+    0.033
+   ],
+   [
+    "Musical instrument",
+    0.031
+   ],
+   [
+    "Keyboard (musical)",
+    0.028
+   ],
+   [
+    "Jingle, tinkle",
+    0.026
+   ]
+  ]
+ },
+ {
+  "name": "mus_ef",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "mus_ef.mp3",
+  "bytes": 1052972,
+  "seconds": 43.87,
+  "tags": [
+   [
+    "Music",
+    0.884
+   ],
+   [
+    "Ringtone",
+    0.092
+   ],
+   [
+    "Electronica",
+    0.055
+   ],
+   [
+    "Background music",
+    0.048
+   ],
+   [
+    "Electronic music",
+    0.044
+   ],
+   [
+    "New-age music",
+    0.03
+   ],
+   [
+    "Sampler",
+    0.024
+   ],
+   [
+    "Dubstep",
+    0.023
+   ]
+  ]
+ },
+ {
+  "name": "mus_g",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "mus_g.mp3",
+  "bytes": 367532,
+  "seconds": 15.31,
+  "tags": [
+   [
+    "Zither",
+    0.582
+   ],
+   [
+    "Music",
+    0.438
+   ],
+   [
+    "Pizzicato",
+    0.322
+   ],
+   [
+    "Harp",
+    0.037
+   ],
+   [
+    "Traditional music",
+    0.024
+   ],
+   [
+    "Musical instrument",
+    0.014
+   ],
+   [
+    "Sad music",
+    0.011
+   ],
+   [
+    "New-age music",
+    0.01
+   ]
+  ]
+ },
+ {
+  "name": "mus_ij",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "mus_ij.mp3",
+  "bytes": 1036844,
+  "seconds": 43.2,
+  "tags": [
+   [
+    "Music",
+    0.642
+   ],
+   [
+    "Electric piano",
+    0.355
+   ],
+   [
+    "Keyboard (musical)",
+    0.353
+   ],
+   [
+    "Piano",
+    0.341
+   ],
+   [
+    "Musical instrument",
+    0.13
+   ],
+   [
+    "Silence",
+    0.046
+   ],
+   [
+    "Electronic tuner",
+    0.03
+   ],
+   [
+    "New-age music",
+    0.026
+   ]
+  ]
+ }
+]
+vault sealed (rsa) 5 files for 2 keys
