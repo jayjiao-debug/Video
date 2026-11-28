@@ -1,5 +1,5 @@
 {
- "id": "yuelao-v8-yl-02",
+ "id": "yuelao-v9-yl-01",
  "own_branch": true,
  "model_prefs": [
   "eleven_v4"
@@ -8,216 +8,95 @@
  "items": [
   {
    "type": "dialogue",
-   "name": "B03_s2042",
+   "name": "F06_c2063",
    "model": "eleven_v4",
-   "seed": 2042,
+   "seed": 2063,
    "settings": {
-    "stability": 0.5
+    "stability": 0.8
    },
    "lines": [
     {
-     "text": "一万八千对。",
+     "text": "这个也记成，缘分未到。",
      "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
+      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+      "name": "Martin Li"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "B04_s2042",
+   "name": "F06_c2051",
    "model": "eleven_v4",
-   "seed": 2042,
+   "seed": 2051,
    "settings": {
-    "stability": 0.5
+    "stability": 0.8
    },
    "lines": [
     {
-     "text": "[deflated] 可一天，也散七千五。",
+     "text": "这个也记成，缘分未到。",
      "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
+      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+      "name": "Martin Li"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "B06_s2042",
+   "name": "F06_c2077",
    "model": "eleven_v4",
-   "seed": 2042,
+   "seed": 2077,
    "settings": {
-    "stability": 0.5
+    "stability": 0.8
    },
    "lines": [
     {
-     "text": "今年指标，就差一对。今晚子时截止。",
+     "text": "这个也记成，缘分未到。",
      "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
+      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+      "name": "Martin Li"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "G02_s2042",
+   "name": "H05_p_2131",
    "model": "eleven_v4",
-   "seed": 2042,
+   "seed": 2131,
    "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[calmly] 别动，别动。缠您法器上了。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "H03_s2042",
-   "model": "eleven_v4",
-   "seed": 2042,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "当年太忙。想着忙完这阵，就给自己绑一根。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "H05_s2042",
-   "model": "eleven_v4",
-   "seed": 2042,
-   "settings": {
-    "stability": 0.5
+    "stability": 0.8
    },
    "lines": [
     {
      "text": "我这个……也记成，缘分未到吧。",
      "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
+      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+      "name": "Martin Li"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "B03_s2051",
+   "name": "H05_p_2137",
    "model": "eleven_v4",
-   "seed": 2051,
+   "seed": 2137,
    "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "一万八千对。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "B04_s2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[deflated] 可一天，也散七千五。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "B06_s2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "今年指标，就差一对。今晚子时截止。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "G02_s2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[calmly] 别动，别动。缠您法器上了。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "H03_s2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "当年太忙。想着忙完这阵，就给自己绑一根。",
-     "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "H05_s2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.5
+    "stability": 0.8
    },
    "lines": [
     {
      "text": "我这个……也记成，缘分未到吧。",
      "voice": {
-      "voice_id": "ZUViBVrNG979RVVePz3R",
-      "name": "Yuelao 10 (designed: gentle old uncle)"
+      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+      "name": "Martin Li"
      }
     }
    ]
