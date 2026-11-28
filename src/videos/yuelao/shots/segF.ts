@@ -100,7 +100,7 @@ export const SEG: Segment = {
     /** a point of the laptop (its own frame: x across, z from the user's edge -0.1 to the hinge +0.1) */
     const LP = (lx: number, y: number, lz: number) => LAPTOP.clone().add(V(lx * Math.cos(LAP_YAW) + lz * Math.sin(LAP_YAW), y, -lx * Math.sin(LAP_YAW) + lz * Math.cos(LAP_YAW)));
     const edge = (a: number) => LP(-0.09, 0.03 + 0.2 * Math.cos(a), 0.1 + 0.2 * Math.sin(a));
-    const tap = (lx: number) => LP(lx + 0.012 * Math.sin(f * 1.9 + lx * 40), 0.045 + 0.006 * Math.abs(Math.sin(f * 2.3 + lx * 31)), -0.04);
+    const tap = (lx: number) => LP(lx + 0.006 * Math.sin(f * 0.55 + lx * 40), 0.045 + 0.005 * Math.abs(Math.sin(f * 0.7 + lx * 31)), -0.04);
     const restR = LP(-0.07, 0.052, -0.03), restL = LP(0.07, 0.052, -0.03);
     const xmR = f >= typing ? tap(-0.07) : through(f, [[open - 5, restR], [open, edge(-HALF)], [open + 5, edge(-0.9)], [typing, LP(-0.07, 0.045, -0.04)]]);
     const xmL = f >= typing ? tap(0.07) : through(f, [[open + 4, restL], [typing, LP(0.07, 0.045, -0.04)]]);
@@ -127,7 +127,7 @@ export const SEG: Segment = {
       [tug - 3, REST(s)], [tug + 3, HB(0.28 * s, 1.1, 0.1)], [free + 10, HB(0.24 * s, 0.98, 0.16)], [gloom + 2, HB(0.22 * s, 0.95, 0.18)], [gloom + 14, HB(0.228 * s, 0.59, 0.05)],
     ]);
     const fistR = (g: number) => fist(g, -1, n996 + 10, tugL, freeL), fistL = (g: number) => fist(g, 1, pay + 10, tugR, freeR);
-    const showK = ky(f, [[arrive - 2, 0], [arrive + 10, 1]]), shake = 0.006 * Math.sin(f * 1.1);
+    const showK = ky(f, [[arrive - 2, 0], [arrive + 10, 1]]), shake = 0.005 * Math.sin(f * 0.35);
     const H = (dx: number, y: number, z: number) => rel(at, facing, dx, y, z);
     const hands: [THREE.Vector3 | null, THREE.Vector3 | null] | undefined = f < walk0 ? [fistR(f), fistL(f)] : walking ? undefined
       : [H(-0.228, 0.59, 0.05).lerp(H(-0.25, 1.0 + shake, 0.3), smooth(showK)).lerp(H(-0.24, 0.82, 0.2), lk), H(0.228, 0.59, 0.05).lerp(H(0.25, 1.0 - shake, 0.3), smooth(showK)).lerp(H(0.34, 1.0, 0.42), lk)];

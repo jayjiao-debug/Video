@@ -130,7 +130,7 @@ export const SEG: Segment = {
     // the film). The wave starts from the frame he stops (v5 had it already up when he arrived: the arm jumped)
     // the wave: he leans over and waves at the edge of her glasses (as far as his arm goes)
     const waveK = ky(f, [[arrive, 0], [arrive + 8, 1], [flick - 16, 1], [flick - 10, 0]]);
-    const waveAt = P("work", 0.27 + 0.03 * Math.sin(f * 0.62), 1.0 + 0.03 * Math.cos(f * 1.24), -1.1);   // in front of her glasses, his wide sleeve clear of her head
+    const waveAt = P("work", 0.27 + 0.03 * Math.sin(f * 0.3), 1.0 + 0.02 * Math.cos(f * 0.6), -1.1);   // in front of her glasses, his wide sleeve clear of her head
     // the cast: the right hand into the left sleeve, up beside his head with a thread, and down toward her feet
     const sleeveK = ky(f, [[flick - 10, 0], [flick - 6, 1], [flick - 2, 1], [flick + 3, 0]]);
     const windK = ky(f, [[flick - 6, 0], [flick - 1, 1], [flick + 3, -1]]), castOn = Math.min(smooth((f - (flick - 11)) / 5), 1 - smooth((f - (flick + 13)) / 8));
@@ -140,7 +140,7 @@ export const SEG: Segment = {
     const reinK = ky(f, [[reins, 0], [reins + 8, 1]]);
     const SHAKE: [number, number][] = [[e05 - 3, 0], [e05 + 3, 1], [x05 + 2, 1], [x05 + 10, 0]], HIDE: [number, number][] = [[x05 + 6, 0], [x05 + 16, 1]];
     const shakeK = ky(f, SHAKE), hideK = ky(f, HIDE);
-    const beat = 0.03 * (hit(f, e03 + 1, 7) + hit(f, wordAt("E03", "绑脚"), 7)), flap = f >= wrist - 2 && f < x03 ? 0.04 * Math.sin(f * 1.3) : 0;
+    const beat = 0.03 * (hit(f, e03 + 1, 7) + hit(f, wordAt("E03", "绑脚"), 7)), flap = f >= wrist - 2 && f < x03 ? 0.03 * Math.sin(f * 0.4) : 0;
     // the fist that holds the reins: up beside his head on her side; each thread that arrives tugs it, each snap lets
     // it jerk back; he shakes the limp ends at us, then hides them behind his back
     const fistAt = (g: number) => {
@@ -155,7 +155,7 @@ export const SEG: Segment = {
       : strokeK > 0.02 ? strokeAt
       : hangR;
     const left = sleeveK > 0.02 ? hangL.clone().lerp(H(0.07, 0.7, 0.24), smooth(sleeveK))
-      : shakeK > 0.02 || hideK > 0.02 ? hangL.clone().lerp(H(0.22, 0.9 + 0.04 * Math.sin(f * 1.4 + 1), 0.2), smooth(shakeK)).lerp(H(0.07, 0.6, -0.19), smooth(hideK))
+      : shakeK > 0.02 || hideK > 0.02 ? hangL.clone().lerp(H(0.22, 0.9 + 0.03 * Math.sin(f * 0.42 + 1), 0.2), smooth(shakeK)).lerp(H(0.07, 0.6, -0.19), smooth(hideK))
       : hangL;
     const hands: [THREE.Vector3 | null, THREE.Vector3 | null] | undefined = moving ? undefined : [right, left];
     // one face per thought (v6: was 17 changes in 25 s)

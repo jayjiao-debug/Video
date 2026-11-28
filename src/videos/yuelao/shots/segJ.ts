@@ -148,7 +148,8 @@ export const SEG: Segment = {
     // he looks round at the two over his left shoulder (his face stays in her lens), hands clasped behind his back
     const roundK = smooth((f - round0) / 12) * (1 - smooth((f - back0) / 10));
     const go = walkAlong(GO, 1.4, (f - go0) / 30, { endFacing: byeYaw }), away = walkAlong(AWAY, STROLL, (f - (leave + 8)) / 30);
-    const going = f >= go0 && go.moving, leaving = f >= leave, walksOff = leaving && away.moving;
+    // (v9: on go0 itself the walk has not begun to move, and his facing took the path's for that one frame: a turn and back)
+    const going = f >= go0 && (go.moving || f === go0), leaving = f >= leave, walksOff = leaving && away.moving;
     const at = leaving ? away.at : f >= go0 ? go.at : FRONT;
     const facing = leaving ? turnTo(byeYaw, away.facing, smooth((f - leave) / 12)) : going ? turnTo(lensYaw, go.facing, smooth((f - go0) / 7)) : f >= go0 ? go.facing : lensYaw + 1.35 * roundK;
     const H = (dx: number, y: number, z: number) => rel(at, facing, dx, y, z);

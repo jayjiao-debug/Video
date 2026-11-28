@@ -87,7 +87,7 @@ export const SEG: Segment = {
     const turned = f >= walk0 - 4 && f < arrive + 10, trudging = f >= walk0 && f < arrive, sway = trudging ? Math.sin((f - walk0) * 0.36) * Math.min(1, (f - walk0) / 8, (arrive - f) / 8) : 0;
     // his hands: patting himself down; empty (我的线呢！); at the lens, one at each lower corner of the picture: each pull is
     // a reach in and up, then a jerk down and out; then together round the knot; on his knees
-    const pat = Math.sin(f * 0.85), patR = H(-0.12, 0.8 + 0.07 * pat, 0.2), patL = H(0.12, 0.74 - 0.07 * pat, 0.205), sh = 0.012 * Math.sin(f * 1.5) * (f < x01 + 2 ? 1 : 0);
+    const pat = Math.sin(f * 0.4), patR = H(-0.12, 0.8 + 0.07 * pat, 0.2), patL = H(0.12, 0.74 - 0.07 * pat, 0.205), sh = 0.008 * Math.sin(f * 0.45) * (f < x01 + 2 ? 1 : 0);
     // each pull: that hand goes up and out of the picture on its own side, to the lens (there it is the big soft mitten
     // of the lens overlay, which pinches the strand and takes it off), and comes back with what it pulled
     const awayOf = (i: number) => win(f, pulls[i] - 10, pulls[i] + 9, 5, 5), aR = Math.max(awayOf(1), awayOf(3)), aL = Math.max(awayOf(2), awayOf(0));
@@ -97,7 +97,7 @@ export const SEG: Segment = {
     // beard, and looked at; carried at his side on the trudge; set down on the step beside his hip as he sits, his hand
     // left on it; lifted out once more for a last look (一个时辰 … ) and dropped onto the old thread (COIL_AT) on 完了.
     // It always hangs just under his fist (knotAt). His right hand hangs, then rests on his right knee.
-    const fid = 0.01 * Math.sin(f * 0.55), lapR = SH(-0.13 - fid, 0.45 + 0.005 * Math.sin(f * 0.8), 0.29), lapL = SH(0.13 + fid * 0.6, 0.45 - 0.005 * Math.sin(f * 0.8), 0.29);
+    const fid = 0.01 * Math.sin(f * 0.3), lapR = SH(-0.13 - fid, 0.45 + 0.005 * Math.sin(f * 0.3), 0.29), lapL = SH(0.13 + fid * 0.6, 0.45 - 0.005 * Math.sin(f * 0.3), 0.29);
     const hangR = H(-0.228, 0.59, 0.05), hold = H(0.21, 0.86 + 0.006 * Math.sin(f * 0.4), 0.26), carry = H(0.27, 0.68, 0.1 + 0.03 * sway);
     const onKnot = KNOT_REST.clone().add(V(-0.02, 0.145, 0)), out = COIL_AT.clone().add(V(0.04, 0.42, 0)), shakeK = win(f, tug + 8, drop0 - 2, 4, 4);
     let hands: [THREE.Vector3 | null, THREE.Vector3 | null] | undefined;
@@ -115,7 +115,7 @@ export const SEG: Segment = {
     } else {
       // one last look: he lifts it out at his side, gives it a shake, lets go on 完了, holds the empty hand there while it
       // falls, and it sinks to his knee
-      const shake = V(0.012 * Math.sin(f * 1.6) * shakeK, 0.008 * Math.sin(f * 2.3) * shakeK, 0);
+      const shake = V(0.01 * Math.sin(f * 0.45) * shakeK, 0.006 * Math.sin(f * 0.6) * shakeK, 0);
       hands = [lapR, f < drop0 + 12 ? through(f, [[tug, onKnot], [tug + 10, out]]).add(shake) : through(f, [[drop0 + 12, out], [drop0 + 30, lapL]])];
     }
     const faces: MoodKey[] = [
@@ -150,7 +150,7 @@ export const SEG: Segment = {
     const RH = (dx: number, y: number, z: number) => rel(rAt, rFace, dx, y, z);
     const giveK = ky(f, [[out1 - 8, 0], [out1 + 4, 1], [take + 2, 1], [take + 12, 0]]), shyK = ky(f, [[again + 8, 0], [again + 16, 1], [x04 + 34, 1], [x04 + 44, 0]]), callK = ky(f, [[rtop - 2, 0], [rtop + 6, 1]]) * (1 - giveK);
     const rCarry = RH(0.22, 0.66, 0.06), rHandL = f < take + 2 ? rCarry.clone().lerp(RH(0.17, 0.86, 0.26), callK).lerp(HAND_PT.clone().add(V(0.035, 0, 0.02)), giveK)
-      : HAND_PT.clone().add(V(0.035, 0, 0.02)).lerp(hang(rAt, rFace, 1), smooth((f - take - 2) / 10)).lerp(RH(0.1, 1.1 + 0.012 * Math.sin(f * 0.9), -0.3), shyK);
+      : HAND_PT.clone().add(V(0.035, 0, 0.02)).lerp(hang(rAt, rFace, 1), smooth((f - take - 2) / 10)).lerp(RH(0.1, 1.1 + 0.012 * Math.sin(f * 0.35), -0.3), shyK);
     const rd = act(w, f, QS, {
       at: rAt, facing: rFace, pose: legR.moving ? legR.pose : undefined, hands: going && !legR.moving ? undefined : [null, f >= take + 14 && shyK < 0.01 ? null : rHandL],
       faces: [[S.from, "smile"], [g03 - 3, "beam"], [x03 + 6, "smile"], [again + 9, "shy", "take", 0.5], [x04 + 40, "tender"], [down0 + 6, "smile"]],
@@ -204,7 +204,7 @@ export const SEG: Segment = {
         if (f >= land) knot = KNOT_DROP.clone().add(V(0, 0.016 * Math.max(0, Math.sin(((f - land) / 6) * Math.PI)) * (f < land + 6 ? 1 : 0), 0));
         yaw = 1.5 + 0.25 * Math.max(0, 1 - (f - land) / 8) * (f >= land ? 1 : 0);
       }
-      w.prop("tangle", "his").put(knot, { yaw: yaw + (shakeK ? 0.12 * Math.sin(f * 1.6) * shakeK : 0), scale: sc });
+      w.prop("tangle", "his").put(knot, { yaw: yaw + (shakeK ? 0.1 * Math.sin(f * 0.45) * shakeK : 0), scale: sc });
     }
     // his cloud cushion puffs up on the step as he comes round to sit on it
     cushion(w, smooth((f - (sit0 - 12)) / 10));

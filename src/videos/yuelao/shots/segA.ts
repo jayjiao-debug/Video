@@ -171,7 +171,7 @@ export const SEG: Segment = {
     const lookDown = f < turnA1 ? 12 * (1 - smooth((f - turnA) / (turnA1 - turnA))) : f >= back0 && f < look + 12 ? (f < snap ? 16 * smooth((f - back0) / (back1 - back0)) : 16 - 9 * smooth((f - snap) / 5) - 7 * smooth((f - look) / 12)) : undefined;
     const sneakLR = f >= sneak - 3 && f < sneak + 13 ? (f < sneak + 4 ? -1 : 1) : undefined;
     const gaze = f < eyes ? 0 : f < turnA1 ? 1 : f >= back1 && f < wade0 ? 0 : sneakLR ?? (f >= wade0 ? 0 : undefined);
-    const lean = f < freeze ? { roll: 4 * Math.sin(f * 0.95), pitch: 6 }
+    const lean = f < freeze ? { roll: 3 * Math.sin(f * 0.4), pitch: 6 }
       : f < turnA ? { roll: 4 * Math.sin(freeze * 0.95), pitch: 6 }
       : f >= back1 && f < snap ? { pitch: 6 + 3 * smooth((f - back1) / 20) }
       : f >= snap && f < snap + 12 ? { pitch: 9 - 13 * smooth((f - snap) / 3) + 4 * smooth((f - snap - 3) / 9) }

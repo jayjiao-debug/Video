@@ -122,8 +122,8 @@ const openOf = (c: Case, f: number) => (f < c.shut[0] ? ky(f, [[c.open[0], 0], [
 const lift = (i: number, f: number) => {
   const c = CASES[i]; let d = -0.03 * hit(f, c.catch, 9);
   if (i === 0) d += 0.025 * hit(f, W_.solid - 2, 12);
-  if (i === 3) d += 0.05 * ky(f, [[W_.curse - 6, 0], [W_.curse, 1], [c.exit - 8, 1], [c.exit, 0]]) + (f >= W_.shake - 2 && f < W_.tie + 2 ? 0.007 * Math.sin(f * 2.7) : 0);
-  if (i === 4) d += f >= c.catch && f < W_.that ? 0.004 * Math.sin(f * 3.1) : 0;   // (it is hot in his hands)
+  if (i === 3) d += 0.05 * ky(f, [[W_.curse - 6, 0], [W_.curse, 1], [c.exit - 8, 1], [c.exit, 0]]) + (f >= W_.shake - 2 && f < W_.tie + 2 ? 0.006 * Math.sin(f * 0.55) : 0);
+  if (i === 4) d += f >= c.catch && f < W_.that ? 0.003 * Math.sin(f * 0.6) : 0;   // (it is hot in his hands)
   return d;
 };
 const held = (i: number, f: number): Book => {

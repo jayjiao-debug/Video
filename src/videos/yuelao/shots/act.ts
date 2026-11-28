@@ -22,6 +22,9 @@ import { FPS, line, type Speaker } from "../story";
 import { FACES, YUELAO, XIAOMAN, MA, MA_MINI, XIANGQIN, RIDER, type Person } from "../people";
 import type { World } from "../world";
 import { VERBS, V, rel, hang, saying, speak, smooth, clamp01, wordAt } from "./kit";
+import { HANDFIX } from "./handfix";
+import { ELBOWFIX } from "./elbowfix";
+import { FACEFIX } from "./facefix";
 
 // ------------------------------------------------------------------------------------------------------- profiles
 export type Profile = {
@@ -195,6 +198,59 @@ export function act(w: World, f: number, p: Profile, a: ActO): Rig {
   const pitch = (p.lean?.pitch ?? 0) + (a.lean?.pitch ?? 0), roll = (p.lean?.roll ?? 0) + (a.lean?.roll ?? 0);
   if (pitch || roll) st.lean = { pitch, roll };
   if (a.hands) { st.hands = a.hands; if (!a.pose && !a.seat) st.pose = { kind: "hold", t }; }
+  // THE HAND CONTINUITY (v9; the owner on v8: "a lot of rapid jittering around his two arms ... the speed is too fast"):
+  // where a hand jumped between two poses or moved too fast, the baked track (handfix.ts, scripts/yuelao/motion) holds
+  // it where it was and eases it into the new pose. Given in the figure's own frame; null = the scene's own hand.
+  const fx = (globalThis as { __noHandfix?: boolean }).__noHandfix ? undefined : HANDFIX[(p.person.name ?? "") + (a.key ? "|" + a.key : "")]?.[f];
+  if (fx && st.at) {
+    const c = Math.cos(-(st.facing ?? 0)), s = Math.sin(-(st.facing ?? 0)), o = st.at;
+    const wpt = (q: number[]) => V(o.x + q[0] * c - q[2] * s, o.y + q[1], o.z + q[0] * s + q[2] * c);
+    const cur = st.hands ?? [null, null];
+    st.hands = [fx[0] ? wpt(fx[0]) : cur[0], fx[1] ? wpt(fx[1]) : cur[1]];
+  }
+  // THE TURN CONTINUITY (v9): where the scene's facing jumps in one frame (a walk starting or stopping: the figure
+  // takes the path's direction at once), the baked offset (facefix.ts, made with the hands) eases the turn over a few
+  // frames. The whole figure turns by it about where it stands, its world-held hands with it (so they keep their
+  // place on the body); the elbow continuity below is baked in this turned frame.
+  const turn = (globalThis as { __noHandfix?: boolean }).__noHandfix ? undefined : FACEFIX[(p.person.name ?? "") + (a.key ? "|" + a.key : "")]?.[f];
+  if (turn && st.at) {
+    const o = st.at, c = Math.cos(turn), s = Math.sin(turn);
+    // a facing turn of +turn: rel(at, facing + turn, ...) = at + R(-turn) (rel(at, facing, ...) - at) in the x-z plane
+    const rot = (q: THREE.Vector3 | null) => { if (!q) return null; const dx = q.x - o.x, dz = q.z - o.z; return V(o.x + dx * c + dz * s, q.y, o.z - dx * s + dz * c); };
+    st.facing = (st.facing ?? 0) + turn;
+    if (st.hands) st.hands = [rot(st.hands[0]), rot(st.hands[1])];
+  }
+  // THE ELBOW CONTINUITY (v9): where the elbow jumped from under the hand to over it (or back) in a frame or two (a
+  // hand passing close in front of the shoulder, where the bend is decided by a few millimetres, or the arm grazing the
+  // body), the baked track (elbowfix.ts, made by scripts/yuelao/motion/bake_elbows.py) swings it round over a few
+  // frames instead: it gives where the elbow should be for those frames (in the figure's own frame), and the elbow is
+  // put on the arm's own circle (shoulder and hand where the rig put them, the arm's own lengths) nearest that point.
+  // The rig's file is untouched; this film's figures get a wrapper round their own arm solve, used on baked frames only.
+  const ex = (globalThis as { __noElbowfix?: boolean }).__noElbowfix ? undefined : ELBOWFIX[(p.person.name ?? "") + (a.key ? "|" + a.key : "")]?.[f];
+  type K = { j: THREE.Vector3; e: THREE.Vector3 };
+  const R = r as unknown as { __elb?: (THREE.Vector3 | null)[] | null; __elbWrap?: boolean; solveArm: (i: number, a: THREE.Vector3, ...x: unknown[]) => K };
+  if (!R.__elbWrap) {
+    const solve = R.solveArm.bind(r);
+    R.solveArm = (i: number, sh: THREE.Vector3, ...rest: unknown[]) => {
+      const k = solve(i, sh, ...rest), want = R.__elb?.[i];
+      if (!want) return k;
+      const l1 = k.j.distanceTo(sh), l2 = k.e.distanceTo(k.j), dir = k.e.clone().sub(sh), d = dir.length();
+      if (d < 1e-5) return k;
+      dir.divideScalar(d);
+      const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), mid = sh.clone().addScaledVector(dir, x);
+      const v = want.clone().sub(mid); v.addScaledVector(dir, -v.dot(dir));
+      if (v.lengthSq() < 1e-10) return k;
+      const jj = mid.addScaledVector(v.normalize(), h);
+      return { ...k, j: jj };
+    };
+    R.__elbWrap = true;
+  }
+  R.__elb = null;
+  if (ex && st.at) {
+    const c = Math.cos(-(st.facing ?? 0)), s = Math.sin(-(st.facing ?? 0)), o = st.at;
+    const wpt = (q: number[]) => V(o.x + q[0] * c - q[2] * s, o.y + q[1], o.z + q[0] * s + q[2] * c);
+    R.__elb = [ex[0] ? wpt(ex[0]) : null, ex[1] ? wpt(ex[1]) : null];
+  }
   if (a.turn !== undefined) st.turn = a.turn;
   if (a.twist !== undefined) st.twist = a.twist;
   if (a.lookDown !== undefined) st.lookDown = a.lookDown;
@@ -220,13 +276,13 @@ export const stroke = (at: THREE.Vector3, facing: number, f: number, k: number):
 /** HE WRINGS HIS HANDS when he is worried: both hands together in front of the belly, turning over one another */
 export const wring = (at: THREE.Vector3, facing: number, f: number, k: number, y = 0.66): Hands | undefined => {
   if (k <= 0.01) return undefined;
-  const a = f * 0.42, e = smooth(k);
+  const a = f * 0.3, e = smooth(k);
   return [hang(at, facing, 0).lerp(rel(at, facing, -0.045 + 0.012 * Math.cos(a), y + 0.014 * Math.sin(a), 0.215), e), hang(at, facing, 1).lerp(rel(at, facing, 0.045 - 0.012 * Math.cos(a), y - 0.014 * Math.sin(a), 0.215), e)];
 };
 /** both hands thrown up beside the head (alarm, joy): staged for the camera so they never cross the face */
 export const flail = (w: World, at: THREE.Vector3, facing: number, f: number, k: number, spread = 0.33, y = 1.06): Hands | undefined => {
   if (k <= 0.01) return undefined;
-  const e = smooth(k), sh = 0.02 * Math.sin(f * 1.6);
+  const e = smooth(k), sh = 0.012 * Math.sin(f * 0.3);   // (v9: a slow lift, not a 7 Hz shake: the owner on v8, "rapid jittering around his two arms")
   return [hang(at, facing, 0).lerp(VERBS.staged(w, at, -spread, y + sh, 0.06), e), hang(at, facing, 1).lerp(VERBS.staged(w, at, spread, y - sh, 0.06), e)];
 };
 /** one hand out, palm up (offering, explaining): arm 0 = his right */

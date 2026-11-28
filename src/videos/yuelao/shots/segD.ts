@@ -104,9 +104,12 @@ export const SEG: Segment = {
       return [hangR.clone().lerp(H(-0.05 + 0.012 * Math.cos(a), 0.7 + 0.014 * Math.sin(a), 0.33), e), hangL.clone().lerp(H(0.05 - 0.012 * Math.cos(a), 0.7 - 0.014 * Math.sin(a), 0.33), e)];
     };
     /** both hands thrown up beside his head (alarm), staged for her lens so they never cross his face */
+    // (v9: they go up from where the wringing left them, not from his sides, and up in FRONT of him on an arc: the
+    // straight way from the wring to beside his head passed through his shoulder, and his elbow flipped over on the way)
     const flailH = (k: number): [THREE.Vector3, THREE.Vector3] => {
-      const e = smooth(k), sh = 0.02 * Math.sin(f * 1.6);
-      return [hangR.clone().lerp(VERBS.staged(w, at, -0.27, 1.0 + sh, 0.06), e), hangL.clone().lerp(VERBS.staged(w, at, 0.27, 1.0 - sh, 0.06), e)];   // (0.27: at 0.3 his left sleeve brushed her cloud)
+      const e = smooth(k), sh = 0.012 * Math.sin(f * 0.3), from = worryK > 0.001 ? wringH(worryK) : [hangR, hangL];
+      const fwd = H(0, 0, 0.16 * Math.sin(Math.PI * e)).sub(H(0, 0, 0));
+      return [from[0].clone().lerp(VERBS.staged(w, at, -0.27, 1.0 + sh, 0.06), e).add(fwd), from[1].clone().lerp(VERBS.staged(w, at, 0.27, 1.0 - sh, 0.06), e).add(fwd)];   // (0.27: at 0.3 his left sleeve brushed her cloud)
     };
     // v8 (the owner at 1:41: "Clipping, please fix"): he held the slip by its top edge with his hand up beside his face,
     // and the paper hung down THROUGH the wide sleeve's cuff. Now it STANDS in his fist, held by its foot (the fist covers
@@ -157,7 +160,7 @@ export const SEG: Segment = {
     const bob = 0.012 * Math.sin(f * 0.11), mAt = SMOKE.clone().add(V(0.076, FEET + bob, 0.026));   // (8 cm further from him than the burner's axis: his sleeves clear her cloud)
     const mFace = faceTo(SMOKE, BURN) * 0.6 + faceTo(SMOKE, camP) * 0.4;
     if (seen) {
-      const down = ky(f, [[notUp + 4, 0], [notUp + 12, 1]]), pray = 0.5 + 0.5 * Math.sin(f * 0.21), beg = Math.sin(f * 0.85), bow = Math.max(down, 0.3 * pray * (f < d03 - 4 ? 1 : 0.3));
+      const down = ky(f, [[notUp + 4, 0], [notUp + 12, 1]]), pray = 0.5 + 0.5 * Math.sin(f * 0.21), beg = Math.sin(f * 0.36), bow = Math.max(down, 0.3 * pray * (f < d03 - 4 ? 1 : 0.3));
       const mh = (dx: number, y: number, z: number) => rel(mAt, mFace, dx * MS, y * MS, z * MS);
       // (the palms meet below her chin, in front of her chest; bowed, they rest on the cloud's front rim)
       const palm = (side: number) => mh(0.028 * side, 0.84 + 0.05 * beg * (1 - down) - 0.08 * bow * (1 - down) - 0.18 * down, 0.22 + 0.03 * bow * (1 - down) + 0.14 * down);
