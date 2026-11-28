@@ -1,105 +1,662 @@
 {
- "id": "yuelao-v9-yl-01",
+ "id": "yuelao-music-v9",
  "own_branch": true,
- "model_prefs": [
-  "eleven_v4"
+ "seal_rsa": [
+  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyyJ4RiV1JyIskDMCUU9w\nHcklLAuqe1X6cjlnunTgDkkc++0mUIAoOSR8XwYb+phkJhlqd1HxomySx5pnbwy1\n7To6Qh73wfGDkease72aGt3SlAoOfqR1NRjzGZ4RMFEmhxvZnStBPQPnTqzvXCTY\nSEDjmMqCQu6T54Otf2RrYzPKtaQAH69qRLpGmqueXQJ/34ubZVVE4rj0fr5A5WZZ\neJnfjRzspZuI9fArLDvRd+WYzQkcaxGWnXpsIdTnKwN8U+i6G+rm9Q4mgHWb2zRL\nn4Qoqm7gS4DOVzzFuVdYQp0mbPeorQR6FqPb7l8I3f4f6745CAI6CSYi3ydi/fR4\n0iBoucOFrDvJkn4BsEfNt4MNoW+7+LJ0vzjrJYmj30dhokj0DLLYBuXGC3vyzPVI\nECNAJSqB0G1XbuRXJleYcrU+UrZRmNP2+DqHCNBJ96a5qlKaSbSowGp/U5cn/PiS\n+4LsXnsx6Stmmek7orunNKaSJn2/GbU5cWTGV7mGMXOdAgMBAAE=\n-----END PUBLIC KEY-----\n",
+  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7ipGvGr+/aVGw4GnMFmf\niAmdTASNCEssxvAJ2UfgXzspQxVbt86U00WY1nd6Muttme/vlC3N7tTSqAwsU9Nw\nFliccK2bpA3uvIlOiCLL9g2VX2jJTZamYSd5xY0xh3l9zM+AkMRlWvjjOWv4kFIf\noBwBx7ugTO60F5nh96niAaflogGBCVDaLTgD8lzmJw7eukR3uIH+D+fNoiI6sfo5\nBMeh0L7OINd2udi1r4Hm7S318MP/2fc9z7wXYnxEVARUHiE27JuLEld/XSLq8s7k\nqSOu/DUCd5m276BpUyvcjXZ4D70wvImPyoeTs+EJBc3vkeoR+itnyG3BQR+kSNTW\nTsOUxuimB8OOzUnOjsl7pVRqYx1bXUMwAB//BhQE2sSOB/7oWynR2HNHRfzl0iL/\nLScSFG90+RtA9xrYDOnd085tLWwzUhOfpG5pN5UV1EB5fVSOVSSV5AyR+qOlu+mq\nybrh7nKhSLksk66toaYkZICZTgDu6XJpPXm37UoXEUH9AgMBAAE=\n-----END PUBLIC KEY-----\n"
  ],
- "words": true,
+ "tag": true,
+ "settle": 300,
  "items": [
   {
-   "type": "dialogue",
-   "name": "F06_c2063",
-   "model": "eleven_v4",
-   "seed": 2063,
-   "settings": {
-    "stability": 0.8
-   },
-   "lines": [
-    {
-     "text": "这个也记成，缘分未到。",
-     "voice": {
-      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
-      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
-      "name": "Martin Li"
+   "type": "music",
+   "name": "mus_ab",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Tangled up]",
+      "duration_ms": 8633,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "mischievous tiptoeing pizzicato strings",
+       "comic suspense",
+       "a god caught in a tangle of red threads",
+       "staccato",
+       "playful",
+       "104 BPM",
+       "D major pentatonic"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "dark",
+       "epic"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Title theme]",
+      "duration_ms": 11900,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "bright catchy main theme on dizi",
+       "bouncy",
+       "fawning and eager comedy",
+       "Chinese variety show title music",
+       "light hand drums",
+       "104 BPM",
+       "D major pentatonic",
+       "lands on a confident accent at the end"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "rock",
+       "EDM",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Busy bureau]",
+      "duration_ms": 15767,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "busy office groove",
+       "abacus-like clicking percussion",
+       "the theme played fast and frantic",
+       "overworked",
+       "comic",
+       "112 BPM",
+       "D major pentatonic"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "rock",
+       "EDM",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Deadline]",
+      "duration_ms": 13767,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "worried comic tension",
+       "a ticking woodblock clock",
+       "low pizzicato",
+       "B minor",
+       "the deadline is midnight",
+       "nervous",
+       "112 BPM",
+       "ends abruptly"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "horror",
+       "epic orchestra"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
+    ]
+   }
   },
   {
-   "type": "dialogue",
-   "name": "F06_c2051",
-   "model": "eleven_v4",
-   "seed": 2051,
-   "settings": {
-    "stability": 0.8
-   },
-   "lines": [
-    {
-     "text": "这个也记成，缘分未到。",
-     "voice": {
-      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
-      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
-      "name": "Martin Li"
+   "type": "music",
+   "name": "mus_cd",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Storybook of legends]",
+      "duration_ms": 28567,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "proud storybook showcase",
+       "flowing dizi melody over guzheng arpeggios",
+       "small chimes",
+       "whimsical and grand in a comic way",
+       "like turning the pages of old legends",
+       "92 BPM",
+       "G major pentatonic"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "rock",
+       "EDM",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Deflated]",
+      "duration_ms": 9133,
+      "positive_styles": [
+       "instrumental",
+       "guzheng",
+       "erhu",
+       "deflated and sheepish",
+       "slow sighing erhu phrase",
+       "sparse",
+       "a clock ticking as the morning drifts away",
+       "72 BPM",
+       "E minor"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "epic",
+       "horror"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[A mother's prayer]",
+      "duration_ms": 11200,
+      "positive_styles": [
+       "instrumental",
+       "erhu",
+       "soft guzheng",
+       "temple bell at the start",
+       "incense smoke",
+       "tender and earnest",
+       "a mother praying for her daughter",
+       "warm and a little sad",
+       "76 BPM",
+       "A minor"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "epic",
+       "horror",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Off we go]",
+      "duration_ms": 6400,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "determined",
+       "the theme returns quick and resolute",
+       "rising run",
+       "building momentum",
+       "120 BPM",
+       "D major pentatonic",
+       "ends on a sudden rising swoosh"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "rock",
+       "EDM"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
+    ]
+   }
   },
   {
-   "type": "dialogue",
-   "name": "F06_c2077",
-   "model": "eleven_v4",
-   "seed": 2077,
-   "settings": {
-    "stability": 0.8
-   },
-   "lines": [
-    {
-     "text": "这个也记成，缘分未到。",
-     "voice": {
-      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
-      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
-      "name": "Martin Li"
+   "type": "music",
+   "name": "mus_ef",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Invisible in the office]",
+      "duration_ms": 13600,
+      "positive_styles": [
+       "instrumental",
+       "modern city office",
+       "soft lo-fi beat",
+       "plucky synth",
+       "a guzheng motif sneaking in",
+       "tiptoeing invisible gods",
+       "curious",
+       "96 BPM",
+       "F major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "vocals",
+       "heavy bass",
+       "aggressive",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Left swipes]",
+      "duration_ms": 11067,
+      "positive_styles": [
+       "instrumental",
+       "lo-fi beat",
+       "plucky synth",
+       "guzheng",
+       "comic disaster",
+       "sharp staccato snaps",
+       "the beat stumbles",
+       "panicky",
+       "then a sheepish deflated ending",
+       "96 BPM"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy bass",
+       "aggressive",
+       "dark",
+       "horror"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Blind date at the noodle shop]",
+      "duration_ms": 15267,
+      "positive_styles": [
+       "instrumental",
+       "awkward light bossa nova",
+       "pipa and nylon guitar",
+       "brushed drums",
+       "polite and stiff",
+       "comic awkward pauses",
+       "opens with a quick run as the afternoon flies by",
+       "100 BPM",
+       "C major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "rock",
+       "romantic strings",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Not fated yet]",
+      "duration_ms": 3867,
+      "positive_styles": [
+       "instrumental",
+       "erhu",
+       "pipa",
+       "deflating comic descending phrase",
+       "sparse",
+       "sad trombone feeling on Chinese instruments",
+       "70 BPM"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "epic",
+       "horror"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
+    ]
+   }
   },
   {
-   "type": "dialogue",
-   "name": "H05_p_2131",
-   "model": "eleven_v4",
-   "seed": 2131,
-   "settings": {
-    "stability": 0.8
-   },
-   "lines": [
-    {
-     "text": "我这个……也记成，缘分未到吧。",
-     "voice": {
-      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
-      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
-      "name": "Martin Li"
+   "type": "music",
+   "name": "mus_g",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Where is my thread]",
+      "duration_ms": 6133,
+      "positive_styles": [
+       "instrumental",
+       "night",
+       "quiet plucked strings",
+       "guzheng harmonics",
+       "nervous tiptoe",
+       "frantic but hushed",
+       "84 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "epic",
+       "horror",
+       "loud"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[You again]",
+      "duration_ms": 4500,
+      "positive_styles": [
+       "instrumental",
+       "night",
+       "a gentle celesta music box motif",
+       "soft guzheng",
+       "a small warm hint of romance",
+       "light",
+       "84 BPM",
+       "D major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "epic",
+       "loud"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Done for]",
+      "duration_ms": 4667,
+      "positive_styles": [
+       "instrumental",
+       "night",
+       "solo guzheng",
+       "slow sinking phrase",
+       "lonely",
+       "the moon",
+       "a last held low note that fades to silence",
+       "60 BPM",
+       "D minor"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "strings swell",
+       "epic",
+       "loud"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
+    ]
+   }
   },
   {
-   "type": "dialogue",
-   "name": "H05_p_2137",
-   "model": "eleven_v4",
-   "seed": 2137,
-   "settings": {
-    "stability": 0.8
-   },
-   "lines": [
-    {
-     "text": "我这个……也记成，缘分未到吧。",
-     "voice": {
-      "owner": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
-      "voice_id": "WuLq5z7nEcrhppO0ZQJw",
-      "name": "Martin Li"
+   "type": "music",
+   "name": "mus_ij",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[The old thread]",
+      "duration_ms": 11400,
+      "positive_styles": [
+       "instrumental",
+       "hushed wonder",
+       "soft celesta",
+       "guzheng harmonics",
+       "gentle strings entering",
+       "tender and magical",
+       "starts very quietly from silence",
+       "70 BPM",
+       "D major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "drums",
+       "loud",
+       "epic",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Love theme]",
+      "duration_ms": 7333,
+      "positive_styles": [
+       "instrumental",
+       "warm gentle love theme",
+       "dizi melody",
+       "guzheng",
+       "soft strings",
+       "hopeful",
+       "an extra egg in the noodles",
+       "84 BPM",
+       "D major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "epic",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[It worked]",
+      "duration_ms": 6000,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "joyful burst",
+       "the main theme triumphant and comic",
+       "full ensemble",
+       "festive drums and cymbals",
+       "celebration",
+       "104 BPM",
+       "D major pentatonic"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "rock",
+       "EDM",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Ahem]",
+      "duration_ms": 5567,
+      "positive_styles": [
+       "instrumental",
+       "traditional Chinese instruments",
+       "guzheng",
+       "dizi bamboo flute",
+       "pipa",
+       "light woodblock",
+       "light and wry",
+       "playful",
+       "a sheepish little coda",
+       "pizzicato",
+       "104 BPM",
+       "D major pentatonic"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "dark"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Your thread]",
+      "duration_ms": 12900,
+      "positive_styles": [
+       "instrumental",
+       "warm tender final statement of the theme",
+       "guzheng and dizi",
+       "soft strings",
+       "gentle",
+       "heartfelt",
+       "resolving to a final held chord over the last three seconds",
+       "80 BPM",
+       "D major"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "heavy drums",
+       "epic",
+       "dark"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
+    ]
+   }
   }
  ]
 }
