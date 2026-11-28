@@ -70,7 +70,7 @@ R = [
  ("F03","xm","你能接受九九六吗？","Can you live with 996?",dict(emo="flat")),
  ("F04","xq","不好意思，我回个消息。","Sorry, I need to answer a message.",dict(pre=0.5)),
  ("F05","xm","正好，我修个bug。","Good. I'll fix a bug.",dict(after=0.9)),
- ("F06","yl","……这个，也记“缘分未到”。","...This one too. 'Not fated yet.'",dict(after=0.8,emo="desperate",tts="[defeated] ……这个，也记，缘分未到。")),
+ ("F06","yl","……这个，也记成“缘分未到”。","...This one too. 'Not fated yet.'",dict(after=0.8,emo="desperate",tts="[defeated] ……这个，也记，缘分未到。")),
  # G: rock bottom
  ("G01","yl","线呢？我的线呢！","Where's the thread? My thread!",dict(pre=0.5,emo="frantic",tts="[frantic] 线呢？我的线呢！")),
  ("G02","yl","别动别动——缠您法器上了。","Don't move, don't move. It's wound round your instrument.",dict(screens="别动别动——|缠您法器上了。",after=0.5,emo="picking at the lens, close")),
@@ -82,7 +82,7 @@ R = [
  ("H02","yl","……我？","...Me?",dict(after=1.0,emo="caught, very quiet",tts="[quietly] ……我？")),
  ("H03","yl","当年太忙。想着忙完这阵，就给自己绑一根。","I was too busy back then. I thought: after this rush, I'll tie one for myself.",dict(screens="当年太忙。|想着忙完这阵，|就给自己绑一根。",after=0.7,emo="quiet, looking at the cut thread",tts="[softly, slowly] 当年太忙。想着忙完这阵，就给自己绑一根。")),
  ("H04","yl","这一阵，忙了一千二百年。","The rush has lasted twelve hundred years.",dict(after=1.2,emo="a small dry laugh",tts="[soft, wry] 这一阵，忙了一千二百年。")),
- ("H05","yl","我这个……也记“缘分未到”吧。","Mine... write it down as 'not fated yet', too.",dict(after=1.8,emo="the gag, soft",tts="[very softly] 我这个……也记，缘分未到吧。")),
+ ("H05","yl","我这个……也记成“缘分未到”吧。","Mine... write it down as 'not fated yet', too.",dict(after=1.8,emo="the gag, soft",tts="[very softly] 我这个……也记，缘分未到吧。")),
  # I: the fix
  ("I01","yl","等等。这根线……不是我绑的。","Wait. This thread... I didn't tie it.",dict(pre=0.6,screens="等等。|这根线……不是我绑的。",emo="noticing, slow",tts="[noticing] 等等。[puzzled] 这根线……不是我绑的。")),
  ("I02","yl","早就在这儿了。让我的线，盖住了。","It was here all along. Buried under mine.",dict(screens="早就在这儿了。|让我的线，盖住了。",after=0.5,emo="wonder")),

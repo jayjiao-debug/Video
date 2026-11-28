@@ -35,6 +35,7 @@ import type { Acc, FaceKit, OutfitKit, P2, PartKit, Rig } from "../../group/kit/
 import { inkEye, type EyeSet, type InkEyeO } from "../../romeo/acc/eyes";
 import { shade, turned } from "../../group/kit/rigacc/shapes";
 import { leafGeo } from "../../wanbi/acc/envoy";
+import { NOINK } from "../../vasa/ink";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -342,22 +343,93 @@ export const cloudBeard = (o: { col?: string; len?: number; wide?: number; face?
         g.lineWidth = 2.2;
         curlAt(g, 12, 0.5 * 256, 5, -1); curlAt(g, 52, 0.72 * 256, 5, 1); curlAt(g, 20, 0.86 * 256, 4, -1);
       }, `ylBeard|${col}`);
-      const mesh = b.solid("head", cloudBeardGeo(b.toM, len, wide, 0.42), { map, paint: "hair", ink: 0.0085 });
-      // drawn at its true depth against the body (people.ts addPerson: freeDepth): a hand in front of it is in front
-      mesh.userData.under = true; mesh.userData.rjFreeDepth = true;
-      // it hangs from a pivot at the head's middle that turns about the head's upright axis toward the drawn face (as
-      // the kit's long beard), and draws back into the head with the face in a back view
+      const geo = cloudBeardGeo(b.toM, len, wide, 0.42);
+      const mesh = b.solid("head", geo, { map, paint: "hair", ink: 0.0085 });
+      // v8 (the owner on the v7 cut, 0:49: "His beard is clipping with head outline sometimes when he looks down, throughout
+      // the whole film"). Two things were wrong. (1) The beard was a child of the head, so it pitched with it: when he
+      // looked down it swung back into his chest and behind the head's ink ring, and the ring ran across the white.
+      // (2) It was drawn at its free depth against the head, so whether the ring or the beard won was a matter of the
+      // pose. Now: it HANGS BY GRAVITY from the head's middle (below), it is drawn with the body, UNDER the head (the
+      // skin and the face always cover it; a hand in front of it is still in front of it: both are in the body's pass),
+      // and the ring is taken off inside the beard's own outline by its RING COVER (below), in every pose.
+      mesh.userData.under = true;
       const head = mesh.parent!, pv = new THREE.Group();
       head.add(pv); pv.add(mesh);
+      // THE RING COVER: the beard's own shape once more, drawn with the head, only on the pixels of the head's ink ring
+      // (ringCovers sets the stencil for that once the rig is built: the skin and its ring carry a mark of their own),
+      // and laid flat just in front of the head's edge (the plane where a ball's outline lies, and a little nearer):
+      // in front of the ring, behind every part of the skin but its last sliver. So the white of the drawn beard runs
+      // on into the hanging beard with no line across it, and nothing of the face is ever covered.
+      const cmat = b.paint("head", { map, paint: "hair" }), headU = { value: new THREE.Vector4(0, 0, 0, b.R) }, nearU = { value: 0.12 * b.R };
+      const cbase = cmat.onBeforeCompile;
+      cmat.onBeforeCompile = function (this: THREE.Material, sh, renderer) {
+        cbase.call(this, sh, renderer);
+        const A = "gl_Position = projectionMatrix * mvPosition;\nvWP", FN = "vec3 n = normalize( vWN );\n  if ( !gl_FrontFacing ) n = -n;";
+        const FL = "col = mix( col, col * uLit.x + vec3( uLit.y ) * uTint, step( 1e-3, uLit.x ) * gk * smoothstep( uGrad.y, uGrad.z, gu ) );";
+        if (!sh.vertexShader.includes(A) || !sh.vertexShader.includes("uniform float uPull;") || !sh.fragmentShader.includes(FN) || !sh.fragmentShader.includes(FL) || !sh.fragmentShader.includes("uniform vec3 uKey;")) { console.log("QA: cloudBeard: the rig's part shader is not as expected (rig3d.ts changed?): no ring cover"); return; }
+        sh.uniforms.uYlHead = headU; sh.uniforms.uYlNear = nearU;
+        sh.vertexShader = sh.vertexShader.replace("uniform float uPull;", "uniform float uPull; uniform vec4 uYlHead; uniform float uYlNear;")
+          .replace(A, "{ vec4 ylH = viewMatrix * vec4( uYlHead.xyz, 1.0 ); float ylZ = ylH.z + uYlHead.w * uYlHead.w / max( length( ylH.xyz ), 1e-3 ) + uYlNear; mvPosition.xyz *= ylZ / min( mvPosition.z, -1e-4 ); }\n" + A);
+        // ITS LIGHT. What shows in the ring is the beard's root, whose own surface turns every way (a grey strip): the
+        // cover is lit as a flat piece facing the camera, the tone the hanging beard has just below the ring. The head's
+        // white band is darker along the head's lower edge (the rig shades hair under the ball), so the cover starts in
+        // that tone at the head's edge and clears to its own by the ring's outer edge: one soft shade under the chin
+        sh.fragmentShader = sh.fragmentShader.replace(FN, `vec3 n; vec3 ylF;
+  {
+    vec3 ylV = normalize( cameraPosition - vWP ), ylC = uYlHead.xyz - cameraPosition;
+    float ylD = max( length( ylC ), 1e-3 );
+    vec3 ylA = ylC / ylD;
+    float ylS = length( -ylV - ylA * dot( -ylV, ylA ) ) / max( uYlHead.w / ylD, 1e-5 );
+    n = ylV;
+    ylF = mix( vec3( 0.9, 0.91, 0.99 ), vec3( 1.0 ), smoothstep( 0.96, 1.07, ylS ) );
+  }`).replace(FL, FL + "\n  col *= ylF;").replace("uniform vec3 uKey;", "uniform vec4 uYlHead; uniform vec3 uKey;");
+      };
+      const ckey = cmat.customProgramCacheKey;
+      cmat.customProgramCacheKey = function (this: THREE.Material) { return ckey.call(this) + "|ylRingCover"; };
+      const cover = new THREE.Mesh(geo, cmat);
+      cover.layers.set(NOINK); cover.castShadow = false; cover.frustumCulled = false; cover.userData.ylRingCover = true;
+      pv.add(cover);
+      // IT HANGS from a pivot at the head's middle: upright in the world whatever the head does (a nod, a tilt, a look
+      // down), turned about the upright toward the drawn face (as the kit's long beard); when the body leans BACK it
+      // lies along the chest instead (it would hang through it); with the face in a back view it draws back into the
+      // head and is gone.
+      const qh = new THREE.Quaternion(), qd = new THREE.Quaternion(), qx = new THREE.Quaternion(), ph = new THREE.Vector3(), sc = new THREE.Vector3();
+      const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
       everyFrame(pv, () => {
         const root = head.parent?.parent, fy = root ? (root.userData.hmFaceYaw as number | undefined) : undefined;
-        if (fy === undefined) { pv.rotation.y = 0; pv.visible = true; pv.scale.set(1, 1, 1); return; }
-        const e = head.matrixWorld.elements, on = smooth((root!.userData.hmFaceOn as number | undefined) ?? 1);
-        pv.rotation.y = clamp(wrapA(fy - Math.atan2(e[8], e[10])), -rad(50), rad(50));
+        head.matrixWorld.decompose(ph, qh, sc);
+        headU.value.set(ph.x, ph.y, ph.z, b.R * Math.max(sc.x, sc.y, sc.z));
+        const e = head.matrixWorld.elements, hy = Math.atan2(e[8], e[10]), yaw = fy === undefined ? hy : hy + clamp(wrapA(fy - hy), -rad(50), rad(50));
+        const te = head.parent ? head.parent.matrixWorld.elements : e, ul = Math.hypot(te[4], te[5], te[6]) || 1;
+        const back = -((te[4] * Math.sin(yaw) + te[6] * Math.cos(yaw)) / ul);            // > 0: the top of the body leans back
+        qd.setFromAxisAngle(AY, yaw);
+        if (back > 0) qd.multiply(qx.setFromAxisAngle(AX, -Math.asin(clamp(back, 0, 1))));
+        pv.quaternion.copy(qh).invert().multiply(qd);
+        if (fy === undefined) { pv.visible = true; pv.scale.set(1, 1, 1); return; }
+        const on = smooth((root!.userData.hmFaceOn as number | undefined) ?? 1);
         pv.visible = on > 0.02; pv.scale.set(0.3 + 0.7 * on, 0.45 + 0.55 * on, 0.3 + 0.7 * on);
       });
     },
   };
+};
+/** THE RING COVERS' LAYERING (see cloudBeard): call once after the rig built the figure (people.ts addPerson). Each
+ *  cover is drawn right after the head's skin and its ink ring, only where one of the two was drawn (the stencil mark
+ *  the rig gives the skin and its ring: rig3d.ts SKIN_BIT), and leaves the stencil as it is. */
+export const ringCovers = (r: Rig): number => {
+  let skin: THREE.Mesh | null = null, n = 0;
+  r.group.traverse((o3) => { const m = o3 as THREE.Mesh; if (m.isMesh && !m.userData.depthOnly && !m.userData.hull && !Array.isArray(m.material) && m.material.customProgramCacheKey().startsWith("rig3-face")) skin = m; });
+  const sm = skin ? ((skin as THREE.Mesh).material as THREE.Material) : null;
+  r.group.traverse((o3) => {
+    const m = o3 as THREE.Mesh;
+    if (!m.isMesh || !m.userData.ylRingCover) return;
+    if (!sm || !sm.stencilWrite) { m.visible = false; return; }
+    const mat = m.material as THREE.Material;
+    mat.stencilWrite = true; mat.stencilRef = sm.stencilRef; mat.stencilFunc = THREE.EqualStencilFunc; mat.stencilFuncMask = 0xff;
+    mat.stencilFail = mat.stencilZFail = mat.stencilZPass = THREE.KeepStencilOp; mat.needsUpdate = true;
+    m.renderOrder = (skin as THREE.Mesh).renderOrder + 0.2; n++;
+  });
+  if (!sm) console.log("QA: ringCovers: the rig's head is not as expected (rig3d.ts changed?): the ring covers are off");
+  return n;
 };
 
 // ========================================================================================================== FOREHEAD
@@ -424,22 +496,29 @@ export const backHair = (o: { col?: string; y?: number; from?: number; puff?: nu
  *  keep bare forehead under the hair at every camera height. Call once after the rig built the figure (people.ts
  *  addPerson); guarded like romeo/acc/figure.ts baldHead. */
 type RigHairU = { faceU?: { uHair?: { value: THREE.Texture }; uHairPart?: { value: THREE.Vector4 } } };
-export type Combed = { front?: number; temple?: number; ear?: number; nape?: number };
+/** v8 (the owner on the v7 cut, 2:36 and 3:46: "His hair and pattern on his cloths is off", "His hair is detached and
+ *  floating", "Same issue with his back hair and cloth"): the line stopped 130 deg from the crown at the back, so the
+ *  lower third of the ball was bare skin from behind (the same fault su/acc/figure.ts napeHair cured for the rest of
+ *  the cast, which this lookup had replaced), and the rig's "long" hair hung a loose lobe under it. Now the hair goes
+ *  on down the WHOLE back of the head: from `from` deg round (just behind the temple) it sweeps down to `nape` deg
+ *  from the crown (the bottom of the ball, inside the collar) by `full` deg round, and his look's hair kind is one
+ *  without the hanging lobe (people.ts). */
+export type Combed = { front?: number; temple?: number; nape?: number; from?: number; full?: number };
 const combedTex = new Map<string, THREE.DataTexture>();
 export const combedLine = (o: Combed, a: number): number => {
-  const front = o.front ?? 42, temple = o.temple ?? 50, ear = o.ear ?? 105, nape = o.nape ?? 130;
-  return front + (temple - front) * smooth((a - 40) / 30) + (ear - temple) * smooth((a - 70) / 40) + (nape - ear) * smooth((a - 110) / 50);
+  const front = o.front ?? 42, temple = o.temple ?? 50, nape = o.nape ?? 176, from = o.from ?? 72, full = o.full ?? 126;
+  return front + (temple - front) * smooth((a - 40) / 30) + (nape - temple) * smooth((a - from) / Math.max(1, full - from));
 };
 export const combedBack = (r: Rig, o: Combed = {}): boolean => {
   const u = (r as unknown as RigHairU).faceU;
   if (!u?.uHair || !(u.uHair.value instanceof THREE.DataTexture) || !u.uHairPart) { console.log("QA: combedBack: the rig's head has no uHair lookup (rig3d.ts changed?): the hair stays as the rig draws it"); return false; }
-  const key = [o.front, o.temple, o.ear, o.nape].join("|");
+  const key = [o.front, o.temple, o.nape, o.from, o.full].join("|");
   let t = combedTex.get(key);
   if (!t) {
     // (the rig's own format: 256 samples round the head from -180 deg, 16 bits of deg / 180 in R and G)
     const N = 256, data = new Uint8Array(N * 4);
     for (let k = 0; k < N; k++) {
-      const az = -Math.PI + ((k + 0.5) / N) * 2 * Math.PI, v = Math.round((clamp(combedLine(o, (Math.abs(az) * 180) / Math.PI), 8, 150) / 180) * 65535);
+      const az = -Math.PI + ((k + 0.5) / N) * 2 * Math.PI, v = Math.round((clamp(combedLine(o, (Math.abs(az) * 180) / Math.PI), 8, 178) / 180) * 65535);
       data[k * 4] = v >> 8; data[k * 4 + 1] = v & 255; data[k * 4 + 3] = 255;
     }
     t = new THREE.DataTexture(data, N, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -448,6 +527,70 @@ export const combedBack = (r: Rig, o: Combed = {}): boolean => {
   }
   u.uHair.value = t;
   u.uHairPart.value = new THREE.Vector4(0, 0, 0, 0);
+  return true;
+};
+
+/** THE BEARD GOES ROUND THE HEAD, AND THE HAIR IS COMBED (v8; the owner on the v7 cut, 2:53: "His beard can we do all
+ *  around?"). The beard is drawn on the face drawing, and the rig lays that drawing only on the half of the ball that
+ *  faces along the face direction (it fades out between 0.2 and 0 of the ball's facing there). In a three-quarter or
+ *  side view the ball shows past that edge, and there the beard simply stopped: a bare skin patch between the beard
+ *  and the hair. This paints the head's own skin shader (this figure's material only; the rig file is not touched):
+ *    - behind the drawing's edge everything below the beard's upper edge is hair: the beard goes on round the jaw to
+ *      the back of the head, where it meets the hair (combedBack). The edge is given in the drawing's own frame (it
+ *      slides and tips with the face): `limb` at the drawing's edge (where the drawn beard meets it), rising to `back`
+ *      (in ball radii above the drawing's middle) by `behind` (the facing there, below 0), the sideburn up to the hair.
+ *      The hairline's ink line is left out where it would cross that white. With the face drawing off (a back view:
+ *      the rig fades it out) the band goes all the way round, so the side of a turned head is hair, brow and beard,
+ *      not a blank.
+ *    - `comb` soft strokes round the head, each from near the topknot down toward the hairline or the nape, `combW`
+ *      of their spacing wide, `combK` as dark as the hair: the hair is combed up into the knot (and reads as hair, not
+ *      as a white ball, from behind).
+ *  Call once after the rig built the figure. If the rig's shader is not as expected it changes nothing and says so. */
+export const roundBeard = (r: Rig, o: { limb?: number; back?: number; behind?: number; comb?: number; combW?: number; combK?: number } = {}): boolean => {
+  let skin: THREE.Mesh | null = null;
+  r.group.traverse((o3) => { const m = o3 as THREE.Mesh; if (m.isMesh && !m.userData.depthOnly && !m.userData.hull && !Array.isArray(m.material) && m.material.customProgramCacheKey().startsWith("rig3-face")) skin = m; });
+  if (!skin) { console.log("QA: roundBeard: the rig's head is not as expected (rig3d.ts changed?): the beard stops at the face drawing's edge"); return false; }
+  const mat = (skin as THREE.Mesh).material as THREE.Material, base = mat.onBeforeCompile;
+  const U = {
+    uYlBeard: { value: new THREE.Vector4(o.limb ?? -0.09, o.back ?? 0.42, o.behind ?? -0.35, 1) },
+    uYlComb: { value: new THREE.Vector4(o.comb ?? 26, o.combW ?? 0.055, o.combK ?? 0.86, (o.comb ?? 26) > 0 ? 1 : 0) },
+  };
+  const A1 = "base = mix( base, hairC, hm );", A2 = "base = mix( base, uInk, max( il, pl * hm ) );", A3 = "float cov = max( hm, bm ) * ( 1.0 - f.a * fm );", A0 = "uniform sampler2D uHair;";
+  mat.onBeforeCompile = function (this: THREE.Material, sh, renderer) {
+    base.call(this, sh, renderer);
+    const fs = sh.fragmentShader;
+    if (![A0, A1, A2, A3].every((a) => fs.includes(a))) { console.log("QA: roundBeard: the rig's head shader is not as expected (rig3d.ts changed?): the beard stops at the face drawing's edge"); return; }
+    Object.assign(sh.uniforms, U);
+    sh.fragmentShader = fs.replace(A0, "uniform vec4 uYlBeard; uniform vec4 uYlComb; " + A0).replace(A1, /* glsl */ `
+  // 月老 v8: the beard goes on round the head behind the face drawing's edge; the hair is combed
+  float ylZ = dot( n, uFF );
+  float ylE = mix( uYlBeard.x, uYlBeard.y, 1.0 - smoothstep( uYlBeard.z, 0.2, ylZ ) );
+  float ylQw = 0.5 * clamp( fwidth( q.y ), 1e-4, 0.06 );
+  float ylBand = uYlBeard.w * ( 1.0 - smoothstep( ylE - ylQw, ylE + ylQw, q.y ) ) * ( 1.0 - smoothstep( 0.12, 0.25, ylZ ) * uFaceOn );
+  float ylHair = max( hm, ylBand );
+  {
+    float ya = az * uYlComb.x / 6.28318531, yi = floor( ya ), yf = abs( ya - yi - 0.5 );
+    float yh = fract( sin( yi * 12.9898 + 4.1 ) * 43758.5453 ), yg = fract( sin( yi * 78.233 + 1.7 ) * 12345.678 );
+    float yw = clamp( fwidth( ya ), 1e-4, 1.0 ), ysw = uYlComb.y * ( 0.55 + 0.9 * yh );
+    float ys = 1.0 - smoothstep( ysw - 0.5 * yw, ysw + 0.5 * yw, yf );
+    float y0 = 0.3 + 0.45 * yg, y1 = y0 + 0.5 + 1.9 * yh;
+    ys *= smoothstep( y0, y0 + 0.12, th ) * ( 1.0 - smoothstep( y1 - 0.25, y1, th ) );
+    ys *= clamp( ( ysw / yw ) * 2.0 - 0.6, 0.0, 1.0 );
+    ys *= 1.0 - smoothstep( -0.1, -0.03, hd ) * ( 1.0 - ylBand );
+    hairC = mix( hairC, hairC * uYlComb.z, ys * uYlComb.w );
+  }
+  base = mix( base, hairC, ylHair );`).replace(A2, /* glsl */ `
+  // (the hairline's ink at one width wherever it runs: the rig measures it up and down the head, so where the line
+  // comes steeply down behind the temple it thinned to nothing; none where the beard's white meets the hair's; and
+  // the steep part fades out toward the head's outline, where it would lie along the outline as a second line)
+  float ylG = max( length( vec2( dFdx( hd ), dFdy( hd ) ) ) / max( length( vec2( dFdx( th ), dFdy( th ) ) ), 1e-6 ), 1.0 );
+  float ylIl = ( 1.0 - smoothstep( uHairInk - hw / ylG, uHairInk + hw / ylG, abs( hd ) / ylG ) ) * step( 1e-4, uHairInk ) * ( 1.0 - ylBand ) * mix( smoothstep( 0.22, 0.5, ndv ), 1.0, 1.0 / ylG );
+  base = mix( base, uInk, max( ylIl, pl * hm ) );`).replace(A3, "float cov = max( ylHair, bm ) * ( 1.0 - f.a * fm );");
+  };
+  // (the key is built on the one before it: the kit's rim light, kit/fx/rim.ts, has its own edits on this material)
+  const baseKey = mat.customProgramCacheKey;
+  mat.customProgramCacheKey = function (this: THREE.Material) { return baseKey.call(this) + "|ylRoundBeard"; };
+  mat.needsUpdate = true;
   return true;
 };
 
@@ -584,28 +727,49 @@ export const wideSleeves = (o: { col?: string; cuff?: string; lining?: string; w
 // ============================================================================================================== ROBE
 /** where the kit robe puts its sash (garb.ts SASH_T / SASH_H) */
 const SASH_T = 0.385, SASH_H = 0.042;
+/** the medallion on his back: its height on the body and its radius in metres (about 0.1 of the body's height). The
+ *  collar's back lobes end above it (cloudCollar) */
+const BACK_T = 0.545, BACK_R = 0.048;
 const bend = (a: P2, k: P2, b: P2, n = 10): P2[] => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, s = 1 - t; return [s * s * a[0] + 2 * s * t * k[0] + t * t * b[0], s * s * a[1] + 2 * s * t * k[1] + t * t * b[1]] as P2; });
-/** a cloud roundel (团云) of radius rm metres at (az, t) on the clothes, in lines of colour col */
-const roundel = (c: OutfitKit, az: number, t: number, rm: number, col: string, lw: number) => {
+/** a cloud roundel (团云) of radius rm metres at (az, t) on the clothes, in lines of colour col. rich = the medallion
+ *  on his back: a second ring inside the first, small scrolls between the two at the four sides, a fuller cloud */
+const roundel = (c: OutfitKit, az: number, t: number, rm: number, col: string, lw: number, rich = false) => {
   const [x, y] = c.P(az, t), ry = rm * c.pxUp(t), rx = (c.az(rm, t) / 360) * c.W, g = c.g;
   for (const dx of [0, -c.W, c.W]) {
     if (x + dx + rx < 0 || x + dx - rx > c.W) continue;
     g.save(); g.translate(x + dx, y); g.scale(rx / ry, 1); g.strokeStyle = col; g.lineWidth = lw; g.lineCap = "round";
     g.beginPath(); g.arc(0, 0, ry, 0, Math.PI * 2); g.stroke();
-    curlAt(g, -ry * 0.32, ry * 0.08, ry * 0.42, -1); curlAt(g, ry * 0.32, ry * 0.08, ry * 0.42, 1);
-    g.beginPath(); g.moveTo(-ry * 0.62, ry * 0.5); g.quadraticCurveTo(0, ry * 0.18, ry * 0.62, ry * 0.5); g.stroke();
+    if (rich) {
+      g.lineWidth = lw * 0.55;
+      g.beginPath(); g.arc(0, 0, ry * 0.8, 0, Math.PI * 2); g.stroke();
+      const k = 0.6;                                   // the cloud sits inside the inner ring
+      g.lineWidth = lw * 0.8;
+      curlAt(g, -ry * 0.3 * k, -ry * 0.02, ry * 0.4 * k, -1); curlAt(g, ry * 0.3 * k, -ry * 0.02, ry * 0.4 * k, 1);
+      g.beginPath(); g.moveTo(-ry * 0.6 * k, ry * 0.42 * k); g.quadraticCurveTo(0, ry * 0.08 * k, ry * 0.6 * k, ry * 0.42 * k); g.stroke();
+      g.beginPath(); g.moveTo(-ry * 0.34 * k, ry * 0.7 * k); g.quadraticCurveTo(0, ry * 0.46 * k, ry * 0.34 * k, ry * 0.7 * k); g.stroke();
+      g.beginPath(); g.arc(0, -ry * 0.5 * k, ry * 0.07, 0, Math.PI * 2); g.fillStyle = col; g.fill();
+    } else {
+      curlAt(g, -ry * 0.32, ry * 0.08, ry * 0.42, -1); curlAt(g, ry * 0.32, ry * 0.08, ry * 0.42, 1);
+      g.beginPath(); g.moveTo(-ry * 0.62, ry * 0.5); g.quadraticCurveTo(0, ry * 0.18, ry * 0.62, ry * 0.5); g.stroke();
+    }
     g.restore();
   }
 };
-/** ON THE KIT ROBE (list it after robe()): gold cloud scrolls along the two collar bands and large faint cloud
- *  roundels on the cloth (front, sides, back), a gold line along the sash's edges. col = the robe's cloth. */
+/** ON THE KIT ROBE (list it after robe()): gold cloud scrolls along the two collar bands, a gold line along the sash's
+ *  edges, and the cloud roundels. v8 (the owner on a back view: "pattern on his cloths is off"): six faint roundels
+ *  were scattered where the sash and the collar cut through them. Now every roundel stands clear in the cloth between
+ *  the sash's top (t 0.427) and the collar's lobes (t 0.64 and up): ONE medallion in gold thread in the middle of his
+ *  back, the place a robe wears its emblem, and a small faint one on each side of the chest. col = the robe's cloth. */
 export const robeTrim = (o: { col?: string; band?: string; roundels?: boolean } = {}): Acc => {
   const col = o.col ?? YL.red, band = o.band ?? YL.gold, rd = o.roundels ?? true;
   return {
-    name: "robeTrim", slots: [], key: ["ylRobeTrim", col, band, rd].join("|"),
+    name: "robeTrim", slots: [], key: ["ylRobeTrim2", col, band, rd].join("|"),
     outfit(c) {
       const P = c.P, ch = c.chin, g = c.g;
-      if (rd) for (const [az, t, r] of [[-52, 0.6, 0.06], [64, 0.47, 0.055], [-118, 0.66, 0.06], [128, 0.55, 0.06], [180, 0.7, 0.065], [-160, 0.47, 0.055]] as [number, number, number][]) roundel(c, az, t, r, shade(col, 0.88), 4);
+      if (rd) {
+        for (const az of [-58, 58]) roundel(c, az, 0.535, 0.04, shade(col, 0.88), 4);
+        roundel(c, 180, BACK_T, BACK_R, shade(band, 0.92), 4.2, true);
+      }
       // the collar bands (where the kit robe draws them): a darker line down the middle and small curls along it
       const over = bend(P(46, 1), P(20, ch - 0.1), P(-34, SASH_T + SASH_H - 0.01), 14), under = bend(P(-46, 1), P(-24, ch - 0.06), P(3, ch - 0.215), 10);
       g.strokeStyle = shade(band, 0.66); g.lineWidth = 2.6; g.lineCap = "round";
@@ -723,7 +887,7 @@ export const officialBadge = (o: { field?: string; edge?: string } = {}): Acc =>
 export const cloudCollar = (o: { col?: string; edge?: string } = {}): Acc => {
   const col = o.col ?? YL.cream, edge = o.edge ?? YL.gold;
   return {
-    name: "cloudCollar", slots: ["shoulder"], key: ["ylCollar", col, edge].join("|"),
+    name: "cloudCollar", slots: ["shoulder"], key: ["ylCollar2", col, edge].join("|"),
     outfit(c) {
       const P = c.P, t1 = c.chin + 0.04, lobe = (a0: number, a1: number, low: number) => {
         const pts: P2[] = [P(a0, t1)];
@@ -731,7 +895,25 @@ export const cloudCollar = (o: { col?: string; edge?: string } = {}): Acc => {
         pts.push(P(a1, t1));
         return pts;
       };
-      for (const [a0, a1, low] of [[-92, -28, 0.64], [-28, 28, 0.6], [28, 92, 0.64], [92, 152, 0.66], [152, 208, 0.62], [-152, -92, 0.66]] as [number, number, number][]) c.poly(lobe(a0, a1, low), col, edge, 5);
+      // v8: the lobe in the middle of the back ends level with its neighbours (it hung lower and crowded the cloth
+      // where the medallion now is); every lobe has a second, fine gold line inside its edge and a small cloud scroll
+      const inner = (a0: number, a1: number, low: number) => {
+        const pts: P2[] = [], m = (a1 - a0) * 0.13;
+        for (let i = 0; i <= 12; i++) { const u = i / 12, az = lerp(a0 + m, a1 - m, u), tt = lerp(t1 - 0.02, low + 0.03, Math.sin(Math.PI * u) ** 0.7); pts.push(P(az, tt)); }
+        return pts;
+      };
+      const g = c.g;
+      for (const [a0, a1, low] of [[-92, -28, 0.64], [-28, 28, 0.6], [28, 92, 0.64], [92, 152, 0.66], [152, 208, 0.66], [-152, -92, 0.66]] as [number, number, number][]) {
+        c.poly(lobe(a0, a1, low), col, edge, 5);
+        c.line(inner(a0, a1, low), shade(edge, 0.9), 1.8);
+        const [x, y] = P((a0 + a1) / 2, low + 0.075), r = 0.011 * c.pxUp(low + 0.075), k = ((c.az(0.011, low + 0.075) / 360) * c.W) / r;
+        for (const dx of [0, -c.W, c.W]) {
+          if (x + dx < -40 || x + dx > c.W + 40) continue;
+          g.save(); g.translate(x + dx, y); g.scale(k, 1); g.strokeStyle = shade(col, 0.8); g.lineWidth = 2.2; g.lineCap = "round";
+          curlAt(g, -r * 0.5, 0, r * 0.62, -1); curlAt(g, r * 0.5, 0, r * 0.62, 1);
+          g.restore();
+        }
+      }
     },
   };
 };

@@ -26,18 +26,23 @@ import { robe, pendant } from "../../kit/acc/garb";
 import { topknot } from "../../kit/acc/headwear";
 import { glasses, phone, pen } from "../group/kit/rigacc";
 import { hardHat } from "../group/kit/rigacc/hardhat";
-import { YL, hemmed, ylEyes, longBrows, cloudMoustache, cloudBeard, forehead, wideSleeves, robeTrim, moonToken, officialBadge, cloudCollar, combedBack, type Combed } from "./acc/yl";
+import { YL, hemmed, ylEyes, longBrows, cloudMoustache, cloudBeard, forehead, wideSleeves, robeTrim, moonToken, officialBadge, cloudCollar, combedBack, roundBeard, ringCovers, type Combed } from "./acc/yl";
 
 /** a Person (su's) + the legs' colours + bald (acc/yl.ts: no hair painted on the head ball at all; his hair is 3D) +
- *  combed (acc/yl.ts combedBack: the painted hair drawn back, clear of the face drawing; deg from the crown) */
-export type Person = SuPerson & { legs?: { leg?: string; foot?: string }; bald?: boolean; combed?: Combed };
+ *  combed (acc/yl.ts combedBack: the painted hair drawn back, clear of the face drawing; deg from the crown) +
+ *  round (acc/yl.ts roundBeard: the beard goes on round the head behind the face drawing, the hair is combed) */
+export type Person = SuPerson & { legs?: { leg?: string; foot?: string }; bald?: boolean; combed?: Combed; round?: boolean };
 export function addPerson(rc: RigCast, p: Person): Rig {
   const r = addSuPerson(rc, p);
   if (p.legs) legColours(r, p.legs);
   if (p.bald) baldHead(r);
   if (p.combed) combedBack(r, p.combed);
-  // (parts marked for their true depth, acc/yl.ts cloudBeard: a hand in front of the beard is drawn in front of it)
+  if (p.round) roundBeard(r);
+  // (parts marked for their true depth: none of 月老's since v8, acc/yl.ts cloudBeard says why; the call stays for parts
+  // of other films' accessories that mark themselves)
   freeDepth(r);
+  // (the beard's ring cover, acc/yl.ts cloudBeard: drawn only on the head's own ink ring)
+  ringCovers(r);
   return r;
 }
 const face = (eyes: Expr, mouth: Expr, brows: Expr, marks?: Expr): RigFace => ({ eyes, mouth, brows, marks: marks ?? brows });
@@ -75,9 +80,12 @@ const ylAcc = (extra: Acc[] = []): Acc[] => [
   ...extra,
 ];
 /** 月老, look C (the lead from v7): see the head of this file. combed = his painted hairline (acc/yl.ts combedBack) */
-export const YL_HAIR: Combed = { front: 42, temple: 50, ear: 105, nape: 130 };
+export const YL_HAIR: Combed = { front: 42, temple: 50, nape: 176, from: 72, full: 126 };
 export const YUELAO: Person = {
-  name: "yuelao", scale: 0.98, expr: face("smile", "smile", "neutral") as unknown as Expr, look: { ...YL_LOOK, hair: "long", width: 1.1 }, combed: YL_HAIR,
+  // (v8: hair kind "bob", not "long": the rig hangs a loose lobe of hair behind a "long" head, which floated under his
+  // head from behind (the owner on the v7 cut: "His hair is detached and floating"); all his hair goes up into the
+  // topknot. The kind only sets how far up the face may slide, 52 deg from the crown in front for both.)
+  name: "yuelao", scale: 0.98, expr: face("smile", "smile", "neutral") as unknown as Expr, look: { ...YL_LOOK, hair: "bob", width: 1.1 }, combed: YL_HAIR, round: true,
   acc: () => [
     ...ylRobe(), cloudCollar(), ...ylFace({ beard: cloudBeard({ len: 2.9, wide: 0.95 }), forehead: false }),
     // (v7: the pin stands 0.24 head radii out of each side of the knot, not 0.4: in his close-ups the longer pin reached the
@@ -88,7 +96,7 @@ export const YUELAO: Person = {
   limbs: { hand: SKIN.old, arm: COL.red }, nape: false,
 };
 /** v6's look (option A, 月下仙翁): bald, a small white topknot tied in red, the shorter beard, forehead lines */
-export const YUELAO_A: Person = { ...YUELAO, name: "yuelaoA", look: YL_LOOK, combed: undefined, bald: true, acc: () => ylAcc() };
+export const YUELAO_A: Person = { ...YUELAO, name: "yuelaoA", look: YL_LOOK, combed: undefined, round: false, bald: true, acc: () => ylAcc() };
 /** option B (天庭书吏): white hair under a red official's cap (幞头) with short wings, a short beard and moustache, a
  *  navy badge on his chest with the crescent and a red thread */
 export const YUELAO_B: Person = {
