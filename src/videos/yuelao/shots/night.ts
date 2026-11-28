@@ -90,6 +90,36 @@ export type OldO = {
   clean?: number;
   /** 0..1: someone has looked at it (scene I): it is picked out of the stone it lies on. 0 in scenes G and H */
   seen?: number;
+  /** scene I (v8): his knot has been lifted off it at `at`. Within d metres along it from there it is picked out of the
+   *  dust (seen 1, with `clean`); beyond that it is still the unnoticed line in the stone. d grows: the look of it runs
+   *  out along the thread both ways from where it was uncovered. */
+  wake?: { at: THREE.Vector3; d: number };
+};
+/** the run of a thread between two lengths along it (m from its first point), its two ends cut exactly there */
+const span = (pts: THREE.Vector3[], s0: number, s1: number): THREE.Vector3[] => {
+  const out: THREE.Vector3[] = [];
+  let s = 0;
+  const add = (q: THREE.Vector3) => { if (!out.length || out[out.length - 1].distanceTo(q) > 0.001) out.push(q); };
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], l = a.distanceTo(b), e = s + l;
+    if (l > 1e-9 && e >= s0 && s <= s1) {
+      if (!out.length) add(a.clone().lerp(b, Math.max(0, (s0 - s) / l)));
+      add(a.clone().lerp(b, Math.min(1, (s1 - s) / l)));
+    }
+    s = e;
+  }
+  return out;
+};
+/** how far along a thread (m from its first point) it passes nearest to a point (flat distance), and its whole length */
+const nearRun = (pts: THREE.Vector3[], p: THREE.Vector3): { s: number; L: number } => {
+  let best = Infinity, at = 0, s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], l = a.distanceTo(b), dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz;
+    const u = l2 > 1e-12 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / l2)) : 0, d = Math.hypot(p.x - a.x - dx * u, p.z - a.z - dz * u);
+    if (d < best) { best = d; at = s + u * l; }
+    s += l;
+  }
+  return { s: at, L: s };
 };
 /** its thickness while the dust is on it (a furred, dusty thread is thicker than a clean one) */
 const OLD_R = 0.0072;
@@ -115,7 +145,15 @@ export const oldLine = (w: World, k: number, o: OldO = {}) => {
     pts = from.map((p, i) => p.lerp(to[i], e));
   }
   const lit = o.lit ?? (q > 0 ? 1 : 0);
-  if (lit <= 0.001) w.props.thread("old", pts, dusty);
+  if (lit <= 0.001 && o.wake) {
+    // picked out of the dust from where it was uncovered, outward: three pieces, the woken one a hair thicker and a
+    // centimetre into its neighbours at each end, so the join is inside it (never two skins in one place)
+    const { s: s0, L } = nearRun(pts, o.wake.at), d = Math.max(0, o.wake.d), a = s0 - d, b = s0 + d, OV = 0.012;
+    const asleep = { r: OLD_R - 0.0016, glow: 0.02, col: oldCol(0, 0, 0) }, awake = { r: OLD_R - 0.0012 * clean + 0.0005, glow: 0.07 + 0.05 * clean, col: oldCol(0, clean, 1) };
+    if (a > 0.03) w.props.thread("oldA", span(pts, 0, a + OV), asleep);
+    if (d > 0.012) w.props.thread("old", span(pts, Math.max(0, a), Math.min(L, b)), awake);
+    if (b < L - 0.03) w.props.thread("oldC", span(pts, b - OV, L), asleep);
+  } else if (lit <= 0.001) w.props.thread("old", pts, dusty);
   else if (lit >= 0.999) w.props.thread("oldLit", pts, { r: 0.0065, glow: 1, col: oldCol(Math.max(q, 0.85)) });
   else {
     // the gold runs along it from her end: the lit part and the rest are two pieces that meet (never one inside the other)
