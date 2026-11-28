@@ -13,6 +13,6 @@ for l in D["lines"]:
     if want and l["id"] not in want: continue
     c = CAST[l["who"]]
     items.append({"type": "dialogue", "name": l["id"] + (("_" + a.tag) if a.tag else ""), "model": "eleven_v4", "seed": a.seed, "settings": {"stability": a.stability},
-                  "lines": [{"text": l.get("tts", l["zh"]), "voice": {"owner": c["owner"], "voice_id": c["voice_id"], "name": c["name"]}}]})
+                  "lines": [{"text": l.get("tts", l["zh"]), "voice": {**({"owner": c["owner"]} if c.get("owner") else {}), "voice_id": c["voice_id"], "name": c["name"]}}]})   # no owner = a voice of the account itself (月老's designed voice)
 json.dump({"id": a.id, "own_branch": True, "model_prefs": ["eleven_v4"], "words": True, "items": items}, open(a.out, "w"), ensure_ascii=False, indent=1)
 print(len(items), "takes,", sum(len(i["lines"][0]["text"]) for i in items), "characters")

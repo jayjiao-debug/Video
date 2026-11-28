@@ -223,34 +223,161 @@ const towers = (): Tower[] => {
   layers.forEach((L, li) => { for (let i = 0; i < L.n; i++) out.push({ layer: li, x: -44 + 88 * r(), w: L.w[0] + (L.w[1] - L.w[0]) * r(), top: L.h[0] + (L.h[1] - L.h[0]) * r(), base: L.base, col: r(), style: Math.floor(r() * 3), crown: Math.floor(r() * 4), seed: Math.floor(r() * 1e6) }); });
   return out;
 };
-const skyPaint = (night: boolean) => (g: CanvasRenderingContext2D, k: { W: number; H: number; px: (x: number) => number; py: (y: number) => number; s: number }) => {
-  const { W, H, py, s } = k, px = (x: number) => k.px(X0 + x);
-  const sky = night ? ["#101a36", "#1f2d55", "#33447a"] : ["#7f8da6", "#97a3b8", "#aab3c2"];
-  const gr = g.createLinearGradient(0, 0, 0, py(0)); gr.addColorStop(0, sky[0]); gr.addColorStop(0.7, sky[1]); gr.addColorStop(1, sky[2]); g.fillStyle = gr; g.fillRect(0, 0, W, py(0));
-  // the haze and the city floor below the horizon
-  const gg = g.createLinearGradient(0, py(0), 0, H); gg.addColorStop(0, night ? "#2a365c" : "#9aa3b3"); gg.addColorStop(1, night ? "#151c33" : "#7b8597"); g.fillStyle = gg; g.fillRect(0, py(0), W, H - py(0));
-  if (!night) { const r = rng(212); for (let i = 0; i < 9; i++) blotch(g, W * r(), py(8 + 18 * r()), W * (0.06 + 0.08 * r()), "#b4bcc9", 0.18); }
-  else { const r = rng(213); for (let i = 0; i < 200; i++) { g.fillStyle = css(r() < 0.7 ? "#f3d38a" : "#e8eefc", 0.5 + 0.4 * r()); g.fillRect(W * r(), py(-1 - 20 * r()), 2, 2); } }
-  const pal = night
+/** v8 (the owner: "just needs more detailed background"): THE SAME TOWERS IN THE SAME PLACES (scene E is framed on
+ *  them), now drawn as buildings. Each has a front and, off the axis of the room, a side face; floors and bays to scale
+ *  (one metre on the card is about five in the city); five kinds of facade (ribbon offices, punched windows, a glass
+ *  curtain wall with the sky slanting across it, fins, flats with balconies); a roof with plant, tanks and aerials; winter
+ *  haze after each of the three ranks, thick at their feet. Day and night share every wall and every window (the same
+ *  random numbers in the same order): `late` cross-fades the two cards, and a window lit by day is lit at night too. */
+type CardK = { W: number; H: number; px: (x: number) => number; py: (y: number) => number; s: number };
+const skyPaint = (night: boolean) => (g: CanvasRenderingContext2D, k: CardK) => {
+  const { W, H, py, s } = k, px = (x: number) => k.px(X0 + x), R = Math.round;
+  // ---- the sky: a grey winter afternoon (the deep blue of the evening), its cloud in long flat bands
+  const SKY = night ? ["#0c1530", "#1a2850", "#34437a"] : ["#8290a9", "#9da9bc", "#bdc4cf"], HAZE = night ? "#2b3864" : "#b9c1cd";
+  const yH = py(1.2);
+  let gr = g.createLinearGradient(0, 0, 0, yH); gr.addColorStop(0, SKY[0]); gr.addColorStop(0.62, SKY[1]); gr.addColorStop(1, SKY[2]); g.fillStyle = gr; g.fillRect(0, 0, W, yH + 1);
+  gr = g.createLinearGradient(0, yH, 0, H); gr.addColorStop(0, SKY[2]); gr.addColorStop(1, night ? "#182040" : "#8f99aa"); g.fillStyle = gr; g.fillRect(0, yH, W, H - yH);
+  {
+    const r = rng(212);
+    g.save(); g.scale(1, 0.2);
+    for (let i = 0; i < 30; i++) {
+      const x = W * r(), y = py(3 + 36 * r()) / 0.2, rad = W * (0.06 + 0.1 * r()), pale = r() < 0.62;
+      blotch(g, x, y, rad, night ? (pale ? "#3d4d86" : "#0a1126") : pale ? "#d0d5dd" : "#7685a0", night ? 0.16 : pale ? 0.26 : 0.15);
+    }
+    g.restore();
+    if (!night) blotch(g, px(-14), py(31), W * 0.3, "#dde0e5", 0.2);   // where the sun is, behind the cloud
+    else blotch(g, px(0), py(-2), W * 0.5, "#6a5a86", 0.2);              // the city's own glow
+  }
+  const PAL = night
     ? [["#2a3558", "#24304f"], ["#1d2745", "#202b4a"], ["#151d36", "#192240"]]
-    : [["#a0abbd", "#99a5b8"], ["#8794aa", "#7f8ca3"], ["#6c7a92", "#64728a"]];
-  for (const t of towers()) {
-    const r = rng(t.seed), c = pal[t.layer][t.col < 0.5 ? 0 : 1], x0 = px(t.x - t.w / 2), x1 = px(t.x + t.w / 2), y0 = py(t.top), y1 = py(t.base);
-    g.fillStyle = c; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-    if (t.crown === 1) g.fillRect(x0 + (x1 - x0) * 0.3, y0 - 1.5 * s, (x1 - x0) * 0.4, 1.5 * s);
-    if (t.crown === 2) { g.fillRect(px(t.x) - 0.08 * s, y0 - 4 * s, 0.16 * s, 4 * s); if (night) { g.fillStyle = "#ff5a4a"; g.beginPath(); g.arc(px(t.x), y0 - 4 * s, 0.25 * s, 0, 7); g.fill(); } }
-    // its lit edge (the grey day from the upper left) and the facade
-    g.fillStyle = css(night ? "#3a4670" : "#c2c9d4", night ? 0.35 : 0.35); g.fillRect(x0, y0, (x1 - x0) * 0.12, y1 - y0);
-    const fw = 1.1 * s * (t.layer === 2 ? 1 : 0.7), fh = 0.95 * s * (t.layer === 2 ? 1 : 0.7);
-    if (t.style === 0) {   // ribbon windows
-      for (let y = y0 + fh * 0.6; y < y1; y += fh) { g.fillStyle = css(night ? "#0e1428" : "#55627a", night ? 0.5 : 0.18); g.fillRect(x0 + 2, y, x1 - x0 - 4, fh * 0.42); }
-    } else {               // a grid
-      for (let y = y0 + fh * 0.5; y < y1; y += fh) for (let x = x0 + fw * 0.3; x < x1 - fw * 0.4; x += fw) { g.fillStyle = css(night ? "#0e1428" : t.style === 1 ? "#5a677f" : "#b8c0cc", night ? 0.45 : 0.16); g.fillRect(x, y, fw * 0.6, fh * 0.55); }
+    : [["#a5afc0", "#9da8ba"], ["#8a97ad", "#828fa6"], ["#687690", "#606e89"]];
+  const TINT = night ? ["#1c2a52", "#262843", "#182c44", "#221f3a"] : ["#8a8791", "#6f8b96", "#6a80a6", "#8f8a84"];
+  const DARK = night ? "#060a18" : "#2f3c56", LIGHT = night ? "#3f4c78" : "#cdd3dc", LAMPS = ["#f6d58c", "#ffe2a8", "#dfe8ff", "#ffc978"];
+
+  const tower = (t: Tower) => {
+    const r = rng(t.seed), rl = rng(t.seed + 7919);   // r: how it is built; rl: its lights (both run alike by day and by night)
+    const L = t.layer, q = [0.5, 0.72, 1][L], u1 = s * q;
+    const xa = R(px(t.x - t.w / 2)), xb = R(px(t.x + t.w / 2)), yT = R(py(t.top)), yB = R(py(t.base)), w = xb - xa;
+    const F = Math.max(5, R(0.64 * u1)), B0 = Math.max(4, R(0.4 * u1));
+    const c = mix(PAL[L][t.col < 0.5 ? 0 : 1], TINT[(r() * TINT.length) | 0], L === 0 ? 0.06 : 0.1 + 0.1 * r());
+    const kr = r(), kind = t.style === 0 ? (kr < 0.6 ? 0 : 3) : t.style === 1 ? (kr < 0.55 ? 1 : 4) : kr < 0.7 ? 2 : 0;
+    const pN = 0.1 + 0.26 * r(), pOn = night ? pN : pN * 0.3;
+    // off the room's axis a tower shows the side turned to us: on its right when it stands to our left
+    const side = t.x < -4 ? 1 : t.x > 4 ? -1 : 0, sr = r(), sw = side ? R(w * (0.13 + 0.15 * Math.min(1, Math.abs(t.x) / 30) + 0.05 * sr)) : 0;
+
+    const face = (x0: number, x1: number, B: number, turn: number) => {
+      const wall = kind === 4 ? mix(turn > 0 ? mix(c, LIGHT, 0.2) : turn < 0 ? mix(c, DARK, 0.2) : c, night ? "#2a2a40" : "#a39c98", 0.28) : turn > 0 ? mix(c, LIGHT, 0.2) : turn < 0 ? mix(c, DARK, 0.2) : c;
+      const glass = css(mix(wall, DARK, night ? 0.52 : 0.42)), dayLit = css(mix(mix(wall, DARK, 0.2), "#f3e9c6", 0.52));
+      const fw = x1 - x0, h = yB - yT, m = Math.max(1, R(B * 0.3)), n = Math.max(1, Math.floor((fw - 2 * m) / B)), pit = (fw - 2 * m) / n;
+      /** one window: u its place in the order the lights come on, v which lamp */
+      const pane = (x: number, y: number, pw: number, ph: number) => {
+        const u = rl(), v = rl();
+        g.fillStyle = u < pOn ? (night ? css(LAMPS[(v * 4) | 0], 0.7 + 0.3 * v) : dayLit) : glass;
+        g.fillRect(x, y, pw, ph);
+      };
+      if (kind === 0) {          // ribbon offices: a band of glass a floor, piers every few bays; a lit bay is lit from pier to pier
+        g.fillStyle = css(wall); g.fillRect(x0, yT, fw, h);
+        const nS = Math.max(1, Math.round(n / 4)), ps = (fw - 2 * m) / nS, pw = Math.max(2, R(B * 0.18)), gh = Math.max(2, R(F * 0.56));
+        for (let y = yT + R(F * 0.5); y < yB; y += F) for (let i = 0; i < nS; i++) pane(R(x0 + m + i * ps), y, Math.ceil(ps), gh);
+        g.fillStyle = css(wall); for (let i = 0; i <= nS; i++) g.fillRect(R(x0 + m + i * ps - pw / 2), yT, pw, h);
+        if (L === 2) { g.fillStyle = css(mix(wall, LIGHT, 0.4), 0.7); for (let y = yT + R(F * 0.5) - 1; y < yB; y += F) g.fillRect(x0, y, fw, 1); }
+      } else if (kind === 1) {   // punched windows in a plain wall, a sill under each
+        g.fillStyle = css(wall); g.fillRect(x0, yT, fw, h);
+        const ww = Math.max(2, R(pit * 0.56)), wh = Math.max(2, R(F * 0.54)), sill = css(mix(wall, LIGHT, 0.42));
+        for (let y = yT + R(F * 0.5); y < yB - wh; y += F) for (let i = 0; i < n; i++) {
+          const x = R(x0 + m + i * pit + (pit - ww) / 2);
+          pane(x, y, ww, wh);
+          if (L === 2) { g.fillStyle = sill; g.fillRect(x - 1, y + wh, ww + 2, Math.max(1, R(F * 0.07))); }
+        }
+      } else if (kind === 2) {   // a glass curtain wall: the cloud in it, a darker band at every floor, a thin grid, lit rooms in runs
+        const body = mix(wall, night ? "#0e1836" : "#48638f", 0.24);
+        const gt = g.createLinearGradient(0, yT, 0, yT + Math.min(h, 26 * u1)); gt.addColorStop(0, css(mix(body, LIGHT, night ? 0.06 : 0.14))); gt.addColorStop(0.45, css(body)); gt.addColorStop(1, css(mix(body, DARK, 0.16)));
+        g.fillStyle = gt; g.fillRect(x0, yT, fw, h);
+        g.save(); g.beginPath(); g.rect(x0, yT, fw, h); g.clip();
+        for (let i = 0; i < 6; i++) {   // the cloud's reflection: soft upright shapes, more of them near the top
+          const cx = x0 + fw * r(), cy = yT + 20 * u1 * r() * r(), rad = fw * (0.3 + 0.4 * r());
+          g.save(); g.translate(cx, cy); g.scale(1, 1.9); blotch(g, 0, 0, rad, r() < 0.7 ? LIGHT : DARK, night ? 0.05 : 0.11); g.restore();
+        }
+        const n2 = Math.max(1, Math.round(fw / B)), p2 = fw / n2, sp = Math.max(1, R(F * 0.28)), xi = (i: number) => R(x0 + Math.min(n2, i) * p2);
+        for (let y = yT; y < yB; y += F) {
+          g.fillStyle = css(DARK, night ? 0.16 : 0.11); g.fillRect(x0, y, fw, sp);                          // the spandrel
+          if (r() < 0.09) { g.fillStyle = css(LIGHT, night ? 0.04 : 0.08); g.fillRect(x0, y + sp, fw, F - sp); }   // a floor with its blinds down
+          for (let i = 0; i < n2;) {
+            const u = rl(), v = rl(), run = 1 + ((rl() * 4) | 0);
+            if (u < pOn * 0.9) { g.fillStyle = night ? css(LAMPS[(v * 4) | 0], 0.5 + 0.4 * v) : css("#f1e8cc", 0.16 + 0.14 * v); g.fillRect(xi(i), y + sp, xi(i + run) - xi(i), F - sp); }
+            i += run;
+          }
+        }
+        g.fillStyle = css(DARK, night ? 0.3 : 0.2); for (let y = yT + F; y < yB; y += F) g.fillRect(x0, y, fw, 1);
+        g.fillStyle = css(DARK, night ? 0.2 : 0.12); for (let i = 1; i < n2; i++) g.fillRect(xi(i), yT, 1, h);
+        if (!turn) {   // the sky slanting across it, the same way as the streaks on the room's own glass (crossed, the two made a chevron)
+          g.fillStyle = css(LIGHT, night ? 0.04 : 0.08);
+          const bw = fw * (0.16 + 0.14 * r()), lean = 0.42, gap = fw * (1.5 + 0.8 * r());
+          for (let y = yT - fw / lean; y < yB; y += gap) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x0, y + bw); g.lineTo(x1, y + bw + fw / lean); g.lineTo(x1, y + fw / lean); g.closePath(); g.fill(); }
+        }
+        g.restore();
+      } else if (kind === 3) {   // fins: dark glass behind upright blades, a plant floor every eleven
+        g.fillStyle = glass; g.fillRect(x0, yT, fw, h);
+        const nG = Math.max(1, Math.round(n / 3)), pg = (fw - 2 * m) / nG, gh = Math.max(2, R(F * 0.62));
+        for (let y = yT + R(F * 0.3); y < yB; y += F) for (let i = 0; i < nG; i++) {
+          const u = rl(), v = rl();
+          if (u < pOn) { g.fillStyle = night ? css(LAMPS[(v * 4) | 0], 0.7 + 0.3 * v) : dayLit; g.fillRect(R(x0 + m + i * pg), y, Math.ceil(pg), gh); }
+        }
+        g.fillStyle = css(wall, 0.55); for (let y = yT + F; y < yB; y += F) g.fillRect(x0, y, fw, 1);
+        const bl = Math.max(2, R(pit * 0.38)); g.fillStyle = css(wall); for (let i = 0; i <= n; i++) g.fillRect(R(x0 + m + i * pit - bl / 2), yT, bl, h);
+        for (let y = yT + 11 * F; y < yB; y += 11 * F) {
+          g.fillStyle = css(mix(wall, DARK, 0.24)); g.fillRect(x0, y, fw, F);
+          g.fillStyle = css(DARK, 0.25); for (let yy = y + 2; yy < y + F - 1; yy += 3) g.fillRect(x0 + 2, yy, fw - 4, 1);
+        }
+      } else {                   // flats: a bedroom window and a balcony to each home, an air conditioner under some
+        g.fillStyle = css(wall); g.fillRect(x0, yT, fw, h);
+        const nU = Math.max(1, Math.round(n / 3)), pu = (fw - 2 * m) / nU, slab = css(mix(wall, LIGHT, 0.5)), box = css(LIGHT, 0.75);
+        const ww = Math.max(2, R(pu * 0.24)), bw = Math.max(3, R(pu * 0.5)), wh = Math.max(2, R(F * 0.5)), bh = Math.max(3, R(F * 0.62));
+        for (let y = yT + R(F * 0.45); y < yB - bh; y += F) for (let i = 0; i < nU; i++) {
+          const ux = x0 + m + i * pu, flip = i % 2 === 1, wx = R(flip ? ux + pu * 0.68 : ux + pu * 0.08), bx = R(flip ? ux + pu * 0.08 : ux + pu * 0.42);
+          pane(wx, y, ww, wh);
+          pane(bx, y - R(F * 0.08), bw, bh);
+          g.fillStyle = slab; g.fillRect(bx - 1, y - R(F * 0.08) + bh, bw + 2, Math.max(1, R(F * 0.1)));
+          if (L === 2 && rl() < 0.45) { g.fillStyle = box; g.fillRect(wx, y + wh + 1, Math.max(2, R(pu * 0.13)), Math.max(2, R(F * 0.15))); }
+        }
+        g.fillStyle = css(DARK, 0.16); for (let i = 1; i < nU; i++) g.fillRect(R(x0 + m + i * pu) - 1, yT, 2, h);
+      }
+      // the coping along the top, and a plain band under it
+      g.fillStyle = css(mix(wall, LIGHT, 0.36)); g.fillRect(x0, yT, fw, Math.max(1, R(0.09 * u1)));
+    };
+    face(side < 0 ? xa + sw : xa, side > 0 ? xb - sw : xb, B0, 0);
+    if (side) {
+      face(side < 0 ? xa : xb - sw, side < 0 ? xa + sw : xb, Math.max(3, R(B0 * 0.55)), side < 0 ? 1 : -1);
+      g.fillStyle = css(LIGHT, night ? 0.12 : 0.2); g.fillRect(side < 0 ? xa + sw : xb - sw - 1, yT, 1, yB - yT);   // the corner between them
     }
-    if (night) {
-      const p = 0.1 + 0.22 * r();
-      for (let y = y0 + fh * 0.5; y < y1; y += fh) for (let x = x0 + fw * 0.3; x < x1 - fw * 0.4; x += fw) if (r() < p) { g.fillStyle = css(r() < 0.8 ? "#f6d58c" : "#dfe8ff", 0.7 + 0.3 * r()); g.fillRect(x, y, fw * 0.6, fh * 0.55); }
+    // ---- the roof: the head or the mast the silhouette always had, else a plant room and tanks
+    const roof = css(mix(c, DARK, 0.2)), cope = css(mix(c, LIGHT, 0.34));
+    if (t.crown === 1) {
+      const hx = R(xa + w * 0.3), hw = R(w * 0.4), hh = R(1.5 * s), st = Math.max(3, R(F * 0.5));
+      g.fillStyle = css(mix(c, DARK, 0.08)); g.fillRect(hx, yT - hh, hw, hh);
+      g.fillStyle = css(DARK, 0.2); for (let y = yT - hh + st; y < yT - 2; y += st) g.fillRect(hx + 2, y, hw - 4, Math.max(1, R(st * 0.34)));
+      g.fillStyle = cope; g.fillRect(hx, yT - hh, hw, Math.max(1, R(0.09 * u1)));
+      if (r() < 0.5) { g.fillStyle = roof; g.fillRect(R(hx + hw * (0.2 + 0.6 * r())), yT - hh - R(u1 * (0.8 + 1.0 * r())), Math.max(1, R(0.05 * u1)), R(u1 * 1.8)); }
+    } else if (t.crown === 2) {
+      const cx = px(t.x), mh = 4 * s, bw = Math.min(w * 0.5, 1.1 * u1), bh = R(0.55 * u1);
+      g.fillStyle = roof; g.fillRect(R(cx - bw / 2), yT - bh, R(bw), bh);
+      g.fillStyle = css(mix(c, DARK, 0.1)); g.fillRect(cx - 0.08 * s, yT - mh, 0.16 * s, mh);
+      for (const [a, len] of [[0.36, 0.5], [0.62, 0.36], [0.8, 0.24]]) g.fillRect(cx - len * s * 0.5, yT - mh * a, len * s, Math.max(1, R(0.04 * s)));
+      if (night) { blotch(g, cx, yT - mh, 0.9 * s, "#ff5a4a", 0.5); g.fillStyle = "#ff6a58"; } else g.fillStyle = "#b2595f";
+      g.beginPath(); g.arc(cx, yT - mh, (night ? 0.25 : 0.17) * s, 0, 7); g.fill();
+    } else {
+      const nb = 1 + ((r() * 3) | 0);
+      for (let i = 0; i < nb; i++) { const bw = w * (0.12 + 0.2 * r()), bh = u1 * (0.3 + 0.55 * r()), bx = xa + (w - bw) * r(); g.fillStyle = roof; g.fillRect(R(bx), yT - R(bh), R(bw), R(bh)); g.fillStyle = cope; g.fillRect(R(bx), yT - R(bh), R(bw), 1); }
+      if (r() < 0.55) { g.fillStyle = roof; const ah = u1 * (1.0 + 1.3 * r()); g.fillRect(R(xa + w * (0.15 + 0.7 * r())), yT - R(ah), Math.max(1, R(0.05 * u1)), R(ah)); }
     }
+  };
+  const all = towers();
+  for (let L = 0; L < 3; L++) {
+    for (const t of all) if (t.layer === L) tower(t);
+    // the winter haze in front of this rank: nothing at the roofs, thick at the feet
+    const y0 = py([10, 13, -1][L]), y1 = py([-4, -12, -26][L]);
+    const hz = g.createLinearGradient(0, y0, 0, y1); hz.addColorStop(0, css(HAZE, 0)); hz.addColorStop(1, css(HAZE, [0.6, 0.5, 0.62][L]));
+    g.fillStyle = hz; g.fillRect(0, y0, W, H - y0);
   }
 };
 
@@ -293,8 +420,8 @@ const build = (K: Kit): PlaceBuild => {
   // a faint sheen on the glass
   const sheen = (() => { const m = Mk.mesh("work.glass.sheen", new THREE.PlaneGeometry(D.x1 - D.x0, D.h).translate(X(0), D.h / 2, zw - 0.01), Mk.basic("#e8eef8", { map: streakTex(), additive: true, opacity: 0.06 }), { cast: false, receive: false, noink: true }); m.renderOrder = 3; return m.material as THREE.MeshBasicMaterial; })();
   // outside: the city, day under night
-  const dayCard = farCard(X(-45), X(45), -30, 40, -40, 2048, 1600, skyPaint(false)); dayCard.name = "work.city.day"; group.add(dayCard);
-  const nightCard = farCard(X(-45), X(45), -30, 40, -39.5, 2048, 1600, skyPaint(true)); nightCard.name = "work.city.night"; group.add(nightCard);
+  const dayCard = farCard(X(-45), X(45), -30, 40, -40, 3072, 2390, skyPaint(false)); dayCard.name = "work.city.day"; group.add(dayCard);
+  const nightCard = farCard(X(-45), X(45), -30, 40, -39.5, 3072, 2390, skyPaint(true)); nightCard.name = "work.city.night"; group.add(nightCard);
   const mNight = nightCard.material as THREE.MeshBasicMaterial; mNight.transparent = true; mNight.depthWrite = false; nightCard.renderOrder = -49;
 
   // ============================================================================================ the ceiling strips

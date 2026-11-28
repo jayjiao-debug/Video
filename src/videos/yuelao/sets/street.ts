@@ -21,6 +21,8 @@ import type { PlaceBuild, PlaceLook, ParamValue } from "../../../kit/day/types";
 import { ceilQuad } from "../../romeo/sets/parts/b_common";
 import { ISLAND, STREET as S } from "../places";
 import { maker, boxG, paint, rng, css, blotch, NOINK, glowCard, lightPool, levelQuad, tileUV, bar, FONT, lightRig, V, flatFace } from "./common";
+import { buildLobby } from "./lobby";
+import { buildAvenue } from "./avenue";
 
 const X0 = ISLAND.street;
 const WZ: number = S.wallZ, WB = WZ - 0.3;             // the podium wall's front and back faces
@@ -180,34 +182,195 @@ const skylineTex = () => paint(2048, 512, (g, W, H) => {
   for (const [bx, w, h] of tops) for (let y = H - h + 10; y < H - 6; y += 12) for (let q = bx + 6; q < bx + w - 6; q += 10) if (r() < 0.16) { g.fillStyle = r() < 0.6 ? "#ffd99a" : "#e6eeff"; g.fillRect(q, y, 5, 6); }
   for (const [bx, w, h] of tops) if (h > H * 0.62) { g.fillStyle = "#ff5040"; g.fillRect(bx + w / 2 - 3, H - h - 4, 6, 6); }
 });
-const shopTex = () => paint(768, 704, (g, W, H) => {
-  // the back of the noodle shop, seen through the window (3.0 x 2.75 m)
-  // (the wall under the ceiling is in shade, and its LEFT half is bare: in scene F's three-shot the REC label and the
-  // clock sit over that part of the window, so nothing bright or lettered may be behind them)
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#8a5f37"); gr.addColorStop(0.27, "#b58653"); gr.addColorStop(0.46, "#e6bd82"); gr.addColorStop(0.6, "#eec58a"); gr.addColorStop(1, "#c89660");
-  g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  g.fillStyle = "#5c3b22"; g.fillRect(0, 0, W, 26); g.fillStyle = "#74502f"; g.fillRect(0, 26, W, 5);       // the beam the tags hang from
-  // the menu strips under the beam, right of the window's middle bar: red tags with white names
-  const items = ["牛肉面", "炸酱面", "酸辣粉", "排骨面", "馄饨"];
-  items.forEach((s, i) => {
-    const x = 366 + i * 76, y = 44; g.fillStyle = "#3a2616"; g.fillRect(x + 31, 28, 2, 16); g.fillStyle = "#b8322a"; g.fillRect(x, y, 64, 132);
-    g.fillStyle = "#fff4e0"; g.font = `bold 27px ${FONT}`; g.textAlign = "center"; g.textBaseline = "top";
-    [...s].forEach((ch, k) => g.fillText(ch, x + 32, y + 12 + k * 33));
+/** v8 (the owner: "more detailed background"): THE BACK OF THE NOODLE SHOP behind scene F's table, seen through the
+ *  window (3.0 x 2.75 m at 512 px a metre, drawn with the props' brown line). Left: the hatch into the kitchen (the hood
+ *  and its lamp, a ladle, a skimmer and a cleaver on the rail, two stock pots on the range, the order slips pegged up).
+ *  Right: the five menu tags on the beam (where they always hung), the licence and the hygiene card under them, the
+ *  lantern, a short shelf with bowls and the flask. Along the bottom the counter: the chopstick tub, the
+ *  pay-by-code stand, two steamers, the lucky cat. THE TOP HALF METRE STAYS PLAIN AND IN SHADE: in the three-shot the
+ *  REC row lies over that part of the window. */
+const SHOP_INK = "#3b2415";
+type ShopPen = ReturnType<typeof shopPen>;
+/** the pen the shop's walls are drawn with: metres from the wall's left and from the floor */
+const shopPen = (g: CanvasRenderingContext2D, m: number, H: number) => {
+  const X = (u: number) => u * m, Y = (v: number) => H - v * m;
+  const path = (pts: number[][], close = true) => { g.beginPath(); pts.forEach(([u, v], i) => (i ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v)))); if (close) g.closePath(); };
+  const stroke = (w: number, col = SHOP_INK) => { g.strokeStyle = col; g.lineWidth = w * m; g.lineJoin = "round"; g.lineCap = "round"; g.stroke(); };
+  const shape = (pts: number[][], fill: string, w = 0.011) => { path(pts); g.fillStyle = fill; g.fill(); if (w) stroke(w); };
+  const box = (u0: number, v0: number, u1: number, v1: number, fill: string, w = 0.011) => shape([[u0, v0], [u1, v0], [u1, v1], [u0, v1]], fill, w);
+  const oval = (u: number, v: number, ru: number, rv: number, fill: string, w = 0.011, rot = 0) => { g.beginPath(); g.ellipse(X(u), Y(v), ru * m, rv * m, rot, 0, 7); g.fillStyle = fill; g.fill(); if (w) stroke(w); };
+  const rod = (pts: number[][], w: number, col: string) => { path(pts, false); stroke(w + 0.012); path(pts, false); stroke(w, col); };
+  const tint = (u0: number, v0: number, u1: number, v1: number, col: string) => { g.fillStyle = col; g.fillRect(X(u0), Y(v1), (u1 - u0) * m, (v1 - v0) * m); };
+  const puff = (u: number, v: number, r: number, a: number, col = "#ffffff") => blotch(g, X(u), Y(v), r * m, col, a);
+  const text = (s: string, u: number, v: number, size: number, col: string) => { g.fillStyle = col; g.font = `bold ${Math.round(size * m)}px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, X(u), Y(v)); };
+  /** the wall itself: lamp-lit cream, in shade under the ceiling; white tiles from v0 to v1 with the red line over them */
+  const wall = (W: number, wide: number, t0: number, t1: number) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#8a5f37"); gr.addColorStop(0.25, "#b58653"); gr.addColorStop(0.44, "#e6bd82"); gr.addColorStop(0.6, "#eec58a"); gr.addColorStop(1, "#d2a166");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    tint(0, t0, wide, t1, "#f4ecda");
+    g.strokeStyle = "rgba(158,128,94,0.5)"; g.lineWidth = 2; g.beginPath();
+    for (let v = t1 - 0.1; v > t0; v -= 0.1) { g.moveTo(0, Y(v)); g.lineTo(W, Y(v)); }
+    for (let u = 0.05; u < wide; u += 0.1) { g.moveTo(X(u), Y(t1)); g.lineTo(X(u), Y(t0)); }
+    g.stroke();
+    tint(0, t1, wide, t1 + 0.025, "#b8322a");
+  };
+  return { X, Y, path, stroke, shape, box, oval, rod, tint, puff, text, wall };
+};
+const shopTex = () => paint(1536, 1408, (g, W, H) => {
+  const m = W / 3.0, pen: ShopPen = shopPen(g, m, H), { X, Y, path, stroke, shape, box, oval, rod, tint, puff, text } = pen;
+  const SHADOW = "rgba(80,44,18,0.18)", STEEL = "#9a9fa5";
+  pen.wall(W, 3, 1.0, 1.36);
+  // the beam the tags hang from; the lantern's cord (behind the fourth tag)
+  tint(0, 2.645, 3, 2.75, "#5c3b22"); tint(0, 2.645, 3, 2.662, "#7a5433"); path([[0, 2.645], [3, 2.645]], false); stroke(0.008);
+  path([[2.5, 2.645], [2.5, 2.03]], false); stroke(0.006);
+  ["牛肉面", "炸酱面", "酸辣粉", "排骨面", "馄饨"].forEach((s, i) => {
+    const u = 1.43 + i * 0.297, v0 = 2.062, v1 = 2.578, n = [...s].length, step = 0.128;
+    path([[u + 0.125, 2.645], [u + 0.125, v1]], false); stroke(0.006);
+    tint(u + 0.016, v0 - 0.022, u + 0.266, v1 - 0.022, SHADOW);
+    box(u, v0, u + 0.25, v1, "#bb3229");
+    g.strokeStyle = "#f0c98a"; g.lineWidth = 0.006 * m; g.strokeRect(X(u + 0.022), Y(v1 - 0.022), 0.206 * m, (v1 - v0 - 0.044) * m);
+    [...s].forEach((ch, k) => text(ch, u + 0.125, (v0 + v1) / 2 + ((n - 1) * step) / 2 - k * step, 0.105, "#fff4e0"));
   });
-  // the pass-through and the kitchen: steel shelf, pots steaming, bowls stacked
-  g.fillStyle = "#9a7a5a"; g.fillRect(0, 300, W, 10);
-  g.fillStyle = "#b9b8b4"; g.fillRect(60, 360, 300, 14);
-  for (const [x, w] of [[90, 110], [230, 120]]) { g.fillStyle = "#8c8a86"; g.fillRect(x, 300, w, 70); g.fillStyle = "#a8a6a2"; g.fillRect(x - 6, 296, w + 12, 10); }
-  for (let i = 0; i < 9; i++) blotch(g, 140 + 120 * Math.sin(i * 1.7) * 0.5 + i * 14, 290 - i * 26, 50 + i * 4, "#ffffff", 0.32);
-  for (let s = 0; s < 3; s++) for (let i = 0; i < 4 - s; i++) { g.fillStyle = i % 2 ? "#f4f0e6" : "#e8e2d4"; g.beginPath(); g.ellipse(470 + s * 70, 360 - i * 16, 30, 9, 0, 0, 7); g.fill(); g.fillStyle = "#3a6ea8"; g.fillRect(442 + s * 70, 358 - i * 16, 56, 3); }
-  // the counter (wood, a red strip), two bowls on it, a chopstick tube
-  g.fillStyle = "#8a5a36"; g.fillRect(0, 440, W, H - 440); g.fillStyle = "#a66c40"; g.fillRect(0, 430, W, 22);
-  g.fillStyle = "#b8322a"; g.fillRect(0, 500, W, 16);
-  for (const x of [96, 592]) { g.fillStyle = "#f4f0e6"; g.beginPath(); g.ellipse(x, 428, 46, 14, 0, 0, 7); g.fill(); g.fillStyle = "#c97a3a"; g.beginPath(); g.ellipse(x, 424, 38, 9, 0, 0, 7); g.fill(); blotch(g, x, 380, 40, "#ffffff", 0.3); }
-  g.fillStyle = "#6a8a4a"; g.fillRect(360, 380, 26, 50);
-  // a lucky cat and a red paper lantern
-  g.fillStyle = "#f6f2e8"; g.beginPath(); g.arc(680, 400, 22, 0, 7); g.fill(); g.fillStyle = "#d84030"; g.fillRect(668, 410, 24, 6);
-  g.fillStyle = "#d8402e"; g.beginPath(); g.ellipse(640, 230, 34, 42, 0, 0, 7); g.fill(); g.fillStyle = "#e8b04a"; g.fillRect(630, 184, 20, 8); g.fillRect(630, 268, 20, 8);
+
+  // ---- the hatch into the kitchen
+  const h0 = 0.16, h1 = 1.42, hb = 1.12, ht = 2.02;
+  g.save(); path([[h0, hb], [h1, hb], [h1, ht], [h0, ht]]); g.clip();
+  const kg = g.createLinearGradient(0, Y(ht), 0, Y(hb)); kg.addColorStop(0, "#c2a070"); kg.addColorStop(0.4, "#f3e2bc"); kg.addColorStop(1, "#e6cf9e");
+  g.fillStyle = kg; g.fillRect(X(h0), Y(ht), (h1 - h0) * m, (ht - hb) * m);
+  g.strokeStyle = "rgba(150,118,80,0.4)"; g.lineWidth = 2; g.beginPath();
+  for (let v = hb + 0.05; v < ht; v += 0.1) { g.moveTo(X(h0), Y(v)); g.lineTo(X(h1), Y(v)); }
+  for (let u = h0 + 0.03; u < h1; u += 0.1) { g.moveTo(X(u), Y(ht)); g.lineTo(X(u), Y(hb)); }
+  g.stroke();
+  puff(0.79, 1.66, 0.55, 0.55, "#fff4cf");                                                    // the hood's lamp on the tiles
+  shape([[0.3, ht + 0.02], [1.28, ht + 0.02], [1.37, 1.8], [0.21, 1.8]], "#c3c7cb");         // the hood
+  shape([[0.34, ht], [0.5, ht], [0.43, 1.81], [0.26, 1.81]], "rgba(255,255,255,0.4)", 0);
+  for (let i = 0; i < 4; i++) for (const v of [1.93, 1.87]) { path([[0.62 + i * 0.17, v], [0.72 + i * 0.17, v]], false); stroke(0.014, "#7c8188"); }
+  box(0.19, 1.74, 1.39, 1.8, "#a6abb0");
+  rod([[0.27, 1.69], [1.33, 1.69]], 0.012, STEEL);                                            // the rail, and what hangs from it
+  rod([[0.4, 1.69], [0.4, 1.57]], 0.012, STEEL); oval(0.4, 1.535, 0.045, 0.04, "#cfd3d6");
+  rod([[0.54, 1.69], [0.54, 1.585]], 0.012, STEEL); oval(0.54, 1.535, 0.052, 0.05, "#e3e5e6");
+  for (const d of [-0.022, 0, 0.022]) { path([[0.54 + d, 1.572], [0.54 + d, 1.498]], false); stroke(0.004, "#8b9096"); path([[0.5, 1.535 + d], [0.58, 1.535 + d]], false); stroke(0.004, "#8b9096"); }
+  rod([[0.7, 1.69], [0.7, 1.63]], 0.014, "#6b4a2e"); box(0.655, 1.5, 0.745, 1.63, "#d5d8db"); tint(0.662, 1.507, 0.738, 1.522, "rgba(255,255,255,0.7)");
+  path([[1.3, 1.69], [1.3, 1.42]], false); stroke(0.006);
+  for (let i = 0; i < 7; i++) oval(1.3 + (i % 2 ? 0.03 : -0.03), 1.635 - i * 0.034, 0.034, 0.014, i % 3 ? "#c8301f" : "#a82418", 0.006, i % 2 ? -0.6 : 0.6);
+  const pot = (u0: number, u1: number, v1: number, col: string, hi: string) => {
+    box(u0 - 0.055, v1 - 0.105, u0, v1 - 0.06, "#8b9096"); box(u1, v1 - 0.105, u1 + 0.055, v1 - 0.06, "#8b9096");      // its handles
+    box(u0, hb - 0.03, u1, v1, col);
+    tint(u0 + 0.035, hb, u0 + 0.075, v1 - 0.03, hi); tint(u1 - 0.075, hb, u1 - 0.008, v1 - 0.012, "rgba(60,66,76,0.2)");
+    box(u0 - 0.018, v1 - 0.012, u1 + 0.018, v1 + 0.022, hi);                                                               // the rolled rim
+  };
+  pot(0.27, 0.71, 1.47, "#c5c9cd", "#eceeef");
+  pot(0.81, 1.21, 1.4, "#b4b9be", "#dfe2e4");
+  oval(0.5, 1.527, 0.215, 0.032, "#d9dcde", 0.011, -0.1); oval(0.505, 1.566, 0.03, 0.02, SHOP_INK, 0);   // pot one's lid, tipped up
+  rod([[1.03, 1.42], [1.17, 1.62]], 0.016, STEEL);                                                      // a ladle standing in pot two
+  for (const [u, v, r, a] of [[0.36, 1.57, 0.1, 0.5], [0.43, 1.71, 0.13, 0.4], [0.37, 1.87, 0.16, 0.3], [0.99, 1.5, 0.09, 0.4], [0.95, 1.64, 0.12, 0.3], [1.01, 1.8, 0.15, 0.22]]) puff(u, v, r, a);
+  g.restore();
+  // the order slips pegged on a wire across it
+  path([[h0, 1.975], [h1, 1.975]], false); stroke(0.004, "#6b4a2e");
+  [-0.05, 0.04, -0.02, 0.06].forEach((rot, i) => {
+    g.save(); g.translate(X(0.5 + i * 0.2), Y(1.975)); g.rotate(rot);
+    g.fillStyle = "#fbf6ea"; g.fillRect(-0.04 * m, 0, 0.08 * m, 0.125 * m); g.strokeStyle = SHOP_INK; g.lineWidth = 0.006 * m; g.strokeRect(-0.04 * m, 0, 0.08 * m, 0.125 * m);
+    g.fillStyle = "rgba(90,80,70,0.6)"; for (let k = 0; k < 3; k++) g.fillRect(-0.027 * m, (0.034 + k * 0.028) * m, (0.054 - 0.014 * (k % 2)) * m, 0.006 * m);
+    g.fillStyle = "#c8322a"; g.fillRect(-0.012 * m, -0.01 * m, 0.024 * m, 0.024 * m);
+    g.restore();
+  });
+  // its frame, the steel shelf the bowls are passed over, the bell
+  box(h0 - 0.055, hb, h0, ht + 0.055, "#8a5a36"); box(h1, hb, h1 + 0.055, ht + 0.055, "#8a5a36"); box(h0 - 0.055, ht, h1 + 0.055, ht + 0.055, "#9a6840");
+  tint(h0 - 0.1, hb - 0.09, h1 + 0.1, hb - 0.055, SHADOW);
+  box(h0 - 0.1, hb - 0.055, h1 + 0.1, hb, "#cfd2d5"); tint(h0 - 0.09, hb - 0.02, h1 + 0.09, hb - 0.009, "rgba(255,255,255,0.65)");
+  shape([[1.3, hb], [1.4, hb], [1.385, hb + 0.045], [1.315, hb + 0.045]], "#e8b04a", 0.008); oval(1.35, hb + 0.055, 0.014, 0.012, "#f6d98a", 0.006);
+
+  // ---- under the tags: the licence, the hygiene card, the lantern
+  tint(1.635, 1.765, 1.935, 1.975, SHADOW);
+  box(1.62, 1.78, 1.92, 1.99, "#8a5a36"); box(1.642, 1.802, 1.898, 1.968, "#fbf4e2", 0.005);
+  text("营业执照", 1.77, 1.936, 0.04, "#b8322a");
+  g.fillStyle = "rgba(90,80,70,0.55)"; for (let k = 0; k < 4; k++) g.fillRect(X(1.665), Y(1.898 - k * 0.022), (0.15 - 0.03 * (k % 2)) * m, 0.006 * m);
+  g.beginPath(); g.arc(X(1.855), Y(1.838), 0.022 * m, 0, 7); stroke(0.006, "#c8322a");
+  tint(2.015, 1.765, 2.185, 1.975, SHADOW);
+  box(2.0, 1.78, 2.17, 1.99, "#ffffff"); tint(2.006, 1.948, 2.164, 1.984, "#3aa655");
+  oval(2.085, 1.865, 0.056, 0.056, "#3aa655", 0.006);
+  oval(2.065, 1.882, 0.008, 0.01, "#ffffff", 0); oval(2.105, 1.882, 0.008, 0.01, "#ffffff", 0);
+  g.beginPath(); g.arc(X(2.085), Y(1.87), 0.03 * m, 0.18 * Math.PI, 0.82 * Math.PI); stroke(0.008, "#ffffff");
+  puff(2.5, 1.86, 0.42, 0.3, "#ff8a5a");
+  box(2.465, 2.0, 2.535, 2.035, "#e8b04a", 0.008);
+  oval(2.5, 1.86, 0.15, 0.16, "#d8402e");
+  for (const k of [0.38, 0.72]) { g.beginPath(); g.ellipse(X(2.5), Y(1.86), 0.15 * k * m, 0.16 * m, 0, 0, 7); stroke(0.006, "rgba(120,24,16,0.55)"); }
+  oval(2.44, 1.925, 0.026, 0.05, "rgba(255,226,196,0.5)", 0, 0.35);
+  box(2.465, 1.685, 2.535, 1.718, "#e8b04a", 0.008);
+  for (const d of [-0.022, 0, 0.022]) { path([[2.5 + d, 1.685], [2.5 + d * 1.4, 1.615]], false); stroke(0.007, "#e8b04a"); }
+
+  // ---- the shelf, right of where his hat stands in the three-shot (things behind the hat read as things on it):
+  //      three bowls under the lantern, the flask
+  tint(2.32, 1.345, 2.94, 1.4, SHADOW);
+  for (const u of [2.4, 2.84]) shape([[u, 1.4], [u + 0.1, 1.4], [u, 1.3]], "#7a5232", 0.008);
+  box(2.3, 1.4, 2.96, 1.44, "#9a6840");
+  const bu = 2.5;
+  shape([[bu - 0.125, 1.515], [bu + 0.125, 1.515], [bu + 0.07, 1.44], [bu - 0.07, 1.44]], "#f6f1e6");
+  for (let i = 0; i < 2; i++) { const v = 1.515 + i * 0.03; shape([[bu - 0.125, v + 0.03], [bu + 0.125, v + 0.03], [bu + 0.113, v], [bu - 0.113, v]], i % 2 ? "#f6f1e6" : "#ece5d6"); }
+  for (let i = 0; i < 3; i++) tint(bu - 0.112, 1.497 + i * 0.03, bu + 0.112, 1.505 + i * 0.03, "#3a6ea8");
+  box(2.73, 1.44, 2.875, 1.69, "#c93a2e"); tint(2.745, 1.46, 2.768, 1.67, "rgba(255,255,255,0.3)"); oval(2.812, 1.56, 0.034, 0.04, "#f6e6c2", 0.005);
+  box(2.762, 1.69, 2.843, 1.755, "#cfd3d6"); rod([[2.875, 1.66], [2.93, 1.64], [2.93, 1.52], [2.875, 1.5]], 0.014, "#cfd3d6");
+
+  // ---- the counter: the planked front with its red band, the top; what stands on it
+  tint(0, 0, 3, 0.985, "#8f5c36");
+  g.beginPath(); for (let u = 0.1; u < 3; u += 0.2) { g.moveTo(X(u), Y(0.985)); g.lineTo(X(u), Y(0)); } stroke(0.006, "rgba(59,36,21,0.45)");
+  tint(0, 0.72, 3, 0.8, "#b8322a"); tint(0, 0.728, 3, 0.736, "#e8b04a"); tint(0, 0.784, 3, 0.792, "#e8b04a");
+  tint(0, 0.9, 3, 0.985, "rgba(59,36,21,0.22)");
+  box(-0.1, 0.985, 3.1, 1.05, "#b9814f"); tint(0, 1.03, 3, 1.042, "rgba(255,236,200,0.5)");
+  for (const [d, t] of [[-0.035, 1.34], [-0.012, 1.36], [0.012, 1.33], [0.035, 1.35]]) rod([[1.565 + d * 0.5, 1.15], [1.565 + d, t]], 0.008, "#d9b678");
+  box(1.51, 1.05, 1.62, 1.21, "#4f7d5a"); tint(1.522, 1.06, 1.544, 1.2, "rgba(255,255,255,0.25)");
+  box(2.22, 1.05, 2.38, 1.072, "#d0d4d8", 0.006); box(2.235, 1.072, 2.365, 1.262, "#ffffff"); tint(2.241, 1.212, 2.359, 1.256, "#2aae67");
+  { const r = rng(433); g.fillStyle = "#26303a"; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if (r() < 0.55 || (i < 2 && j < 2) || (i > 3 && j < 2) || (i < 2 && j > 3)) g.fillRect(X(2.252 + i * 0.016), Y(1.196 - j * 0.016), 0.014 * m, 0.014 * m); }
+  const s0 = 2.42, s1 = 2.74;
+  for (let i = 0; i < 2; i++) { const v = 1.05 + i * 0.1; box(s0, v, s1, v + 0.1, "#e0bd7c"); tint(s0 + 0.006, v + 0.014, s1 - 0.006, v + 0.03, "#b98f52"); tint(s0 + 0.006, v + 0.068, s1 - 0.006, v + 0.084, "#b98f52"); }
+  g.beginPath(); g.moveTo(X(s0 - 0.012), Y(1.25)); g.quadraticCurveTo(X((s0 + s1) / 2), Y(1.37), X(s1 + 0.012), Y(1.25)); g.closePath(); g.fillStyle = "#d2aa66"; g.fill(); stroke(0.011);
+  oval((s0 + s1) / 2, 1.312, 0.026, 0.014, "#8a5a36", 0.006);
+  puff(2.5, 1.37, 0.09, 0.28); puff(2.63, 1.5, 0.12, 0.18);
+  const cu = 2.868, cb = 1.05;                                                                           // the lucky cat, its paw up
+  oval(cu - 0.098, cb + 0.262, 0.03, 0.058, "#f8f4ea", 0.011, 0.25);
+  oval(cu, cb + 0.105, 0.098, 0.106, "#f8f4ea");
+  for (const k of [-1, 1]) shape([[cu + k * 0.084, cb + 0.285], [cu + k * 0.062, cb + 0.345], [cu + k * 0.024, cb + 0.298]], "#f8f4ea");
+  oval(cu, cb + 0.235, 0.09, 0.078, "#f8f4ea");
+  for (const k of [-1, 1]) { shape([[cu + k * 0.07, cb + 0.292], [cu + k * 0.061, cb + 0.325], [cu + k * 0.04, cb + 0.3]], "#f0a0a0", 0); g.beginPath(); g.arc(X(cu + k * 0.035), Y(cb + 0.24), 0.017 * m, Math.PI, 2 * Math.PI); stroke(0.007); path([[cu + k * 0.05, cb + 0.218], [cu + k * 0.1, cb + 0.224]], false); stroke(0.004); }
+  oval(cu, cb + 0.222, 0.008, 0.006, "#d84030", 0);
+  box(cu - 0.066, cb + 0.156, cu + 0.066, cb + 0.178, "#d84030", 0.006); oval(cu, cb + 0.15, 0.019, 0.019, "#f2c24a", 0.006);
+  oval(cu + 0.022, cb + 0.075, 0.036, 0.046, "#f2c24a", 0.006);
+
+  // the lamp's pool in the middle of the wall; the counter's front falling into shade
+  puff(1.5, 1.55, 1.3, 0.12, "#fff0c8");
+  const vg = g.createLinearGradient(0, Y(0.95), 0, H); vg.addColorStop(0, "rgba(60,30,10,0)"); vg.addColorStop(1, "rgba(60,30,10,0.3)"); g.fillStyle = vg; g.fillRect(0, Y(0.95), W, H - Y(0.95));
+});
+/** v8: the shop's right wall (2.2 m from the back, u = 0, to the window, by 2.75 m; the three-shot sees it edge-on at the
+ *  right of the window). The tiles and the red line come round from the back wall; a poster of the house noodles; an
+ *  apron on a row of hooks. Its top stays plain and in shade, like the others. */
+const shopRightTex = () => paint(704, 880, (g, W, H) => {
+  const m = W / 2.2, pen: ShopPen = shopPen(g, m, H), { X, Y, path, stroke, shape, box, oval, tint, puff, text } = pen;
+  pen.wall(W, 2.2, 0, 1.36);
+  tint(0, 0, 2.2, 0.1, "#8f5c36");
+  // the poster
+  tint(0.585, 1.465, 1.345, 2.005, "rgba(80,44,18,0.18)");
+  box(0.56, 1.49, 1.32, 2.03, "#fbf1dc");
+  tint(0.572, 1.9, 1.308, 2.018, "#bb3229"); text("招牌牛肉面", 0.94, 1.958, 0.085, "#fff4e0");
+  puff(0.86, 1.82, 0.12, 0.5); puff(0.98, 1.84, 0.1, 0.4);
+  shape([[0.68, 1.72], [1.2, 1.72], [1.1, 1.56], [0.78, 1.56]], "#f6f1e6"); tint(0.71, 1.69, 1.17, 1.705, "#3a6ea8");
+  oval(0.94, 1.725, 0.26, 0.045, "#b9682c"); oval(0.86, 1.735, 0.07, 0.02, "#7a3a1c", 0.006); oval(1.02, 1.728, 0.06, 0.018, "#7a3a1c", 0.006);
+  for (const u of [0.74, 0.8, 1.1, 1.14]) oval(u, 1.722, 0.014, 0.008, "#4f8a3a", 0);
+  text("¥18", 1.2, 1.535, 0.06, "#bb3229");
+  // the hooks and the apron
+  box(1.52, 1.78, 2.08, 1.81, "#8a5a36");
+  for (const u of [1.6, 1.8, 2.0]) { path([[u, 1.78], [u, 1.74], [u + 0.025, 1.74]], false); stroke(0.01, "#5c626c"); }
+  shape([[1.72, 1.74], [1.88, 1.74], [1.93, 1.2], [1.67, 1.2]], "#f6f1e6"); path([[1.76, 1.74], [1.8, 1.79], [1.84, 1.74]], false); stroke(0.008);
+  box(1.735, 1.36, 1.865, 1.48, "#ece2cc", 0.006); tint(1.672, 1.2, 1.928, 1.225, "#bb3229");
+  void oval; void X; void Y;
+});
+/** v8: the front of the low counter that stands before the hatch (1.3 x 0.95 m): the same planks and red band */
+const shopCounterTex = () => paint(512, 374, (g, W, H) => {
+  const m = W / 1.3, { tint, stroke } = shopPen(g, m, H), Y = (v: number) => H - v * m;
+  tint(0, 0, 1.3, 0.95, "#96623a");
+  g.beginPath(); for (let u = 0.05; u < 1.3; u += 0.2) { g.moveTo(u * m, 0); g.lineTo(u * m, H); } stroke(0.006, "rgba(59,36,21,0.45)");
+  tint(0, 0.67, 1.3, 0.75, "#b8322a"); tint(0, 0.678, 1.3, 0.686, "#e8b04a"); tint(0, 0.734, 1.3, 0.742, "#e8b04a");
+  tint(0, 0.86, 1.3, 0.95, "rgba(59,36,21,0.22)"); tint(0, 0, 1.3, 0.08, "rgba(59,36,21,0.3)");
+  const vg = g.createLinearGradient(0, Y(0.6), 0, H); vg.addColorStop(0, "rgba(60,30,10,0)"); vg.addColorStop(1, "rgba(60,30,10,0.25)"); g.fillStyle = vg; g.fillRect(0, Y(0.6), W, H - Y(0.6));
 });
 /** THE SHOP'S LEFT WALL (v6, owner's note 21 on v5: "set too linear, cheap"): what the step scenes see through the
  *  window, behind his head. 2.2 m (u: from the window, 0, to the back, 1) by 2.75 m. Cream tiles to 1 m, a lit drinks
@@ -258,6 +421,95 @@ const shopSideTex = () => paint(704, 880, (g, W, H) => {
   // a soft fall-off of the lamp light toward the back and the floor
   const sh = g.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(60,30,10,0.25)"); g.fillStyle = sh; g.fillRect(0, 0, W, H);
 });
+/** v8 (the owner: "more detailed background"): the closed front right of the steps is A FLORIST AFTER HOURS (3.4 x 2.6 m;
+ *  the frame's own mullions stand at 1.13 and 2.27 m). Through the two window panes: a stepped stand of buckets and
+ *  bouquets under the one small lamp left on, a string of fairy lights along the top, hanging plants. The right pane is
+ *  the door: its pull, the round mark, the card on its string (休息中), the green exit light inside. No lettering in the top
+ *  half metre (the REC row's battery lies over it in the film's last look). */
+const floristTex = () => paint(1088, 832, (g, W, H) => {
+  const m = W / 3.4, X = (u: number) => u * m, Y = (v: number) => H - v * m, r = rng(471);
+  const rect = (u0: number, v0: number, u1: number, v1: number, col: string) => { g.fillStyle = col; g.fillRect(X(u0), Y(v1), (u1 - u0) * m, (v1 - v0) * m); };
+  const dot = (u: number, v: number, rad: number, col: string) => { g.fillStyle = col; g.beginPath(); g.arc(X(u), Y(v), rad * m, 0, 7); g.fill(); };
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#3b465e"); gr.addColorStop(1, "#283044"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // the room: its back wall a shade lighter, a shelf of small pots, the floor
+  rect(0, 0.3, 3.4, 2.6, "#343d55"); rect(0, 0, 3.4, 0.3, "#232a3a");
+  rect(0.2, 1.62, 2.1, 1.66, "#1e2433");
+  for (let i = 0; i < 7; i++) { const u = 0.36 + i * 0.26; rect(u - 0.05, 1.66, u + 0.05, 1.75, "#5a4a44"); for (let k = 0; k < 5; k++) dot(u - 0.05 + 0.025 * k, 1.78 + 0.03 * r(), 0.03, r() < 0.5 ? "#3f6a4a" : "#335a40"); }
+  // the stand: three steps of buckets, a bunch in each (the back row first)
+  const FLOWERS = [["#c8505a", "#e07882"], ["#e08aa0", "#f0b4c4"], ["#f0e0c0", "#fff4e0"], ["#e8c050", "#f4d878"], ["#b890d8", "#d0b4e8"], ["#f4f4f0", "#ffffff"]];
+  const bunch = (u: number, v: number, pal: string[]) => {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * (0.1 + 0.8 * r()), d = 0.07 + 0.1 * r(); g.fillStyle = r() < 0.5 ? "#3f6a4a" : "#2f5a3a"; g.beginPath(); g.ellipse(X(u + Math.cos(a) * d), Y(v + 0.03 + Math.sin(a) * d * 0.9), 0.05 * m, 0.02 * m, -a, 0, 7); g.fill(); }
+    for (let i = 0; i < 16; i++) { const a = Math.PI * r(), d = 0.14 * Math.sqrt(r()); dot(u + Math.cos(a) * d, v + 0.07 + Math.sin(a) * d * 1.1, 0.026 + 0.014 * r(), pal[r() < 0.6 ? 0 : 1]); }
+  };
+  [[0.72, [0.65, 1.05, 1.45]], [0.42, [0.45, 0.85, 1.25, 1.65]], [0.12, [0.25, 0.65, 1.05, 1.45, 1.85]]].forEach(([v, us], row) => {
+    const y = v as number;
+    rect(0.08 + 0.14 * (2 - row), y - 0.05, 2.02 - 0.14 * (2 - row) + 0.1, y, "#4a3a34");
+    (us as number[]).forEach((u, i) => {
+      rect(u - 0.085, y, u + 0.085, y + 0.2, "#66707e"); rect(u - 0.095, y + 0.18, u + 0.095, y + 0.2, "#7c8694"); rect(u - 0.07, y + 0.02, u - 0.045, y + 0.17, "rgba(255,255,255,0.14)");
+      bunch(u, y + 0.2, FLOWERS[(i * 2 + row * 3 + 1) % FLOWERS.length]);
+    });
+  });
+  // plants hanging from the ceiling
+  for (const u of [0.32, 1.72]) {
+    g.strokeStyle = "#1e2433"; g.lineWidth = 0.008 * m; g.beginPath(); g.moveTo(X(u), 0); g.lineTo(X(u), Y(2.22)); g.stroke();
+    rect(u - 0.09, 2.12, u + 0.09, 2.22, "#5a4a44");
+    for (let k = 0; k < 16; k++) { const du = (r() - 0.5) * 0.3, len = 0.12 + 0.4 * r(); g.strokeStyle = r() < 0.5 ? "#3f6a4a" : "#335a40"; g.lineWidth = 0.02 * m; g.lineCap = "round"; g.beginPath(); g.moveTo(X(u + du * 0.5), Y(2.2)); g.quadraticCurveTo(X(u + du), Y(2.26), X(u + du * 1.25), Y(2.2 - len)); g.stroke(); }
+  }
+  // night in the room, then the lamp left on over the stand
+  g.fillStyle = "rgba(18,24,44,0.42)"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#161b28"; g.lineWidth = 0.008 * m; g.beginPath(); g.moveTo(X(1.05), 0); g.lineTo(X(1.05), Y(1.92)); g.stroke();
+  blotch(g, X(1.05), Y(1.2), 1.05 * m, "#ffc680", 0.3); blotch(g, X(1.05), Y(1.78), 0.34 * m, "#ffd9a0", 0.55);
+  g.fillStyle = "#2a2f3c"; g.beginPath(); g.moveTo(X(0.97), Y(1.84)); g.lineTo(X(1.13), Y(1.84)); g.lineTo(X(1.09), Y(1.95)); g.lineTo(X(1.01), Y(1.95)); g.closePath(); g.fill();
+  dot(1.05, 1.83, 0.028, "#fff0c8");
+  // the fairy lights along the top of the window: a string in swags, a bulb every nine centimetres
+  g.strokeStyle = "#141824"; g.lineWidth = 0.006 * m; g.beginPath();
+  const bulbs: [number, number][] = [];
+  for (let k = 0; k < 4; k++) { const u0 = 0.06 + k * 0.54, u1 = u0 + 0.54; g.moveTo(X(u0), Y(2.42)); g.quadraticCurveTo(X((u0 + u1) / 2), Y(2.2), X(u1), Y(2.42)); for (let i = 1; i < 6; i++) { const t = i / 6; bulbs.push([u0 + 0.54 * t, 2.42 - 0.22 * 2 * t * (1 - t)]); } }
+  g.stroke();
+  for (const [u, v] of bulbs) { blotch(g, X(u), Y(v - 0.012), 0.06 * m, "#ffd890", 0.5); dot(u, v - 0.012, 0.012, "#fff2c8"); }
+  // ---- the door (the right pane): its leaf, the pull, the mark, the card; the exit light inside
+  rect(2.36, 0, 2.375, 2.24, "#1a1f2c"); rect(3.3, 0, 3.315, 2.24, "#1a1f2c"); rect(2.36, 2.225, 3.315, 2.24, "#1a1f2c");
+  rect(2.45, 0, 3.26, 0.52, "rgba(20,24,36,0.55)"); rect(2.45, 0.5, 3.26, 0.54, "rgba(60,70,92,0.6)");            // the till's counter in the dark
+  blotch(g, X(3.14), Y(2.02), 0.3 * m, "#48d88a", 0.3); rect(3.04, 1.98, 3.24, 2.06, "#3fca7e"); rect(3.07, 2.0, 3.12, 2.04, "#e8fff0");
+  rect(2.455, 0.72, 2.485, 1.5, "#9aa4b6"); rect(2.455, 0.72, 2.463, 1.5, "#c8d0de");
+  g.strokeStyle = "rgba(240,226,220,0.85)"; g.lineWidth = 0.012 * m; g.beginPath(); g.arc(X(2.86), Y(1.66), 0.17 * m, 0, 7); g.stroke();
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; g.fillStyle = "rgba(244,214,222,0.9)"; g.beginPath(); g.ellipse(X(2.86 + Math.cos(a) * 0.07), Y(1.66 - Math.sin(a) * 0.07), 0.05 * m, 0.032 * m, a, 0, 7); g.fill(); }
+  dot(2.86, 1.66, 0.028, "#f0d070");
+  g.fillStyle = "rgba(240,226,220,0.9)"; g.font = `bold ${Math.round(0.085 * m)}px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("一束花店", X(2.86), Y(1.38));
+  g.strokeStyle = "#c8ccd4"; g.lineWidth = 0.005 * m; g.beginPath(); g.moveTo(X(2.72), Y(1.02)); g.lineTo(X(2.86), Y(1.16)); g.lineTo(X(3.0), Y(1.02)); g.stroke();
+  rect(2.67, 0.84, 3.05, 1.02, "#f6efe0"); g.fillStyle = "#b8322a"; g.font = `bold ${Math.round(0.1 * m)}px ${FONT}`; g.fillText("休息中", X(2.86), Y(0.928));
+  // the glass: the street's light slanting across each pane, the lamp post's glow in it
+  g.fillStyle = "rgba(170,190,235,0.08)";
+  for (const [u, w] of [[0.5, 0.42], [1.02, 0.12], [1.66, 0.34], [2.78, 0.36]]) { g.beginPath(); g.moveTo(X(u), 0); g.lineTo(X(u + w), 0); g.lineTo(X(u + w - 0.62), H); g.lineTo(X(u - 0.62), H); g.closePath(); g.fill(); }
+  blotch(g, X(0.5), Y(2.25), 0.5 * m, "#ffb870", 0.1);
+});
+/** box leaves for the hedges on the steps' cheek walls (tiles: every dab is drawn again across the edges) */
+const boxLeafTex = () => paint(256, 256, (g, W, H) => {
+  const r = rng(467);
+  g.fillStyle = "#44703a"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1200; i++) {
+    const x = W * r(), y = H * r(), a = r() * Math.PI, s = 4 + 5 * r(), k = r();
+    g.fillStyle = k < 0.3 ? "#2c5527" : k < 0.62 ? "#3b6830" : k < 0.9 ? "#5a8c42" : "#7aa852";
+    for (const [dx, dy] of [[0, 0], [W, 0], [-W, 0], [0, H], [0, -H]]) { g.beginPath(); g.ellipse(x + dx, y + dy, s, s * 0.5, a, 0, 7); g.fill(); }
+  }
+}, true);
+/** a clipped box hedge along z, standing on y = 0: a rounded square in section, round at both ends, its top and sides
+ *  gently lumpy (uv: three times round it, four to the metre along it; the seam runs underneath) */
+const hedgeG = (len: number, w: number, h: number, seed: number) => {
+  const nz = 40, nc = 16, pos: number[] = [], uv: number[] = [], idx: number[] = [], r = rng(seed), ph = [r() * 7, r() * 7];
+  for (let i = 0; i <= nz; i++) {
+    const z = -len / 2 + (len * i) / nz, e = Math.min(1, (len / 2 - Math.abs(z)) / (w * 0.55)), end = Math.max(0.002, Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e))));
+    for (let j = 0; j <= nc; j++) {
+      const t = -Math.PI / 2 + (2 * Math.PI * j) / nc, c = Math.cos(t), s = Math.sin(t);
+      const lump = 1 + 0.08 * Math.sin(z * 27 + ph[0] + 1.3 * c) * Math.max(0, s + 0.3) + 0.035 * Math.sin(z * 61 + ph[1] + 3 * t);
+      pos.push((w / 2) * Math.sign(c) * Math.pow(Math.abs(c), 0.62) * end * lump, h / 2 + (h / 2) * Math.sign(s) * Math.pow(Math.abs(s), 0.62) * end * (s > 0 ? lump : 1), z);
+      uv.push((3 * j) / nc, z * 4);
+    }
+  }
+  for (let i = 0; i < nz; i++) for (let j = 0; j < nc; j++) { const a = i * (nc + 1) + j, b = a + nc + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+};
 /** a ginkgo leaf, four colours side by side (fan with the notch, veins, the stalk), on clear ground */
 const ginkgoTex = () => paint(256, 64, (g, W, H) => {
   g.clearRect(0, 0, W, H);
@@ -300,56 +552,6 @@ const plateTex = () => paint(512, 84, (g, W, H) => {
   g.font = `bold 46px ${FONT}`; g.fillText("云 海 大 厦", W / 2, H * 0.42);
   g.font = `14px ${FONT}`; g.fillStyle = "#c8ccd4"; g.fillText("Y U N H A I   T O W E R", W / 2, H * 0.84);
 });
-const lobbyBackTex = () => paint(512, 448, (g, W, H) => {
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#f2dcb4"); gr.addColorStop(1, "#d8b688"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  const r = rng(431);
-  for (let i = 0; i < 20; i++) { g.strokeStyle = css("#c8a478", 0.4); g.lineWidth = 2; g.beginPath(); let x = W * r(), y = H * r(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += 40 * (r() - 0.3); y += 30 * (r() - 0.5); g.lineTo(x, y); } g.stroke(); }
-  // two lift doors (steel), their lit floor numbers
-  for (const x of [120, 300]) { g.fillStyle = "#b4b2ae"; g.fillRect(x, 150, 92, H - 150); g.fillStyle = "#8e8c88"; g.fillRect(x + 45, 150, 2, H - 150); g.fillStyle = "#6a4a2a"; g.fillRect(x - 8, 142, 108, 8); g.fillStyle = "#ffb050"; g.fillRect(x + 36, 118, 20, 14); }
-  // (no lettering on this wall: the tower's name is on the sign over the door outside; across the top of this wall it sat
-  // right behind her camera's REC display in every level shot of the door)
-});
-/** THE LOBBY'S SIDE WALLS (v6, owner's note 21 on v5): what the step scenes see through the glass to the right of his
- *  head. 5.0 m (u: from the glass, 0, to the back, 1) by 3.09 m. A warm wood wainscot to 0.9 m with a brass line; over
- *  it the tower's mural, a sea of clouds (云海, the tower's name) with blue-grey peaks and a red sun, in a dark frame, no
- *  lettering (in the level shots of the door this wall's top band is behind the REC display: it stays plain); two
- *  sconces. */
-const lobbySideTex = () => paint(1024, 632, (g, W, H) => {
-  const m = W / 5.0, yOf = (y: number) => H - y * (H / 3.09);
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#e9cfa4"); gr.addColorStop(1, "#d9b68a"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  // the wainscot and its brass line
-  g.fillStyle = "#8a5a36"; g.fillRect(0, yOf(0.9), W, yOf(0) - yOf(0.9));
-  g.fillStyle = "#74482a"; for (let x = 0; x < W; x += 0.62 * m) g.fillRect(x, yOf(0.9), 4, yOf(0) - yOf(0.9));
-  g.fillStyle = "#e0b45a"; g.fillRect(0, yOf(0.93), W, 5);
-  // the mural: frame, sky, the red sun, three bands of peaks, the cloud sea between them
-  const x0 = 0.25 * m, x1 = 3.15 * m, y0 = yOf(2.35), y1 = yOf(1.1);
-  g.fillStyle = "#3a2a20"; g.fillRect(x0 - 12, y0 - 12, x1 - x0 + 24, y1 - y0 + 24);
-  const sky = g.createLinearGradient(0, y0, 0, y1); sky.addColorStop(0, "#d8e2e6"); sky.addColorStop(1, "#f4efe4"); g.fillStyle = sky; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-  g.fillStyle = "#d8503a"; g.beginPath(); g.arc(x0 + (x1 - x0) * 0.74, y0 + (y1 - y0) * 0.3, 26, 0, 7); g.fill();
-  const r = rng(471);
-  const peaks = (base: number, hgt: number, col: string, n: number) => {
-    g.fillStyle = col; g.beginPath(); g.moveTo(x0, y1);
-    for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, up = (i % 2 ? 1 : 0.35 + 0.3 * r()) * hgt; g.lineTo(x, base - up); }
-    g.lineTo(x1, y1); g.closePath(); g.fill();
-  };
-  const cloud = (base: number, col: string) => { g.fillStyle = col; for (let i = 0; i < 14; i++) { const x = x0 + (x1 - x0) * (i / 13), rr = 22 + 16 * r(); g.beginPath(); g.arc(x, base - rr * 0.35, rr, Math.PI, 0); g.fill(); } g.fillRect(x0, base - 4, x1 - x0, y1 - base + 4); };
-  peaks(y0 + (y1 - y0) * 0.55, 70, "#9fb0ba", 9); cloud(y0 + (y1 - y0) * 0.62, "#fbf8f2");
-  peaks(y0 + (y1 - y0) * 0.78, 60, "#7d909c", 7); cloud(y0 + (y1 - y0) * 0.84, "#ffffff");
-  g.strokeStyle = "rgba(90,110,125,0.5)"; g.lineWidth = 2;
-  for (let i = 0; i < 6; i++) { const x = x0 + (x1 - x0) * (0.1 + 0.15 * i), y = y0 + (y1 - y0) * (0.62 + 0.04 * (i % 2)); g.beginPath(); g.arc(x, y, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
-  g.fillStyle = "#c8322a"; g.fillRect(x1 - 52, y1 - 64, 26, 30);   // its small red seal
-  // the sconces: a brass back plate, a warm shade, its glow on the wall
-  for (const u of [0.1, 3.6]) {
-    const x = u * m, y = yOf(2.05);
-    const glow = g.createRadialGradient(x, y, 4, x, y, 90); glow.addColorStop(0, "rgba(255,236,190,0.75)"); glow.addColorStop(1, "rgba(255,236,190,0)"); g.fillStyle = glow; g.fillRect(x - 90, y - 90, 180, 180);
-    g.fillStyle = "#b08440"; g.fillRect(x - 6, y - 10, 12, 30); g.fillStyle = "#fff0cc"; g.beginPath(); g.moveTo(x - 22, y - 20); g.lineTo(x + 22, y - 20); g.lineTo(x + 14, y + 8); g.lineTo(x - 14, y + 8); g.fill();
-  }
-});
-const lobbyFloorTex = () => paint(256, 256, (g, W, H) => {
-  g.fillStyle = "#d2b48a"; g.fillRect(0, 0, W, H);
-  g.strokeStyle = css("#a68a64", 0.6); g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * W / 4, 0); g.lineTo(i * W / 4, H); g.stroke(); g.beginPath(); g.moveTo(0, i * H / 4); g.lineTo(W, i * H / 4); g.stroke(); }
-  blotch(g, W * 0.5, H * 0.3, W * 0.4, "#fff2d8", 0.35);
-}, true);
 const ceilTex = () => paint(256, 256, (g, W, H) => {
   g.fillStyle = "#e4c89a"; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { blotch(g, W * (i + 0.5) / 3, H * (j + 0.5) / 3, 30, "#ffffff", 0.9); }
@@ -421,11 +623,8 @@ const build = (K: Kit): PlaceBuild => {
   wall(FAR_X, RIGHT_X, POD, CORN, mDark, WB, WZ + 0.14);                                       // the cornice
   wall(FAR_X, RIGHT_X, 0, 0.18, mDark, WZ - 0.02, WZ + 0.03);                                  // a dark plinth
   Mk.mesh("street.podium.roof", boxG(X(FAR_X), X(TW.x0), POD, CORN - 0.05, -40, WB), mDark, { cast: false });
-  // a dark shopfront to the right of the steps (an office's closed glass front)
-  {
-    const p = paint(256, 256, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#3c465c"); gr.addColorStop(1, "#2c3446"); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = css("#8aa0c8", 0.14); g.beginPath(); g.moveTo(40, 0); g.lineTo(120, 0); g.lineTo(60, H); g.lineTo(0, H); g.fill(); g.fillStyle = css("#ffd090", 0.5); g.fillRect(180, 120, 30, 10); });
-    Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.4, 2.6).translate(X(5.0), 1.75, WZ + 0.006), Mk.basic("#b4bccc", { map: p }), UNLIT);
-  }
+  // the front to the right of the steps: a florist after hours (v8; it was one flat blue pane)
+  Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.4, 2.6).translate(X(5.0), 1.75, WZ + 0.006), Mk.basic("#c4cad8", { map: floristTex() }), UNLIT);
 
   // ------------------------------------------------------------------------------------------ the steps
   const mStep = Mk.tex(graniteTex(), 0.85), st = S.steps;
@@ -437,19 +636,12 @@ const build = (K: Kit): PlaceBuild => {
   Mk.mesh("street.cheek", tileUV(boxG(X(st.x1), X(st.x1 + 0.24), 0, st.landingY + 0.1, WZ, st.front), 1), mDark);
 
   // ------------------------------------------------------------------------------------------ the lobby (warm, unlit paint)
-  const lobbyMats: [THREE.MeshBasicMaterial, THREE.Color][] = [];
-  const lb = (c: string, map?: THREE.Texture) => { const m = Mk.basic(c, { map: map ?? null }); lobbyMats.push([m, m.color.clone()]); return m; };
+  // (v8: sets/lobby.ts, rebuilt: painted walls, floor and ceiling, and its things as drawn props with their own outline)
   const LZ = WB - 5.0, LY = st.landingY;
-  Mk.mesh("street.lobby.floor", levelQuad(X(BAY.x0), X(BAY.x1), LZ, WB, LY, (x, z) => [x / 1.6, -z / 1.6]), lb("#ffe6c4", lobbyFloorTex()), UNLIT);
-  Mk.mesh("street.lobby.ceil", ceilQuad(X(BAY.x0), X(BAY.x1), LZ, WB, 3.6, (x, z) => [x / 2, z / 2]), lb("#fff0d8", ceilTex()), UNLIT);
-  Mk.mesh("street.lobby.back", new THREE.PlaneGeometry(BAY.x1 - BAY.x0, 3.6 - LY).translate(X(0), (3.6 + LY) / 2, LZ), lb("#ffeedd", lobbyBackTex()), UNLIT);
-  const sideT = lobbySideTex();
-  Mk.mesh("street.lobby.side", new THREE.PlaneGeometry(5.0, 3.6 - LY).rotateY(Math.PI / 2).translate(X(BAY.x0), (3.6 + LY) / 2, (LZ + WB) / 2), lb("#ffffff", sideT), UNLIT);
-  Mk.mesh("street.lobby.side", new THREE.PlaneGeometry(5.0, 3.6 - LY).rotateY(-Math.PI / 2).translate(X(BAY.x1), (3.6 + LY) / 2, (LZ + WB) / 2), lb("#ffffff", sideT), UNLIT);
-  Mk.mesh("street.lobby.desk", boxG(X(0.35), X(1.75), LY, LY + 1.05, WB - 3.1, WB - 2.5), lb("#a8703e"), UNLIT);
-  Mk.mesh("street.lobby.desktop", boxG(X(0.3), X(1.8), LY + 1.05, LY + 1.1, WB - 3.15, WB - 2.45), lb("#e8dcc8"), UNLIT);
-  Mk.mesh("street.lobby.pot", new THREE.CylinderGeometry(0.22, 0.18, 0.5, 14).translate(X(-1.5), LY + 0.25, WB - 3.6), lb("#7a6656"), UNLIT);
-  Mk.mesh("street.lobby.plant", new THREE.SphereGeometry(0.4, 12, 8).scale(1, 1.4, 1).translate(X(-1.5), LY + 1.0, WB - 3.6), lb("#4e7a4a"), UNLIT);
+  const lobby = buildLobby(K, group, { X, x0: BAY.x0, x1: BAY.x1, front: WB, back: LZ, floor: LY, ceil: 3.6 });
+  const lobbyMats = lobby.mats;
+  // the sill between the glass and the room (the podium wall's top) is the room's stone, not the street's
+  { const m = Mk.basic("#d2b68c"); lobbyMats.push([m, m.color.clone()]); Mk.mesh("street.lobby.sill", levelQuad(X(BAY.x0), X(BAY.x1), WB, WZ - 0.05, LY + 0.002), m, UNLIT); }
 
   // ------------------------------------------------------------------------------------------ the glass front and its door
   const P = new Part(K);
@@ -459,21 +651,26 @@ const build = (K: Kit): PlaceBuild => {
     into.add(mSteel, boxG(X(x0), X(x1), y0, y0 + t, z - 0.03, z + 0.03), 0.005); into.add(mSteel, boxG(X(x0), X(x1), y1 - t, y1, z - 0.03, z + 0.03), 0.005);
     into.add(mSteel, boxG(X(x0), X(x0) + t, y0, y1, z - 0.03, z + 0.03), 0.005); into.add(mSteel, boxG(X(x1) - t, X(x1), y0, y1, z - 0.03, z + 0.03), 0.005);
   };
-  // the frosted safety band across all the glass at these people's waist height (0.6 m: higher, it crossed the face of anyone inside): on the leaves it shows the door sliding open
-  const mBand = new THREE.MeshBasicMaterial({ color: "#f2f6ff", transparent: true, opacity: 0.42, depthWrite: false, fog: false, side: THREE.DoubleSide }), BAND_Y = LY + 0.6;
+  // v8: no frosted band across the glass (a white bar through the hat of anyone sitting on the steps and across the room
+  // behind them). The glass reads by its steel frames, its tint, and one slant of the street's light on each fixed pane.
+  const sheenT = paint(128, 256, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    for (const [x, w, a] of [[0.16, 0.2, 0.5], [0.44, 0.07, 0.34]] as const) { g.fillStyle = css("#ffffff", a); g.beginPath(); g.moveTo(W * (x + 0.36), 0); g.lineTo(W * (x + 0.36 + w), 0); g.lineTo(W * (x + w - 0.1), H); g.lineTo(W * (x - 0.1), H); g.closePath(); g.fill(); }
+  });
+  const mSheen = new THREE.MeshBasicMaterial({ map: sheenT, color: "#dfeaff", transparent: true, opacity: 0.13, depthWrite: false, fog: false, side: THREE.DoubleSide });
   for (const [a, b] of [[BAY.x0, -hw], [hw, BAY.x1]] as const) {
     frame(a, b, LY, BAY.top, gZ); P.add(mGlass, new THREE.PlaneGeometry(b - a, BAY.top - LY).translate(X((a + b) / 2), (BAY.top + LY) / 2, gZ), 0);
-    P.add(mBand, new THREE.PlaneGeometry(b - a - 0.14, 0.11).translate(X((a + b) / 2), BAND_Y, gZ + 0.004), 0);
+    P.add(mSheen, new THREE.PlaneGeometry(b - a - 0.14, BAY.top - LY - 0.14).translate(X((a + b) / 2), (BAY.top + LY) / 2, gZ + 0.004), 0);
   }
   frame(-hw, hw, dh, BAY.top, gZ); P.add(mGlass, new THREE.PlaneGeometry(D.w, BAY.top - dh).translate(X(0), (BAY.top + dh) / 2, gZ), 0);
   P.add(mSteel, boxG(X(-hw - 0.04), X(hw + 0.04), dh - 0.04, dh + 0.04, gZ - 0.14, gZ + 0.03), 0.005);   // the door head
   const leaves: THREE.Group[] = [];
   for (const sgn of [-1, 1]) {
     const lg = new THREE.Group(); lg.name = "street.door.leaf"; group.add(lg); leaves.push(lg);
-    const L = new Part(K), x0 = sgn < 0 ? -hw : 0, x1 = sgn < 0 ? 0 : hw, z = gZ - 0.09;
-    frame(x0, x1, LY, dh - 0.04, z, 0.05, L);
-    L.add(mGlass, new THREE.PlaneGeometry(hw - 0.04, dh - LY - 0.06).translate(X((x0 + x1) / 2), (LY + dh) / 2, z), 0);
-    L.add(mBand, new THREE.PlaneGeometry(hw - 0.12, 0.11).translate(X((x0 + x1) / 2), BAND_Y, z + 0.004), 0);
+    // (each leaf hangs 3 cm clear of the floor, as a sliding door does: the old thread runs out UNDER it, not through its rail)
+    const L = new Part(K), x0 = sgn < 0 ? -hw : 0, x1 = sgn < 0 ? 0 : hw, z = gZ - 0.09, GAP = 0.03;
+    frame(x0, x1, LY + GAP, dh - 0.04, z, 0.05, L);
+    L.add(mGlass, new THREE.PlaneGeometry(hw - 0.04, dh - LY - GAP - 0.06).translate(X((x0 + x1) / 2), (LY + GAP + dh) / 2, z), 0);
     L.add(mSteel, bar(V(X(sgn * 0.12), LY + 0.7, z + 0.06), V(X(sgn * 0.12), LY + 1.5, z + 0.06), 0.016), 0.004);   // the pull bar
     L.into(lg, "street.door.leaf", { cast: false, receive: true });
   }
@@ -497,17 +694,14 @@ const build = (K: Kit): PlaceBuild => {
       const front = st.front - st.run * (k - 1), y = st.rise * k + 0.0012;
       Mk.mesh("street.nose.dark", levelQuad(X(st.x0 + 0.03), X(st.x1 - 0.03), front - 0.075, front - 0.035, y, (x) => [(x - X(st.x0)) / 0.25, 0]), mNose, { cast: false });
     }
-    const mTrough = Mk.tex(stoneTex(406, "#5d636d"), 0.9), mSoil = Mk.flat("#3a2a20", 0.95), mBox = Mk.flat("#4f7d3c", 0.85), mBox2 = Mk.flat("#5f8f46", 0.85);
-    const rb = rng(463);
-    for (const [c0, c1] of [[st.x0 - 0.235, st.x0 - 0.005], [st.x1 + 0.005, st.x1 + 0.235]]) {
+    // v8: ONE CLIPPED BOX HEDGE in each trough (six outlined green balls in a row read as striped melons)
+    const mTrough = Mk.tex(stoneTex(406, "#5d636d"), 0.9), mSoil = Mk.flat("#3a2a20", 0.95), mBox = Mk.tex(boxLeafTex(), 0.9);
+    [[st.x0 - 0.235, st.x0 - 0.005], [st.x1 + 0.005, st.x1 + 0.235]].forEach(([c0, c1], i) => {
       const top = st.landingY + 0.1, z0 = st.front - 1.5, z1 = st.front - 0.06;
       P.add(mTrough, boxG(X(c0), X(c1), top, top + 0.1, z0, z1), 0.006);
       P.add(mSoil, boxG(X(c0 + 0.02), X(c1 - 0.02), top + 0.1, top + 0.102, z0 + 0.02, z1 - 0.02), 0);
-      for (let i = 0; i < 6; i++) {
-        const z = z0 + 0.14 + i * ((z1 - z0 - 0.28) / 5), r = 0.1 + 0.02 * rb();
-        P.add(i % 2 ? mBox : mBox2, new THREE.SphereGeometry(r, 14, 10).scale(1, 0.82, 1).translate(X((c0 + c1) / 2 + 0.01 * (rb() - 0.5)), top + 0.1 + r * 0.7, z), 0.005);
-      }
-    }
+      P.add(mBox, hedgeG(z1 - z0 - 0.12, 0.2, 0.2, 463 + i).translate(X((c0 + c1) / 2), top + 0.085, (z0 + z1) / 2), 0.005);
+    });
     // the leaves: one sheet of small quads, each laid flat with its own turn and colour (the bark and box above are lit,
     // so these are too); never outlined (too small), never checked (dust)
     const rl = rng(461), pos: number[] = [], uv: number[] = [], idx: number[] = [];
@@ -521,6 +715,10 @@ const build = (K: Kit): PlaceBuild => {
     for (let i = 0; i < 12; i++) leaf(st.x0 + 0.1 + (st.x1 - st.x0 - 0.2) * rl(), st.front + 0.025 + 0.06 * rl() * rl(), 0);                                      // against the first riser
     for (let i = 0; i < 14; i++) { const sd2 = rl() < 0.5 ? -1 : 1; leaf((sd2 < 0 ? st.x0 - 0.3 : st.x1 + 0.3) - sd2 * 0.06 * rl() + sd2 * 0.1 * rl(), st.front - 1.4 * rl(), 0); }   // by the cheeks
     for (let i = 0; i < 46; i++) { const u = rl(); leaf(-4.6 + 7.4 * rl(), st.front + 0.15 + 2.6 * u * u, 0); }                                                    // across the pavement
+    // v8: and on down the street (scene J's long look): blown along the kerb and the wall, lying thinner the further on;
+    // a few in the gutter
+    for (let i = 0; i < 190; i++) { const x = -4.6 - 34 * rl() * rl(), k = rl(); leaf(x, k < 0.3 ? 2.14 - 0.5 * rl() * rl() : k < 0.52 ? WZ + 0.06 + 0.45 * rl() * rl() : WZ + 0.4 + 5.2 * rl(), 0); }
+    for (let i = 0; i < 34; i++) leaf(-4 - 26 * rl() * rl(), 2.44 + 0.4 * rl() * rl(), -0.12);
     const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); lg.setIndex(idx); lg.computeVertexNormals();
     const mLeaf = K.flat("#ffffff", { map: ginkgoTex(), rough: 0.8 }); mLeaf.alphaTest = 0.5; mLeaf.transparent = false; decal(mLeaf);
     Mk.mesh("street.leaves.dust", lg, mLeaf, { cast: false, noink: true });
@@ -534,8 +732,12 @@ const build = (K: Kit): PlaceBuild => {
   Mk.mesh("street.shop.floor", levelQuad(X(SHOP.x0), X(SHOP.x1), SHOP.back, WB, 0.05), sb("#9a7656"), UNLIT);
   Mk.mesh("street.shop.ceil", ceilQuad(X(SHOP.x0), X(SHOP.x1), SHOP.back, WB, 2.75, (x, z) => [x / 1.5, z / 1.5]), sb("#ffe6b8", ceilTex()), UNLIT);
   Mk.mesh("street.shop.side", new THREE.PlaneGeometry(sd, 2.75).rotateY(Math.PI / 2).translate(X(SHOP.x0), 1.375, (WB + SHOP.back) / 2), sb("#ffffff", shopSideTex()), UNLIT);
-  Mk.mesh("street.shop.side", new THREE.PlaneGeometry(sd, 2.75).rotateY(-Math.PI / 2).translate(X(SHOP.x1), 1.375, (WB + SHOP.back) / 2), sb("#d8a46c"), UNLIT);
-  Mk.mesh("street.shop.counter", boxG(X(SHOP.x0 + 0.1), X(SHOP.x0 + 1.4), 0.05, 1.0, SHOP.back + 0.5, SHOP.back + 1.0), sb("#9a6038"), UNLIT);
+  Mk.mesh("street.shop.side", new THREE.PlaneGeometry(sd, 2.75).rotateY(-Math.PI / 2).translate(X(SHOP.x1), 1.375, (WB + SHOP.back) / 2), sb("#ffffff", shopRightTex()), UNLIT);
+  // the low counter before the hatch: a planked front, a paler top that overhangs
+  Mk.mesh("street.shop.counter", boxG(X(SHOP.x0 + 0.1), X(SHOP.x0 + 1.4), 0.05, 0.985, SHOP.back + 0.5, SHOP.back + 1.0), sb("#8a5834"), UNLIT);
+  Mk.mesh("street.shop.counter", new THREE.PlaneGeometry(1.3, 0.935).translate(X(SHOP.x0 + 0.75), 0.05 + 0.935 / 2, SHOP.back + 1.002), sb("#ffffff", shopCounterTex()), UNLIT);
+  Mk.mesh("street.shop.counter", boxG(X(SHOP.x0 + 0.07), X(SHOP.x0 + 1.43), 0.985, 1.03, SHOP.back + 0.47, SHOP.back + 1.03), sb("#bd8552"), UNLIT);
+  Mk.mesh("street.shop.counter", new THREE.PlaneGeometry(1.36, 0.045).translate(X(SHOP.x0 + 0.75), 1.0075, SHOP.back + 1.031), sb("#a06c40"), UNLIT);
   const sgZ = WZ - 0.06;
   frame(SHOP.x0, SHOP.x1, SHOP.y0, SHOP.y1, sgZ);
   P.add(mSteel, boxG(X(scx - 0.03), X(scx + 0.03), SHOP.y0, SHOP.y1, sgZ - 0.03, sgZ + 0.03), 0.005);
@@ -601,7 +803,7 @@ const build = (K: Kit): PlaceBuild => {
   // pool on the pavement; a few closed fronts and one all-night shop in the podium wall; the far crossing's buildings.
   const farGlows: THREE.Object3D[] = [], farPools: THREE.Mesh[] = [];
   // (to the right the lamps between 20 and 40 m are left out: in scene J's last look they would stand right behind his head)
-  const LAMPS_X = [...Array.from({ length: 9 }, (_, i) => -9.5 - 9 * i), Lp.x + 9, ...Array.from({ length: 12 }, (_, i) => Lp.x + 40 + 9 * i)];
+  const LAMPS_X = [...Array.from({ length: 10 }, (_, i) => -9.5 - 9 * i), Lp.x + 9, ...Array.from({ length: 12 }, (_, i) => Lp.x + 40 + 9 * i)];
   for (const lx of LAMPS_X) {
     const hx = lx - 0.65;
     P.add(mPole, new THREE.CylinderGeometry(0.12, 0.14, 0.3, 14).translate(X(lx), 0.15, Lp.z), 0.006);
@@ -616,7 +818,7 @@ const build = (K: Kit): PlaceBuild => {
     // closed fronts (dark glass, one small light left on) and THE ALL-NIGHT SHOP (便利店): a bright window, a teal sign, its light on the pavement
     const dark = paint(256, 256, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#343e54"); gr.addColorStop(1, "#262e40"); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = css("#8aa0c8", 0.12); g.beginPath(); g.moveTo(40, 0); g.lineTo(120, 0); g.lineTo(60, H); g.lineTo(0, H); g.fill(); g.fillStyle = css("#ffd090", 0.55); g.fillRect(170, 110, 34, 12); g.fillStyle = "#1c2230"; g.fillRect(W / 2 - 3, 0, 6, H); });
     const mDarkFront = Mk.basic("#b4bccc", { map: dark });
-    for (const fx of [-9.6, -31.5, -40.5, -52, -63, 17.5, 26.5, 41, 52.5, 68, 83, 99, 117, 134]) Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.6, 2.5).translate(X(fx), 1.6, WZ + 0.006), mDarkFront, UNLIT);
+    for (const fx of [-9.6, 17.5, 26.5, 41, 52.5, 68, 83, 99, 117, 134]) Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.6, 2.5).translate(X(fx), 1.6, WZ + 0.006), mDarkFront, UNLIT);
     const shop = paint(768, 448, (g, W, H) => {
       const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#f4faff"); gr.addColorStop(1, "#dbe8f4"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       const r = rng(77), cols = ["#e8584e", "#f2b840", "#58a8e0", "#6cc070", "#f08a4c", "#b07ad8", "#f4f4f4"];
@@ -633,21 +835,10 @@ const build = (K: Kit): PlaceBuild => {
     Mk.mesh("street.allnight.sign", new THREE.PlaneGeometry(4.7, 0.5).translate(X(-20.5), 3.19, WZ + 0.205), mSign24, UNLIT);
     const sg = glowCard(3.6, "#dff0ff", 0.26); sg.scale.set(1.3, 0.75, 1); sg.position.set(X(-20.5), 1.6, WZ + 0.12); group.add(sg); farGlows.push(sg);
     const sp = lightPool(V(X(-20.5), 0.003, WZ + 1.7), V(0, 1, 0), 6.0, 3.6, "#d8ecff", 0.3); group.add(sp);
-    // the far crossing: a wall of city across the end of the street, its windows lit
-    const city = paint(1024, 512, (g, W, H) => {
-      g.clearRect(0, 0, W, H);
-      const r = rng(913); let x = 0; const tops: [number, number, number][] = [];
-      while (x < W) { const w = 46 + 90 * r(), h = H * (0.34 + 0.6 * r() * r()); g.fillStyle = "#1b2137"; g.fillRect(x, H - h, w, h); tops.push([x, w, h]); x += w + 3 * r(); }
-      for (const [bx, w, h] of tops) for (let y = H - h + 9; y < H - 5; y += 11) for (let q = bx + 5; q < bx + w - 6; q += 9) if (r() < 0.2) { g.fillStyle = r() < 0.65 ? "#ffd590" : "#dfeaff"; g.fillRect(q, y, 5, 6); }
-      for (const [bx, w, h] of tops) if (h > H * 0.66) { g.fillStyle = "#ff5040"; g.fillRect(bx + w / 2 - 3, H - h - 5, 6, 6); }
-    });
-    const mCity = new THREE.MeshBasicMaterial({ map: city, transparent: true, alphaTest: 0.4, fog: false });
-    Mk.mesh("street.farcity", new THREE.PlaneGeometry(120, 38).rotateY(Math.PI / 2).translate(X(FAR_X + 2), 18, -14), mCity, UNLIT);   // (its tall tower stands clear of her REC label)
-    const cg = glowCard(46, "#ffb878", 0.12); cg.scale.set(1.6, 0.36, 1); cg.position.set(X(FAR_X + 4), 3, 0); cg.rotation.y = Math.PI / 2; group.add(cg);
-    // the same the other way (scene J's last look: he goes off down the street to the right)
-    Mk.mesh("street.farcity.right", new THREE.PlaneGeometry(150, 19).rotateY(-Math.PI / 2).translate(X(RIGHT_X - 2), 9, 10), mCity, UNLIT);       // (low: under her REC row)
-    const cg2 = glowCard(60, "#ffb878", 0.12); cg2.scale.set(1.6, 0.36, 1); cg2.position.set(X(RIGHT_X - 4), 3, 0); cg2.rotation.y = -Math.PI / 2; group.add(cg2);
   }
+  // v8: THE AVENUE (sets/avenue.ts): the shops and their signs further down, the flats over them, the lit trees, the planted
+  // strip in the road, the street's continuation to the horizon and the city at its end, the stars
+  const avenue = buildAvenue(K, group, { X, wallZ: WZ, wallBack: WB, pod: POD, corn: CORN, farX: FAR_X, rightX: RIGHT_X, lampZ: Lp.z, eye: [-0.9, 1.5, 1.95], moon: MOON_DIR });
   const shopPool = lightPool(V(X(scx), 0.003, WZ + 1.4), V(0, 1, 0), 4.2, 3.0, "#ffb060", 0.3); group.add(shopPool);
   // the lobby light down the steps (one sheet over the treads and risers, a little proud of them)
   const spill = (() => {
@@ -792,7 +983,7 @@ const build = (K: Kit): PlaceBuild => {
     lampPool.material instanceof THREE.MeshBasicMaterial && (lampPool.material.opacity = tm === "night" ? 0.3 : 0.18);
     for (const fp of farPools) fp.material instanceof THREE.MeshBasicMaterial && (fp.material.opacity = tm === "night" ? 0.3 : 0.18);
     mPlate.color.setRGB(1, 1, 1).multiplyScalar(tm === "night" ? 1.15 : 1.0);
-    moonG.visible = L.moon;
+    moonG.visible = L.moon; avenue.night(tm === "night");
     applyLit(); applyLive();
   };
   applyTime("dusk");
@@ -801,14 +992,15 @@ const build = (K: Kit): PlaceBuild => {
     group,
     view(c: THREE.Vector3) {
       lampGlow.lookAt(c); for (const g of farGlows) g.lookAt(c); doorGlow.lookAt(c.x, doorGlow.position.y, Math.max(c.z, doorGlow.position.z + 0.5));
+      lobby.view(c); avenue.view(c);
       moonG.lookAt(c);
       for (const s of steams) s.lookAt(c);
     },
     animate(t: number) {
       steams.forEach((s, i) => {
         const ph = (t * 0.22 + i / 3) % 1;
-        s.position.set(X(SHOP.x0 + 0.9 + 0.25 * i + 0.06 * Math.sin(t * 1.3 + i)), 1.15 + 0.9 * ph, SHOP.back + 0.75);
-        s.scale.setScalar(0.7 + 0.9 * ph); (s.material as THREE.MeshBasicMaterial).opacity = 0.32 * Math.sin(Math.PI * ph) * TL_[time].shop;
+        s.position.set(X(SHOP.x0 + [0.42, 0.98, 0.7][i] + 0.05 * Math.sin(t * 1.3 + i)), [1.5, 1.44, 1.52][i] + 0.62 * ph, SHOP.back + 0.3);   // over the two pots in the hatch
+        s.scale.setScalar(0.5 + 0.7 * ph); (s.material as THREE.MeshBasicMaterial).opacity = 0.32 * Math.sin(Math.PI * ph) * TL_[time].shop;
       });
     },
     setParam(name: string, v: ParamValue) {

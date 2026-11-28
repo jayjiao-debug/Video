@@ -14,7 +14,8 @@
 //   你叫什么     her face, his                                     close two-shot (snap, 0.72)               lands on 你叫
 //   (gold)       the thread between two ankles: alight, drawn in   close on their feet (a tilt down, 0.64)    the thing changes: her lens goes to it
 //   成了         him leaping off his step, the knot in the air     WIDE: all three, the pavement empty       back wide: the place does it
-//   快记…已到    HIM, running up to the lens; the two behind       the same WIDE, held                       none: the lead comes to the lens
+//   快记…我绑的  HIM, running up to the lens; the two behind       the same WIDE, held                       none: the lead comes to the lens
+//   咳…已到      his face as he leans in to fix the record         a sixth closer by the end of the line     v8: ONE slow push (5 s): the thought lands (v7 stood still for 16 s here)
 import * as THREE from "three";
 import { seg, type Segment } from "../story";
 import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, hit, win, shotCam, through, turnTo, faceTo, VERBS, type ShotKey } from "./kit";
@@ -34,6 +35,9 @@ export const CF: [number, number, number] = [0.3, 1.3, 0.2], C2: [number, number
 export const MEET_R = P("street", 1.33, 0, -1.5), HER_FOOT = P("street", 0.58, 0, -1.7), FRONT = P("street", 0.05, 0, 1.1), KNOT_END = P("street", -0.55, 0.51 + 0.02, -3.1);   // (its ball, rolled as it lands, lies ON the landing: 2 cm up)
 /** the wide frame the scene ends on (and scene J begins in) */
 export const TAB = { pos: C2, at: [0.33, 1.0, -1.75] as [number, number, number], sx: 540, sy: 755, fov: 62 };
+/** v8: the same frame a sixth closer, where her lens has crept to by the end of his last line (记成"缘分已到": the
+ *  thought landing; scene J goes on from it). His head is the anchor; the two he has tied stay in the frame behind him. */
+export const TAB_IN = { pos: C2, at: [0.05, 1.2, 1.1] as [number, number, number], sx: 345, sy: 775, fov: 54 };
 const HER_DOWN = [...WAY_OUT, P("street", 0.45, 0.51, -3.0), ...stairs(0.55, 0.5).reverse(), HER_FOOT], HER_PACE = 1.25, RUN = 3.2;
 const RIDER_FACE = -1.3, TO_HER = [BY_SCOOTER, MEET_R], TO_LENS = [STAND_AT, FRONT];
 /** the old thread from the knot to the rider's ankle, as her lens follows it */
@@ -54,12 +58,17 @@ export const SEG: Segment = {
     const i01 = startOf("I01"), thisOne = wordAt("I01", "这"), notMine = wordAt("I01", "不"), x01 = endOf("I01"), i02 = startOf("I02"), x02 = endOf("I02"), i03 = startOf("I03"), x03 = endOf("I03");
     const i04 = startOf("I04"), today = wordAt("I04", "今"), egg = wordAt("I04", "蛋"), x04 = endOf("I04"), ask = wordAt("I05", "你"), x05 = endOf("I05");
     const i06 = startOf("I06"), quick = wordAt("I06", "快"), mineA = wordAt("I06", "全") - 29, mineB = wordAt("I06", "全"), x06 = endOf("I06"), i07 = startOf("I07"), i08 = startOf("I08"), thisLine = wordAt("I08", "这"), fate = wordAt("I08", "缘"), come = wordAt("I08", "到"), x08 = endOf("I08");
-    // the business on the step: he looks; his left hand goes down onto the knot; lifts it (the old thread comes up with it);
-    // up a little more on 不是; lowered on the step again once she has followed the thread; lifted free; held at his side
-    const see = i01 - 4, reach0 = i01 + 8, atKnot = i01 + 22, lifted = thisOne + 8, raised = notMine + 14, letGo = x02 + 10, laid = letGo + 12, free = laid + 16;
+    // the business on the step (v8, the owner at 3:09: "there isn't anything attaching the ball of rope to that rope, make him
+    // just picking up the ball and discovering the rope underneath"): he looks; his left hand goes down onto his knot and
+    // LIFTS IT OFF THE STEP, and the old thread is under it, lying on the stone where it has always lain. It never leaves
+    // the ground (v7 had it come up with the knot in a tent, nothing joining the two). Where the knot lay it is picked
+    // out of the dust, and that runs out along it both ways (wake), ahead of her lens. He holds his knot up over it, a
+    // little higher on 不是; while her lens is away along the thread he brings it to his side, hanging from his fist.
+    const see = i01 - 4, reach0 = i01 + 8, atKnot = i01 + 22, lift0 = thisOne - 6, lifted = thisOne + 4, raised = notMine + 14;
     const rush = wordAt("I03", "急"), what = wordAt("I03", "呢");
     // her lens follows the thread; she comes back to him; the door; her way down; the rider's way over
     const fol0 = i02 - 2, fol1 = fol0 + 64, doorOpen = x03 - 18, out0 = x03 - 24, out1 = out0 + Math.ceil(VERBS.walkTime(HER_DOWN, HER_PACE) * 30);
+    const side0 = fol0 + 34, side1 = side0 + 22, wake0 = lift0 + 3;
     const rgo = i04 - 8, rthere = rgo + Math.ceil(VERBS.walkTime(TO_HER, 1.4) * 30);
     // gold: it lights from her ankle to his; its slack runs in; he leaps, his knot flies; he runs to the lens
     const gold0 = x05 + 10, gold1 = gold0 + 12, pull0 = gold1 + 1, pull1 = pull0 + 12, leap0 = pull1 + 8, up = leap0 + 8, run0 = up + 2, arrive = run0 + Math.ceil(VERBS.walkTime(TO_LENS, RUN) * 30);
@@ -79,7 +88,7 @@ export const SEG: Segment = {
       { f: S.from, ...END_H }, { f: i01 + 14, ...END_H }, { f: i01 + 24, ...FIND },
       { f: fol0, pos: posF, at: atF, sx: 540, sy: 1000, fov: 34 }, { f: fol1, pos: posF, at: atF, sx: 540, sy: 1060, fov: 46 },
       { f: fol1 + 14, ...RIDER }, { f: x02 + 6, ...RIDER }, { f: i03 - 8, ...EASY }, { f: x03 + 4, ...EASY },
-      { f: i04 + 8, ...TWO }, { f: ask - 5, ...TWO }, { f: ask, ...SNAP }, { f: x05 + 2, ...SNAP }, { f: x05 + 9, ...FEET }, { f: pull0 - 1, ...FEET }, { f: pull1 + 5, ...TAB }, { f: S.to, ...TAB },   // (back to the wide as the slack runs in: eighteen frames, landing just before he leaps)
+      { f: i04 + 8, ...TWO }, { f: ask - 5, ...TWO }, { f: ask, ...SNAP }, { f: x05 + 2, ...SNAP }, { f: x05 + 9, ...FEET }, { f: pull0 - 1, ...FEET }, { f: pull1 + 5, ...TAB }, { f: i08 - 4, ...TAB }, { f: x08 - 12, ...TAB_IN }, { f: S.to, ...TAB_IN },   // (back to the wide as the slack runs in: eighteen frames, landing just before he leaps)
     ];
     const camera = shotCam("street", f, keys, { mood: "calm", amp: ky(f, [[S.from, 0.22], [i01 + 14, 0.22], [fol0, 0.4]]), walk: [[fol0, 0], [fol0 + 10, 0.4], [fol1 - 20, 0.4], [fol1 - 8, 0], [x03 + 4, 0], [x03 + 12, 0.5], [i04 - 2, 0.5], [i04 + 8, 0]] });
     w.setCamera(camera);
@@ -97,15 +106,15 @@ export const SEG: Segment = {
     const twist = seated ? ky(f, [[S.from, 0.35], [see, 0.35], [see + 10, 0.7], [x02, 0.7], [i03 - 14, 0.35], [doorOpen + 6, 0.35], [doorOpen + 18, 1.0], [out0 + 70, 1.0], [i04 + 10, 0.85], [leap0, 0.85]]) * (1 - leapK) : undefined;
     const lookDown = seated ? ky(f, [[S.from, 13], [see, 13], [see + 10, 19], [lifted, 17], [raised, 14], [x02, 10], [i03 - 10, 2], [doorOpen, 0], [leap0, 0]]) : f >= arrive - 6 ? -8 * smooth((f - (arrive - 6)) / 8) : 0;
     // SEATED (v6). The beard fills his lap and his arms are too short to meet in front of him, so the knot is his LEFT
-    // hand's work, at his side, as in scene G: down onto the top of the knot; up with it, and the old thread comes up too,
-    // caught under it; a little higher on 不是我绑的 while he looks along it; held there while her lens follows the thread;
-    // lowered till the old thread lies on the step again; lifted free of it, and held at his side, hanging from his fist,
-    // till he leaps. His right hand stays on his knee: two rueful pats on 我急什么呢. (v5 passed the knot from hand to hand
-    // in front of him, stroked his beard and hugged the knot to his chest: through the beard and the sleeves every time.)
+    // hand's work, at his side, as in scene G: down onto the top of the knot; straight up with it, 13 cm, off the old
+    // thread; a little higher on 不是我绑的 while he looks along it; held there while her lens goes off along the thread;
+    // then to his side, hanging from his fist, till he leaps. His right hand stays on his knee: two rueful pats on
+    // 我急什么呢. (v5 passed the knot from hand to hand in front of him, stroked his beard and hugged the knot to his chest:
+    // through the beard and the sleeves every time.)
     const REST = COIL_AT.clone().add(V(0, KNOT_LIFT, 0)), onKnot = REST.clone().add(GRIP), knee = (s: number) => SH(0.1 * s, 0.42, 0.26);
-    const liftH = ky(f, [[thisOne - 2, 0], [lifted, 0.12], [notMine - 4, 0.12], [raised, 0.2], [letGo, 0.2], [laid, 0]]);
+    const UP = 0.17, liftH = ky(f, [[lift0, 0], [lifted, 0.13], [notMine - 4, 0.13], [raised, UP]]);
     const atSide = SH(0.29, 0.615 + 0.004 * Math.sin(f * 0.3), 0.06);
-    const seatL = (f < laid ? through(f, [[reach0, knee(1)], [atKnot, onKnot]]) : through(f, [[laid + 3, onKnot], [free, atSide]])).add(V(0, liftH, 0));
+    const seatL = f < side0 ? through(f, [[reach0, knee(1)], [atKnot, onKnot]]).add(V(0, liftH, 0)) : through(f, [[side0, onKnot.clone().add(V(0, UP, 0))], [side1, atSide]]);
     const pat = win(f, rush - 6, rush + 1, 3, 3) + win(f, what - 6, what + 1, 3, 3);
     const seatR = knee(-1).add(V(0, 0.045 * pat, 0.01 * pat));
     // ON HIS FEET. arms flung up as he leaps and runs (成了！快记！); 我绑的！ fists on his hips (out on the robe, not in it);
@@ -133,7 +142,7 @@ export const SEG: Segment = {
         pitch: seated ? ky(f, [[S.from, 6.6], [see, 6.6], [see + 10, 5], [i03 - 12, 5], [i03, 0], [lean0, 0], [lean0 + 12, 7], [leap0, 7]])
           : ky(f, [[run0, 7], [arrive - 4, 7], [arrive + 2, 0], [mineA - 2, 0], [mineA + 3, -5], [caught, -5], [caught + 8, 0], [i08 - 2, 0], [i08 + 4, 5], [i08 + 16, 1], [thisLine - 8, 1], [thisLine, 8], [x08 + 2, 8], [x08 + 14, 2]]),
         // (over to his left while his hand is down at the knot on the step)
-        roll: seated ? ky(f, [[reach0, 0], [atKnot - 2, 9], [lifted + 2, 9], [raised, 5], [letGo, 5], [laid - 4, 9], [laid + 4, 9], [free, 0]]) : 0,
+        roll: seated ? ky(f, [[reach0, 0], [atKnot - 2, 9], [lifted + 2, 9], [raised, 5], [side0, 5], [side1, 0]]) : 0,
       },
       head: { dy: -0.028 * (1 - smooth((f - see) / 10)) + 0.035 * hit(f, quick, 8) + 0.03 * hit(f, mineB, 8) - 0.03 * hit(f, i08 + 3, 10) - 0.02 * hit(f, come, 8), tilt: 4 * win(f, thisLine - 2, x08 + 2, 8, 8) },
     });
@@ -142,9 +151,16 @@ export const SEG: Segment = {
     const rAt = legR.at.clone().add(f >= rthere ? nearer : V()), rFace = legR.moving ? legR.facing : f < rgo ? RIDER_FACE : -HALF;
     const phoneK = 1 - smooth((f - (doorOpen + 16)) / 8), shyK = win(f, today - 4, x04 + 10, 8, 10) + win(f, x05 + 44, x05 + 96, 8, 12);
     const RH = (dx: number, y: number, z: number) => rel(rAt, rFace, dx, y, z);
+    // HIS SHY SCRATCH (v8, the owner at 3:21: "trying to do a head scratching action here, but hand is too far off"): the
+    // hand was 30 cm behind his middle, a hand's width off the back of his head and below it. Now it is ON the back of
+    // his head, under his helmet's brim, 11 cm to her lens's side so half of it lies over his hair, and rubs up and down along the head's
+    // own curve (u -1..1). His head (measured on the solved rig): its middle 1.214 up, 2.4 cm behind his own middle,
+    // 0.236 round, 0.94 as tall; his hand is 2.3 cm round.
+    const nape = (u: number) => { const y = 1.135 + 0.024 * u, side = 0.11, out = Math.sqrt(Math.max(0, 0.236 ** 2 - ((y - 1.214) / 0.939) ** 2 - side ** 2)); return RH(side, y, -(0.024 + out + 0.023 + 0.005)); };
     const rd = act(w, f, QS, {
       at: rAt, facing: rFace, pose: legR.moving ? legR.pose : phoneK > 0.5 ? { kind: "phone", t, amount: 0, arm: 1 } : undefined,
-      hands: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [null, hang(rAt, rFace, 1).lerp(RH(0.1, 1.1 + 0.012 * Math.sin(f * 0.9), -0.3), smooth(shyK))] : undefined,
+      hands: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [null, hang(rAt, rFace, 1).lerp(nape(Math.sin(f * 0.9)), smooth(shyK))] : undefined,
+      armFront: !legR.moving && phoneK <= 0.5 && shyK > 0.01 ? [undefined, true] : undefined,   // (the hand shows against his own head)
       faces: [[S.from, "calm"], [doorOpen + 22, "look"], [i04 - 3, "smile"], [today - 3, "shy"], [x04 + 6, "smile"], [ask + 8, "look", "take", 0.5], [x05 + 8, "beam"]],
       talkGaze: 0, gaze: f >= rthere ? -1 : phoneK > 0.5 ? 0 : -0.5, lookDown: 11 * phoneK + 4 * smooth(shyK), turn: f >= rgo ? 0.55 : 0.75,
       lean: { pitch: 3 * tugK }, head: { tilt: 3 * smooth(shyK), dy: f > x05 + 30 ? 0.012 * Math.sin(f * 0.21) : 0 },
@@ -168,7 +184,6 @@ export const SEG: Segment = {
     // on the old thread where he dropped it; picked up by the loop on its top, hanging from his fist (GRIP); at the end of
     // his fist as his arm flies up (scene G's rule: never back into his sleeve); let go at the top of the fling, over his
     // shoulder, up the steps to the landing (KNOT_END), where scene J finds it
-    let tent = 0, knotPt = REST;
     {
       const fist = r.handWorld(1), fore = fist.clone().sub(r.elbowWorld(1)).normalize();
       const hung = fist.clone().sub(GRIP), atEnd = fist.clone().addScaledVector(fore, 0.015 + KNOT_BALL).sub(V(0, 0.055, 0));
@@ -176,9 +191,7 @@ export const SEG: Segment = {
       if (fly <= 0) {
         const k = REST.clone().lerp(hung.clone().lerp(atEnd, smooth((f - leap0) / 4)), smooth((f - (atKnot - 3)) / 3));
         if (f < leap0) k.y = Math.max(k.y, REST.y);
-        if (f <= laid + 2) tent = Math.max(0, k.y - REST.y);
-        knotPt = k;
-        w.prop("tangle", "his").put(k, { yaw: 1.5 + 0.08 * Math.sin(f * 0.19) * smooth((f - free) / 12) });
+        w.prop("tangle", "his").put(k, { yaw: 1.5 + 0.08 * Math.sin(f * 0.19) * smooth((f - side1) / 12) });
       } else {
         const u = Math.min(1, fly), bounce = fly > 1 && fly < 1.3 ? 0.06 * Math.sin(((fly - 1) / 0.3) * Math.PI) : 0;
         w.prop("tangle", "his").put(REL.clone().lerp(KNOT_END, u).add(V(0.1 * Math.sin(Math.PI * Math.min(1, u / 0.45)), 4 * 1.0 * u * (1 - u) + bounce, 0)), { yaw: 2.3 + 9 * u, roll: 6 * u });
@@ -188,10 +201,13 @@ export const SEG: Segment = {
     cushion(w, f < up ? 1 : 1 - smooth((f - up) / 8));
     if (phoneK > 0.5) w.prop("phone", "rider").put(rd.handWorld(1).add(V(0, 0.035, 0)), { yaw: rFace, pitch: -0.5 });
     // ---------------------------------------------------------------------------------------------- the old thread
-    const gold = ky(f, [[gold0, 0], [gold1, 1]]), tightK = smooth((f - pull0) / (pull1 - pull0)), clean = smooth((f - (thisOne + 2)) / 14);
+    // (uncovered, the look of it runs out along it from where the knot lay: slowly across her close frame, then fast, so
+    // the whole thread is awake before her lens sets off along it; the ties at the two ankles turn with it)
+    const wt = (f - wake0) / 30, wakeD = wt <= 0 ? 0 : 0.5 * wt + 1.6 * wt * wt, awakeAll = wake0 + 48;
+    const gold = ky(f, [[gold0, 0], [gold1, 1]]), tightK = smooth((f - pull0) / (pull1 - pull0)), clean = f >= awakeAll ? 1 : 0;
     const ankHis = rd.footWorld(1).add(V(0, 0.07, 0)), ankHer = xm ? xm.footWorld(0).add(V(0, 0.07, 0)) : null, outside = !!xm && xm.group.position.z > -3.55;
     const inHis = V(-1, 0, 0.3), inHer = V(1, 0, 0.3), knotHis = knotAt(ankHis, inHis, 0.026), knotHer = ankHer && outside ? knotAt(ankHer, inHer, 0.026) : undefined;
-    oldLine(w, gold, { ends: { her: knotHer, his: knotHis }, lit: gold, clean, seen: smooth((f - (see - 2)) / 14), lift: tent > 0.001 ? { at: knotPt, h: tent } : undefined, tight: knotHer && tightK > 0 ? { a: knotHer, b: knotHis, k: tightK } : undefined });
+    oldLine(w, gold, { ends: { her: knotHer, his: knotHis }, lit: gold, clean: f >= wake0 ? 1 : 0, seen: f >= awakeAll ? 1 : 0, wake: f >= wake0 && f < awakeAll ? { at: REST, d: wakeD } : undefined, tight: knotHer && tightK > 0 ? { a: knotHer, b: knotHis, k: tightK } : undefined });
     const tie = (key: string, ank: THREE.Vector3, inward: THREE.Vector3, g: number) => {
       const o = { r: 0.0055 + 0.001 * g, closed: true, col: oldCol(g, clean), glow: 0.02 + 0.1 * clean + 0.88 * g };
       w.props.thread(key + "a", anklet(ank, 0.026, 0.25, 0.4), o); w.props.thread(key + "b", bowKnot(knotAt(ank, inward, 0.026), inward, 0.026), o);
@@ -199,7 +215,7 @@ export const SEG: Segment = {
     tie("oh", ankHis, inHis, smooth((f - (gold1 - 3)) / 4)); if (ankHer && outside) tie("os", ankHer, inHer, smooth((f - gold0) / 4));
     // ---------------------------------------------------------------------------------------------- over the picture
     const FX: Fx[] = [stamp(f, { from: x08 + 2, to: S.to - 3, x: 752, y: 490, px: 80, ok: true })];
-    void x06; void rthere;
+    void x06; void rthere; void see;
     return { camera, overlays: draw(f, FX), shown: FX, post: { bloom: ky(f, [[S.from, 0.35], [i01, 0.35], [fol0, 0.45]]) + 0.35 * gold } };
   },
 };

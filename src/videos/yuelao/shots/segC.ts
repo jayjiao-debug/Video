@@ -185,12 +185,20 @@ export const SEG: Segment = {
     const SLIPS: Omit<ShotKey, "f"> = { ...MED, sy: 920, fov: 57 };
     const CLOSE: Omit<ShotKey, "f"> = { pos: [-0.72, 1.43, 1.12], at: [-2.04, 0.92, -0.24], sx: 548, sy: 850, fov: 47 };   // (v6b: 43 left the jade seal at the frame edge)
     const WIDE: Omit<ShotKey, "f"> = { pos: CAM_C1.pos, at: CAM_C1.look, sx: 540, sy: 960, fov: CAM_C1.fov };
+    // v8 (the owner at 1:31, about scene D: "Think of other places we can prehaps add some camera movement that can
+    // elevate the scene?"): this scene held ONE medium for most of its 37 s while every joke happens inside a pop-up half
+    // the frame wide. Twice now her lens goes DOWN INTO THE BOOK with his look, when what the paper does is the joke: the
+    // magpies leaving one by one (一年见一次) and the thread swinging over to 宝钗 (手一抖). The pop-up fills three quarters
+    // of the width, his eyes and mouth above it; she comes back out as the book leaves his hands / the letters fly at her.
+    const DET: Omit<ShotKey, "f"> = { pos: MP, at: rel(BASE, FRONT, 0, 0.82, SHOW_Z), sx: 548, sy: 1230, fov: 32 };
     const K = (k: number, c: Omit<ShotKey, "f">): ShotKey => ({ f: k, ...c });
     const [c1, c2, c3, c4, c5] = CASES;
     let camera = shotCam("office", f, [
       K(S.from, C0), K(c1.s, C0), K(c1.catch + 4, MED),
+      K(t.year - 2, MED), K(t.year + 10, DET), K(c1.shut[0] - 4, DET), K(c1.exit + 6, MED),
       K(t.bf + 3, MED), K(t.bf + 18, BFLY), K(t.hide - 8, BFLY), K(t.hide + 7, MED),
       K(t.appr + 4, MED), K(t.appr + 26, SLIPS), K(t.kyr + 12, SLIPS), K(c3.exit + 4, MED),
+      K(t.shake - 5, MED), K(t.shake, DET), K(t.curse - 5, DET), K(t.curse + 3, MED),
       K(c5.catch - 6, MED), K(t.jade + 30, CLOSE), K(BACK[4][0], CLOSE), K(BACK[4][0] + 34, WIDE), K(S.to, WIDE),
     ], { mood: "calm", amp: 0.5, walk: [[S.from, 0], [c1.s, 0], [c1.s + 8, 0.25], [c1.catch + 4, 0], [BACK[4][0], 0], [BACK[4][0] + 10, 0.3], [BACK[4][0] + 34, 0]] });
     camera = kick(kick(camera, f, t.curse - 4, 0.03), f, t.c11 + 2, 0.025);   // the letters burst at her; the seal slams down

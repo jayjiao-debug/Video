@@ -19,7 +19,7 @@ import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, hit, wi
 import { act, YL, XM, QS, type MoodKey } from "./act";
 import { anklet, knotAt, bowKnot, lay, type Floor } from "./thread";
 import { oldLine, oldCol } from "./night";
-import { C2, FRONT, TAB, KNOT_END, MEET_R, HER_FOOT } from "./segI";
+import { C2, FRONT, TAB_IN as TAB, KNOT_END, MEET_R, HER_FOOT } from "./segI";   // (v8: scene I ends a sixth closer, and this scene goes on from there)
 
 const S = seg("J"), HALF = Math.PI / 2, ISL = P("street", 0, 0, 0).x, STROLL = 1.0;
 /** his hands at the small of his back (x: each hand's half-spread, y, z behind his feet) and on the way there, at his hips */
@@ -111,7 +111,12 @@ export const SEG: Segment = {
     // (the lens stays on her own thread for half a second before it follows it: its light has to wake under her and
     // run away from her first, or it is just another thread; the line 是你已经见过的人 starts as she begins to follow it)
     const TILT = 14, WHIP = 26;
-    const round0 = S.from + 8, back0 = j01 + 12, tilt0 = x02 + 1, go0 = tilt0 + 8, on0 = tilt0 + 9, fl0 = j03 - 4, fl1 = fl0 + 54, b0 = x03 + 8, wave0 = b0 + 19, leave = b0 + 50;
+    // v8 (the owner at 3:44 on v7, on the long look down the street: "Lets make this scene more detailed and higher
+    // quality"): the look is HELD. With his new voice the line ends sooner, and her lens was leaving the street 5 frames
+    // after it got there, 3 frames before the thread's light reached the far end. Now it rests on the street for 19
+    // frames (b0 = x03 + 22): the light arrives, a beat, then she looks back. His wave is 6 frames shorter (leave =
+    // b0 + 44), so he still turns and walks two steps before her camera clicks off (OFF_AT is where it was).
+    const round0 = S.from + 8, back0 = j01 + 12, tilt0 = x02 + 1, go0 = tilt0 + 8, on0 = tilt0 + 9, fl0 = j03 - 4, fl1 = fl0 + 54, b0 = x03 + 22, wave0 = b0 + 19, leave = b0 + 44;
     const p0 = S.from + 14, p1 = S.from + 84;
     w.setPlace("street"); w.set.param("time", "night"); w.set.param("door", 0); w.set.param("lit", 0.35); w.set.param("moon", 0.8);
     const t = f / 30;
