@@ -128,7 +128,11 @@ const lift = (i: number, f: number) => {
 };
 const held = (i: number, f: number): Book => {
   const c = CASES[i], op = openOf(c, f), bp = showAt(f, op, lift(i, f));
-  return { bp, g: ky(f, GAG[i]), held: true, R: bpt(bp, RH[0], RH[1], RH[2]), L: bpt(bp, ...LH(op)) };
+  // (v8b: 白蛇传 snaps shut and drops out of his hands on one beat. As his left hand ran in under the spine the book
+  // settled about 2 cm onto his right cuff, whose rim showed over the book's bottom edge for 2 frames (the delivery
+  // gate: 2.5 cm at f2187). So his right hand lets go first: it sinks 4 cm clear as the cover starts to swing.)
+  const letGo = i === 2 ? 0.04 * ky(f, [[c.shut[0] - 2, 0], [c.shut[0] + 1, 1]]) : 0;
+  return { bp, g: ky(f, GAG[i]), held: true, R: bpt(bp, RH[0], RH[1] - letGo, RH[2]), L: bpt(bp, ...LH(op)) };
 };
 /** where each flight bends (a point beside or over him, his place-relative: dx (+ his left), y, forward), so a book from a
  *  drawer behind him comes round his side or over his head, never through him */
