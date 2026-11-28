@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""采访月老的一天: writes scripts/yuelao/sound/cues_v7.json (the kit's build.py reads it) from the plan below, the voice
+"""采访月老的一天: writes scripts/yuelao/sound/cues_v9.json (v7's plan with v9's music) (the kit's build.py reads it) from the plan below, the voice
 timing (word times), so every spoken hit sits on its word, and the picture's own event frames (events.ts writes them),
 so every hit on something SEEN (the token, the cord, the plaque, the books, the stamps, the spool, the mitten, the
 strands, the power-off) sits on its frame.
@@ -29,12 +29,18 @@ def w(lid, word, off=0.0):
 MUS, HIT = -26.0, -20.0   # (v7 mix check: the voice sits a median 17.5 dB over the rest, the house rule is 14 to 22)
 AMB = {"amb_office": -27.6, "amb_work": -26.5, "amb_street": -36.1}
 beds = [
- # the bureau theme from the first word through the urgent order, looped on its bars (one static gain)
- dict(label="A-D the bureau theme", clip="mus_bureau", at=["A01", "start", -0.6], until=["D", "to", 0.0], fade=0.3, fade_out=1.2, gain=MUS),
- dict(label="E-F the city version", clip="mus_city", at=["E", "from", 0.3], until=["F06", "start", -0.2], fade=0.4, fade_out=1.5, gain=MUS - 1),
- dict(label="G the night piece", clip="mus_night", at=["G", "from", 0.2], until=["H", "from", 0.0], fade=0.8, fade_out=1.5, gain=MUS - 2),
- # H: no music (the turn). I-J: tender from the scene's first frame, the warm ending lands with 成了 (one continuous stretch)
- dict(label="I-J tender into the warm ending", clip="mus_end", at=["I", "from", 0.0], until=["J", "to", 0.0], fade=1.5, fade_out=0.3, gain=MUS - 0.5),
+ # v9 (the owner on v8: "the music feels too linear. Use new, fitting music per set and scene"): five compositions, one
+ # per set, each made in sections to its scenes' frames (el.json), each played ONCE from the frame its plan starts on
+ # (music_v9.py: A's 0.7 s before his first line, then the first frames of C, E, G and I);
+ # none in H (the turn). One static gain each: the second number brings each piece to the same loudness (el.json's
+ # gains stop at a -1 dBFS peak), the first is the set's place in the mix, the third keeps the voice a median 14 dB or
+ # more over everything else in every scene (the new pieces are fuller than v7's theme).
+ dict(label="A-B the bureau on review day", clip="mus_ab", at=["A", "from", 0.7], until=["B", "to", 0.0], fade=0.05, fade_out=0.15, gain=MUS + 3.2 - 4),
+ dict(label="C-D the legends, the morning, the order", clip="mus_cd", at=["C", "from", 0.0], until=["D", "to", 0.0], fade=0.05, fade_out=0.2, gain=MUS + 0.4 - 3),
+ dict(label="E-F the mortal day", clip="mus_ef", at=["E", "from", 0.0], until=["F", "to", 0.0], fade=0.05, fade_out=0.15, gain=MUS - 1 - 3),
+ dict(label="G the night street", clip="mus_g", at=["G", "from", 0.0], until=["H", "from", 0.0], fade=0.2, fade_out=0.3, gain=MUS - 2 + 2.4 - 2),
+ # H: no music (the turn). I-J: from the scene's first frame to the end (it comes in on its own after three quiet seconds)
+ dict(label="I-J the old thread to the end", clip="mus_ij", at=["I", "from", 0.0], until=["J", "to", 0.0], fade=0.3, fade_out=0.3, gain=MUS - 0.5 + 2.4 - 1.5),
  dict(label="office room", clip="amb_office", at=["A", "from", 0.0], until=["E", "from", 0.0], fade=0.05, fade_out=0.3, gain=AMB["amb_office"]),
  dict(label="her office", clip="amb_work", at=["E", "from", 0.0], until=["F", "from", 0.0], fade=0.2, fade_out=0.3, gain=AMB["amb_work"]),
  dict(label="the street", clip="amb_street", at=["F", "from", 0.0], until=["J", "to", 0.0], fade=0.2, fade_out=0.1, gain=AMB["amb_street"]),
@@ -95,8 +101,8 @@ for h in hits:
 # the music's steady bass on every beat (about half its energy under 120 Hz, a 0.6 s pulse: the gate's thump check) is
 # out of a phone's reach and only muddies it: ONE fixed high-pass for each theme bed's whole length (build.py "hp")
 for b in beds:
-    if b["clip"] in ("mus_bureau", "mus_city", "mus_end"): b["hp"] = [120, 2]
-out = dict(note="采访月老的一天 sound plan v7 (28 Nov): ElevenLabs music and effects (el.json, make_el.py); the REC beep and power-off are the series' own (make_sound.py). Hits on things seen sit on the picture's own frames (events.ts). H has no music.",
+    if b["clip"].startswith("mus_"): b["hp"] = [120, 2]
+out = dict(note="采访月老的一天 sound plan v9 (28 Nov): ElevenLabs music (five compositions, one per set, v9) and effects (el.json, make_el.py); the REC beep and power-off are the series' own (make_sound.py). Hits on things seen sit on the picture's own frames (events.ts). H has no music.",
            cards=dict(clip="sfx_ding", gain=HIT - 9), beds=beds, hits=hits)
-json.dump(out, open(os.path.join(HERE, "cues_v7.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(HERE, "cues_v9.json"), "w"), ensure_ascii=False, indent=1)
 print(len(beds), "beds", len(hits), "hits")

@@ -8,7 +8,7 @@
 # 3. v7 (default, YL_SOUND=el): the music, room tones and effects recorded with ElevenLabs (the owner, 28 Nov: "sound
 #    generate using Eleven labs"): make_el.py fetches the voice farm's SEALED runs that el.json names, opens them with the
 #    private key $YL_SOUND_KEY (default ~/Claude/keys/yuelao_sound.pem) and cuts the clips; the cues are cues_v7.json
-#    (make_cues.py: hits on the picture's own frames, events.ts). Of the clips made in code (make_sound.py) only the
+#    (make_cues.py: hits on the picture's own frames, events.ts; v9: cues_v9.json, five new pieces of music, one per set). Of the clips made in code (make_sound.py) only the
 #    camera's own REC beep and power-off are heard. YL_SOUND=voice: voices only (v6); YL_SOUND=code: v5's bed made in code
 # 4. the voice ridden under the bed (voice_ride.py), then the kit's build.py: mono 48 kHz, about -19 LUFS, true peak under -1.8 dBTP
 # Needs python3 with numpy, ffmpeg, git. Writes only under <work dir> and <out mix.wav>.
@@ -43,7 +43,7 @@ if [ "$MODE" = "el" ]; then
   python3 scripts/yuelao/sound/make_el.py fetch scripts/yuelao/sound/el.json "$W/el/sealed"
   python3 scripts/yuelao/sound/make_el.py open scripts/yuelao/sound/el.json "$W/el/sealed" "$W/el/opened"
   python3 scripts/yuelao/sound/make_el.py clips scripts/yuelao/sound/el.json "$W/el/opened" "$W/clips"
-  B="python3 scripts/kit/day/sound/build.py --film yuelao --work $W --timing $W/voice/voice_timing.json --clips $W/clips --cues scripts/yuelao/sound/cues_v7.json"
+  B="python3 scripts/kit/day/sound/build.py --film yuelao --work $W --timing $W/voice/voice_timing.json --clips $W/clips --cues scripts/yuelao/sound/cues_v9.json"
 fi
 $B --voice "$W/voice/voice_48k.wav" --only music,amb,sfx --nolimit --out "$W/bed.wav"
 python3 scripts/yuelao/sound/voice_ride.py "$W/voice/voice_48k.wav" "$W/bed.wav" "$W/voice/voice_48k_ride.wav"
