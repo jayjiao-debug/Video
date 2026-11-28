@@ -19,7 +19,7 @@ import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, hit, wi
 import { act, YL, XM, QS, type MoodKey } from "./act";
 import { anklet, knotAt, bowKnot, lay, type Floor } from "./thread";
 import { oldLine, oldCol } from "./night";
-import { C2, FRONT, TAB, KNOT_END, MEET_R, HER_FOOT } from "./segI";
+import { C2, FRONT, TAB_IN as TAB, KNOT_END, MEET_R, HER_FOOT } from "./segI";   // (v8: scene I ends a sixth closer, and this scene goes on from there)
 
 const S = seg("J"), HALF = Math.PI / 2, ISL = P("street", 0, 0, 0).x, STROLL = 1.0;
 /** his hands at the small of his back (x: each hand's half-spread, y, z behind his feet) and on the way there, at his hips */

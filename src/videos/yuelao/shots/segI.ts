@@ -14,7 +14,8 @@
 //   你叫什么     her face, his                                     close two-shot (snap, 0.72)               lands on 你叫
 //   (gold)       the thread between two ankles: alight, drawn in   close on their feet (a tilt down, 0.64)    the thing changes: her lens goes to it
 //   成了         him leaping off his step, the knot in the air     WIDE: all three, the pavement empty       back wide: the place does it
-//   快记…已到    HIM, running up to the lens; the two behind       the same WIDE, held                       none: the lead comes to the lens
+//   快记…我绑的  HIM, running up to the lens; the two behind       the same WIDE, held                       none: the lead comes to the lens
+//   咳…已到      his face as he leans in to fix the record         a sixth closer by the end of the line     v8: ONE slow push (5 s): the thought lands (v7 stood still for 16 s here)
 import * as THREE from "three";
 import { seg, type Segment } from "../story";
 import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, hit, win, shotCam, through, turnTo, faceTo, VERBS, type ShotKey } from "./kit";
@@ -34,6 +35,9 @@ export const CF: [number, number, number] = [0.3, 1.3, 0.2], C2: [number, number
 export const MEET_R = P("street", 1.33, 0, -1.5), HER_FOOT = P("street", 0.58, 0, -1.7), FRONT = P("street", 0.05, 0, 1.1), KNOT_END = P("street", -0.55, 0.51 + 0.02, -3.1);   // (its ball, rolled as it lands, lies ON the landing: 2 cm up)
 /** the wide frame the scene ends on (and scene J begins in) */
 export const TAB = { pos: C2, at: [0.33, 1.0, -1.75] as [number, number, number], sx: 540, sy: 755, fov: 62 };
+/** v8: the same frame a sixth closer, where her lens has crept to by the end of his last line (记成"缘分已到": the
+ *  thought landing; scene J goes on from it). His head is the anchor; the two he has tied stay in the frame behind him. */
+export const TAB_IN = { pos: C2, at: [0.05, 1.2, 1.1] as [number, number, number], sx: 345, sy: 775, fov: 54 };
 const HER_DOWN = [...WAY_OUT, P("street", 0.45, 0.51, -3.0), ...stairs(0.55, 0.5).reverse(), HER_FOOT], HER_PACE = 1.25, RUN = 3.2;
 const RIDER_FACE = -1.3, TO_HER = [BY_SCOOTER, MEET_R], TO_LENS = [STAND_AT, FRONT];
 /** the old thread from the knot to the rider's ankle, as her lens follows it */
@@ -84,7 +88,7 @@ export const SEG: Segment = {
       { f: S.from, ...END_H }, { f: i01 + 14, ...END_H }, { f: i01 + 24, ...FIND },
       { f: fol0, pos: posF, at: atF, sx: 540, sy: 1000, fov: 34 }, { f: fol1, pos: posF, at: atF, sx: 540, sy: 1060, fov: 46 },
       { f: fol1 + 14, ...RIDER }, { f: x02 + 6, ...RIDER }, { f: i03 - 8, ...EASY }, { f: x03 + 4, ...EASY },
-      { f: i04 + 8, ...TWO }, { f: ask - 5, ...TWO }, { f: ask, ...SNAP }, { f: x05 + 2, ...SNAP }, { f: x05 + 9, ...FEET }, { f: pull0 - 1, ...FEET }, { f: pull1 + 5, ...TAB }, { f: S.to, ...TAB },   // (back to the wide as the slack runs in: eighteen frames, landing just before he leaps)
+      { f: i04 + 8, ...TWO }, { f: ask - 5, ...TWO }, { f: ask, ...SNAP }, { f: x05 + 2, ...SNAP }, { f: x05 + 9, ...FEET }, { f: pull0 - 1, ...FEET }, { f: pull1 + 5, ...TAB }, { f: i08 - 4, ...TAB }, { f: x08 - 12, ...TAB_IN }, { f: S.to, ...TAB_IN },   // (back to the wide as the slack runs in: eighteen frames, landing just before he leaps)
     ];
     const camera = shotCam("street", f, keys, { mood: "calm", amp: ky(f, [[S.from, 0.22], [i01 + 14, 0.22], [fol0, 0.4]]), walk: [[fol0, 0], [fol0 + 10, 0.4], [fol1 - 20, 0.4], [fol1 - 8, 0], [x03 + 4, 0], [x03 + 12, 0.5], [i04 - 2, 0.5], [i04 + 8, 0]] });
     w.setCamera(camera);

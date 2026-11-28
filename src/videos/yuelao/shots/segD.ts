@@ -8,11 +8,21 @@
 // (props.ts cloudBank), bigger (0.5 of her size, was 0.42) and lower, so the vision reads at phone size; his face
 // changes once per thought (seven faces, was eighteen); his hands rest outside his bell robe; the order card's writing
 // is 38 px and clear of his head; the run bends away from the book lying at his feet.
-// CAMERA PLAN (her eyes, one take from scene C; 17 s, four moves):
+// v8 (the owner at 1:31: "I think this scene is too linear in terms of camera movements, we can try a zoom in here to
+// get more detail and emphasis on the conversation?"): v7 held ONE two-shot for 9.5 s, from his arrival at the burner to
+// the slip, with the mother a tenth of the frame wide. Now her lens does what a person holding a camera would: it goes
+// IN to the vision the moment it puffs up, stays on the mother while she pleads, swings to him for what he makes of it,
+// and comes back out when she throws herself down and his arms fly up. Nothing is cut and she never leaves her spot.
+// CAMERA PLAN (her eyes, one take from scene C; 17 s, seven moves, each with its reason):
 //   open     LOOK AT him small before his drawers           wide (scene C's last frame; the clock races)   still
 //   来单了    him running across the room                    he grows as he passes her                     a pan right with him to the burner
-//   D02-D03  the two of them: he on the left, the vision    medium two-shot                                still (the acting is theirs)
-//            in its cloud on the right
+//   加急      him pointing at the burner, the smoke rising   medium two-shot                                still
+//   (puff)   THE VISION: a mother kneeling in a cloud       medium close on HER (zoom, twice the size)     a zoom in and a pan right: someone arrives
+//   月老保佑…  her praying hands, her face (beg, grumble,     the same, held 4.3 s                           still: the acting is hers
+//   天天加班   wail)
+//   …对象     HIM: he has heard this one before              medium close on him, hands wringing below      a pan left to the listener (the reaction), a quarter wider
+//   我就不起   her bow right down onto the cloud; his arms    medium two-shot again                          back out: what happens next needs the room
+//   来了      flying up; she is drawn up; the slip falls
 //   就她了    him with the slip; the order's card beside    medium, he is on the right                     a step to the right as he turns to her with it
 //   跟我来    the spool thrown at the lens                   it fills the frame                             still; THE JOIN (the spool comes away from her lens in scene E)
 import * as THREE from "three";
@@ -48,22 +58,38 @@ export const SEG: Segment = {
     const headAt = (g: number) => (g < go ? BASE : walkAlong(RUN, speed, (g - go) / 30).at).clone().add(V(0, HEAD, 0));
     // ---------------------------------------------------------------------------------------------- the camera
     const c1 = { pos: wv("office", CAM_C1.pos), look: wv("office", CAM_C1.look), fov: CAM_C1.fov }, s1 = toScreen(c1, [BASE.x, HEAD, BASE.z]);
+    // v8: the conversation's three moves. zin = the cloud begins to puff; pan = 对象, the end of her complaint; out = 我就
+    // (不起来了). HIS / HERS = the two heads (hers: the vision's, half size, kneeling in its cloud)
+    const zin = d02 - 13, pan = endOf("D02") - 24, out = notUp - 5;
+    const HIS: [number, number, number] = [BURN.x, HEAD, BURN.z], HERS: [number, number, number] = [SMOKE.x + 0.076, FEET + 0.6, SMOKE.z + 0.026];   // (the office's island is at x 0: local = world)
     const keys: ShotKey[] = [
       { f: S.from, pos: CAM_C1.pos, at: [BASE.x, HEAD, BASE.z], sx: s1.x, sy: s1.y, fov: CAM_C1.fov },
       { f: go, pos: CAM_C1.pos, at: [BASE.x, HEAD, BASE.z], sx: s1.x, sy: s1.y, fov: CAM_C1.fov },
       { f: go + 20, pos: [0.0, 1.5, 2.0], at: headAt, sx: 520, sy: 880, fov: 58 },
       { f: arrive + 4, pos: CAMB, at: headAt, sx: 300, sy: 930, fov: 58 },
-      { f: got - 6, pos: CAMB, at: [BURN.x, HEAD, BURN.z], sx: 300, sy: 930, fov: 58 },
-      { f: got + 10, pos: CAMS, at: [BURN.x, HEAD, BURN.z], sx: 770, sy: 850, fov: 54 },
-      { f: thrown, pos: CAMS, at: [BURN.x, HEAD, BURN.z], sx: 770, sy: 850, fov: 54 },
-      { f: land, pos: [1.21, 1.5, 2.81], at: [BURN.x, HEAD, BURN.z], sx: 770, sy: 840, fov: 54 },
+      // v8: in to the vision as it puffs up (landed a frame before her first word), on her through her plea ...
+      { f: zin, pos: CAMB, at: HIS, sx: 300, sy: 930, fov: 58 },
+      { f: zin + 12, pos: CAMB, at: HERS, sx: 560, sy: 730, fov: 30 },
+      // ... across to him on 对象 (what he makes of it), held while she starts her threat ...
+      { f: pan, pos: CAMB, at: HERS, sx: 560, sy: 730, fov: 30 },
+      { f: pan + 9, pos: CAMB, at: HIS, sx: 590, sy: 870, fov: 33 },
+      // ... and back out to the two of them as she throws herself down
+      { f: out, pos: CAMB, at: HIS, sx: 590, sy: 870, fov: 33 },
+      { f: out + 9, pos: CAMB, at: HIS, sx: 300, sy: 930, fov: 58 },
+      { f: got - 6, pos: CAMB, at: HIS, sx: 300, sy: 930, fov: 58 },
+      { f: got + 10, pos: CAMS, at: HIS, sx: 770, sy: 850, fov: 54 },
+      { f: thrown, pos: CAMS, at: HIS, sx: 770, sy: 850, fov: 54 },
+      { f: land, pos: [1.21, 1.5, 2.81], at: HIS, sx: 770, sy: 840, fov: 54 },
     ];
     const camera = shotCam("office", f, keys, { mood: "calm", amp: 0.6, walk: [[S.from, 0], [go, 0], [go + 6, 0.5], [arrive, 0.5], [arrive + 6, 0], [got - 6, 0], [got, 0.3], [got + 10, 0]] });
     w.setCamera(camera);
     const camP = v3(camera.pos);
     // ---------------------------------------------------------------------------------------------- 月老
     const front = faceTo(at, camP), atBurner = f >= arrive;
-    const listen = ky(f, [[arrive + 2, 0], [arrive + 10, 1], [got - 4, 1], [got + 6, 0]]);     // turned a little to the vision
+    // turned a little to the vision; v8: in his close shot he gives her lens one look (you see what I get?) between her
+    // complaint and her threat, and turns back to the mother as she starts again
+    const glance = ky(f, [[pan + 20, 0], [pan + 26, 1], [d03 + 4, 1], [d03 + 10, 0]]);
+    const listen = ky(f, [[arrive + 2, 0], [arrive + 10, 1], [got - 4, 1], [got + 6, 0]]) * (1 - 0.75 * glance);
     const facing = moving ? leg.facing : turnTo(front, faceTo(BURN, SMOKE), 0.38 * listen);
     const H = (dx: number, y: number, z: number) => rel(at, facing, dx, y, z);
     // his hands at rest hang outside his bell robe where the rig's own idle puts them (measured: 0.226 out, 0.585 up, 3.5 cm
@@ -107,7 +133,7 @@ export const SEG: Segment = {
       [S.from, "lost"],                          // still drooping from 三百年仙丹
       [puff + 4, "eager", "take", 0.7],          // the burner pings: an order! (all of 来单了！月老庙，加急！)
       [d02 - 2, "peer"],                         // a mother in the smoke: he leans in to listen
-      [nobody + 6, "wry"],                       // 就是不找对象: he has heard this one before
+      [pan + 5, "wry", "take"],                  // 就是不找对象: he has heard this one before (v8: as her lens reaches him)
       [notUp + 10, "panic", "take"],             // 我就不起来了: she means it
       [got - 2, "resolve"],                      // the slip in his hands: 就她了 … 今晚必须绑上
       [d05 - 4, "eager"],                        // 您拿着线，跟我来！
@@ -115,7 +141,7 @@ export const SEG: Segment = {
     const r = act(w, f, YL, {
       at, facing, faces, pose: moving ? leg.pose : undefined, hands,
       lookDown: 10 * sag + (f >= her - 6 && f < her + 12 ? 10 : 0) - 8 * ky(f, [[fall, 0], [fall + 4, 1], [got - 2, 1], [got + 2, 0]]),
-      gaze: f < puff + 4 ? undefined : f < go ? 1 : atBurner && f < got - 6 && !(f >= d01 - 4 && f < d02 - 6) ? gazeSide(w, at, SMOKE) : f >= her - 6 && f < her + 10 ? 0 : undefined,
+      gaze: f < puff + 4 ? undefined : f < go ? 1 : glance > 0.5 ? 0 : atBurner && f < got - 6 && !(f >= d01 - 4 && f < d02 - 6) ? gazeSide(w, at, SMOKE) : f >= her - 6 && f < her + 10 ? 0 : undefined,
       lean: { pitch: 6 * sag + 3 * listen * (f < got - 6 ? 1 : 0) - 6 * ky(f, [[follow + 2, 0], [follow + 9, 1], [thrown - 3, 1], [thrown + 2, -1.2], [thrown + 10, 0]]) },
       head: { dy: -0.06 * sag + 0.05 * hit(f, d04, 8) + 0.06 * hit(f, must, 7), tilt: 6 * listen * (f < got - 6 ? 1 : 0) },
     });
