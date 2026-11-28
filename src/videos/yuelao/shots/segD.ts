@@ -82,9 +82,15 @@ export const SEG: Segment = {
       const e = smooth(k), sh = 0.02 * Math.sin(f * 1.6);
       return [hangR.clone().lerp(VERBS.staged(w, at, -0.27, 1.0 + sh, 0.06), e), hangL.clone().lerp(VERBS.staged(w, at, 0.27, 1.0 - sh, 0.06), e)];   // (0.27: at 0.3 his left sleeve brushed her cloud)
     };
+    // v8 (the owner at 1:41: "Clipping, please fix"): he held the slip by its top edge with his hand up beside his face,
+    // and the paper hung down THROUGH the wide sleeve's cuff. Now it STANDS in his fist, held by its foot (the fist covers
+    // only the margin under 缘), out to his side at shoulder height: the paper rises clear of the sleeve, which hangs
+    // below the arm, and clear of his head. (0.94 up, not 1.06: the paper's top stays 45 px UNDER the order card that
+    // pops in over it, so the card reads as the slip in his fist, enlarged, and never covers it)
+    const SHOW = H(-0.36, 0.94, 0.27);
     const K0: [number, THREE.Vector3][] = [
-      [got - 8, hangR], [got, H(-0.08, 0.88, 0.36)], [d04 - 3, H(-0.08, 0.88, 0.36)], [d04 + 4, H(-0.25, 1.2, 0.3)], [her - 1, H(-0.25, 1.2, 0.3)], [her + 3, H(-0.25, 1.23, 0.31)],
-      [her + 9, H(-0.25, 1.2, 0.3)], [d05 - 10, H(-0.25, 1.2, 0.3)], [d05 - 3, H(-0.03, 0.8, 0.32)], [d05 + 2, H(-0.03, 0.8, 0.32)],
+      [got - 8, hangR], [got, H(-0.08, 0.88, 0.36)], [d04 - 3, H(-0.08, 0.88, 0.36)], [d04 + 4, SHOW], [her - 1, SHOW], [her + 3, SHOW.clone().add(V(0, 0.03, 0.01))],
+      [her + 9, SHOW], [d05 - 10, SHOW], [d05 - 3, H(-0.03, 0.8, 0.32)], [d05 + 2, H(-0.03, 0.8, 0.32)],
       [d05 + 11, H(-0.12, 0.96, 0.33)], [follow, H(-0.12, 0.96, 0.33)], [follow + 9, H(-0.24, 0.7, 0.08)], [thrown - 4, H(-0.24, 0.7, 0.08)], [thrown, H(-0.13, 1.0, 0.36)], [thrown + 10, H(-0.1, 0.92, 0.34)],
     ];
     const K1: [number, THREE.Vector3][] = [
@@ -153,14 +159,15 @@ export const SEG: Segment = {
       const u = (f - fall) / (got - fall), from = SMOKE.clone().add(V(0, 1.5, 0)), to = r.handWorld(0).clone().lerp(r.handWorld(1), 0.5).add(V(0, -0.12, 0)), p = from.lerp(to, smooth(u));
       w.prop("slip").put(p.add(V(0.06 * Math.sin(u * 9), 0, 0)), { yaw: facing, roll: 0.5 * Math.sin(u * 8) * (1 - u), pitch: -0.3 * Math.sin(u * 5) * (1 - u), scale: 0.25 + 0.75 * smooth((f - fall + 1) / 4) });
     } else if (f >= got && f < d05 - 3) {
-      // it lands in both hands, then his right hand raises it beside the beard and keeps it up through the line, holding it
-      // by its TOP edge (the slip's origin is its foot and its 缘 sits near the foot: a mitten there would cover it; the
-      // mitten just overlaps the top edge, clear of 求). The hand-over blends, never jumps. (v6b: 5 cm in front of the hand,
-      // so it hangs in front of his sleeve, not through it)
+      // it lands in both hands, then his right hand holds it up at his side and keeps it up through the line, standing in
+      // his fist by its FOOT (the slip's origin is its foot). The paper passes 4 cm BEHIND the fist's middle, so the whole
+      // mitten is in front of it with its outline, and the fist sits on the paper's bottom edge, over the margin under
+      // 缘 (v8 first try had the paper through the middle of the mitten: a bare disc on the paper). The hand-over
+      // blends, never jumps. See SHOW above.
       const oneK = smooth(ky(f, [[d04 - 3, 0], [d04 + 3, 1]]));
       const tuck = 1 - 0.85 * smooth((f - (d05 - 8)) / 5);   // into the front of his robe: it shrinks up into his fingers
-      const two = r.handWorld(0).clone().lerp(r.handWorld(1), 0.5).add(V(0, -0.12, 0)), one = r.handWorld(0).clone().add(V(0, -0.32 * tuck, 0));
-      w.prop("slip").put(two.lerp(one, oneK).add(V(Math.sin(facing), 0, Math.cos(facing)).multiplyScalar(0.035 + 0.015 * oneK)), { yaw: facing, pitch: -0.15, scale: tuck });
+      const two = r.handWorld(0).clone().lerp(r.handWorld(1), 0.5).add(V(0, -0.12, 0)), one = r.handWorld(0).clone().add(V(0, -0.006 * tuck, 0));
+      w.prop("slip").put(two.lerp(one, oneK).add(V(Math.sin(facing), 0, Math.cos(facing)).multiplyScalar(0.035 - 0.075 * oneK)), { yaw: facing, pitch: -0.15 * (1 - oneK) - 0.04 * oneK, scale: tuck });
     }
     // the spool: out of his robe, shown, thrown underhand at her lens, its thread paying out behind it from his fingers
     if (f >= d05 + 2 && f < thrown) inHand(w, "spool", r, 0, { dy: -0.03, yaw: facing });
