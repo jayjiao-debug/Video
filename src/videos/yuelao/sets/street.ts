@@ -22,6 +22,7 @@ import { ceilQuad } from "../../romeo/sets/parts/b_common";
 import { ISLAND, STREET as S } from "../places";
 import { maker, boxG, paint, rng, css, blotch, NOINK, glowCard, lightPool, levelQuad, tileUV, bar, FONT, lightRig, V, flatFace } from "./common";
 import { buildLobby } from "./lobby";
+import { buildAvenue } from "./avenue";
 
 const X0 = ISLAND.street;
 const WZ: number = S.wallZ, WB = WZ - 0.3;             // the podium wall's front and back faces
@@ -470,6 +471,10 @@ const build = (K: Kit): PlaceBuild => {
     for (let i = 0; i < 12; i++) leaf(st.x0 + 0.1 + (st.x1 - st.x0 - 0.2) * rl(), st.front + 0.025 + 0.06 * rl() * rl(), 0);                                      // against the first riser
     for (let i = 0; i < 14; i++) { const sd2 = rl() < 0.5 ? -1 : 1; leaf((sd2 < 0 ? st.x0 - 0.3 : st.x1 + 0.3) - sd2 * 0.06 * rl() + sd2 * 0.1 * rl(), st.front - 1.4 * rl(), 0); }   // by the cheeks
     for (let i = 0; i < 46; i++) { const u = rl(); leaf(-4.6 + 7.4 * rl(), st.front + 0.15 + 2.6 * u * u, 0); }                                                    // across the pavement
+    // v8: and on down the street (scene J's long look): blown along the kerb and the wall, lying thinner the further on;
+    // a few in the gutter
+    for (let i = 0; i < 190; i++) { const x = -4.6 - 34 * rl() * rl(), k = rl(); leaf(x, k < 0.3 ? 2.14 - 0.5 * rl() * rl() : k < 0.52 ? WZ + 0.06 + 0.45 * rl() * rl() : WZ + 0.4 + 5.2 * rl(), 0); }
+    for (let i = 0; i < 34; i++) leaf(-4 - 26 * rl() * rl(), 2.44 + 0.4 * rl() * rl(), -0.12);
     const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); lg.setIndex(idx); lg.computeVertexNormals();
     const mLeaf = K.flat("#ffffff", { map: ginkgoTex(), rough: 0.8 }); mLeaf.alphaTest = 0.5; mLeaf.transparent = false; decal(mLeaf);
     Mk.mesh("street.leaves.dust", lg, mLeaf, { cast: false, noink: true });
@@ -550,7 +555,7 @@ const build = (K: Kit): PlaceBuild => {
   // pool on the pavement; a few closed fronts and one all-night shop in the podium wall; the far crossing's buildings.
   const farGlows: THREE.Object3D[] = [], farPools: THREE.Mesh[] = [];
   // (to the right the lamps between 20 and 40 m are left out: in scene J's last look they would stand right behind his head)
-  const LAMPS_X = [...Array.from({ length: 9 }, (_, i) => -9.5 - 9 * i), Lp.x + 9, ...Array.from({ length: 12 }, (_, i) => Lp.x + 40 + 9 * i)];
+  const LAMPS_X = [...Array.from({ length: 10 }, (_, i) => -9.5 - 9 * i), Lp.x + 9, ...Array.from({ length: 12 }, (_, i) => Lp.x + 40 + 9 * i)];
   for (const lx of LAMPS_X) {
     const hx = lx - 0.65;
     P.add(mPole, new THREE.CylinderGeometry(0.12, 0.14, 0.3, 14).translate(X(lx), 0.15, Lp.z), 0.006);
@@ -565,7 +570,7 @@ const build = (K: Kit): PlaceBuild => {
     // closed fronts (dark glass, one small light left on) and THE ALL-NIGHT SHOP (便利店): a bright window, a teal sign, its light on the pavement
     const dark = paint(256, 256, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#343e54"); gr.addColorStop(1, "#262e40"); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = css("#8aa0c8", 0.12); g.beginPath(); g.moveTo(40, 0); g.lineTo(120, 0); g.lineTo(60, H); g.lineTo(0, H); g.fill(); g.fillStyle = css("#ffd090", 0.55); g.fillRect(170, 110, 34, 12); g.fillStyle = "#1c2230"; g.fillRect(W / 2 - 3, 0, 6, H); });
     const mDarkFront = Mk.basic("#b4bccc", { map: dark });
-    for (const fx of [-9.6, -31.5, -40.5, -52, -63, 17.5, 26.5, 41, 52.5, 68, 83, 99, 117, 134]) Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.6, 2.5).translate(X(fx), 1.6, WZ + 0.006), mDarkFront, UNLIT);
+    for (const fx of [-9.6, 17.5, 26.5, 41, 52.5, 68, 83, 99, 117, 134]) Mk.mesh("street.closedfront", new THREE.PlaneGeometry(3.6, 2.5).translate(X(fx), 1.6, WZ + 0.006), mDarkFront, UNLIT);
     const shop = paint(768, 448, (g, W, H) => {
       const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#f4faff"); gr.addColorStop(1, "#dbe8f4"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       const r = rng(77), cols = ["#e8584e", "#f2b840", "#58a8e0", "#6cc070", "#f08a4c", "#b07ad8", "#f4f4f4"];
@@ -582,21 +587,10 @@ const build = (K: Kit): PlaceBuild => {
     Mk.mesh("street.allnight.sign", new THREE.PlaneGeometry(4.7, 0.5).translate(X(-20.5), 3.19, WZ + 0.205), mSign24, UNLIT);
     const sg = glowCard(3.6, "#dff0ff", 0.26); sg.scale.set(1.3, 0.75, 1); sg.position.set(X(-20.5), 1.6, WZ + 0.12); group.add(sg); farGlows.push(sg);
     const sp = lightPool(V(X(-20.5), 0.003, WZ + 1.7), V(0, 1, 0), 6.0, 3.6, "#d8ecff", 0.3); group.add(sp);
-    // the far crossing: a wall of city across the end of the street, its windows lit
-    const city = paint(1024, 512, (g, W, H) => {
-      g.clearRect(0, 0, W, H);
-      const r = rng(913); let x = 0; const tops: [number, number, number][] = [];
-      while (x < W) { const w = 46 + 90 * r(), h = H * (0.34 + 0.6 * r() * r()); g.fillStyle = "#1b2137"; g.fillRect(x, H - h, w, h); tops.push([x, w, h]); x += w + 3 * r(); }
-      for (const [bx, w, h] of tops) for (let y = H - h + 9; y < H - 5; y += 11) for (let q = bx + 5; q < bx + w - 6; q += 9) if (r() < 0.2) { g.fillStyle = r() < 0.65 ? "#ffd590" : "#dfeaff"; g.fillRect(q, y, 5, 6); }
-      for (const [bx, w, h] of tops) if (h > H * 0.66) { g.fillStyle = "#ff5040"; g.fillRect(bx + w / 2 - 3, H - h - 5, 6, 6); }
-    });
-    const mCity = new THREE.MeshBasicMaterial({ map: city, transparent: true, alphaTest: 0.4, fog: false });
-    Mk.mesh("street.farcity", new THREE.PlaneGeometry(120, 38).rotateY(Math.PI / 2).translate(X(FAR_X + 2), 18, -14), mCity, UNLIT);   // (its tall tower stands clear of her REC label)
-    const cg = glowCard(46, "#ffb878", 0.12); cg.scale.set(1.6, 0.36, 1); cg.position.set(X(FAR_X + 4), 3, 0); cg.rotation.y = Math.PI / 2; group.add(cg);
-    // the same the other way (scene J's last look: he goes off down the street to the right)
-    Mk.mesh("street.farcity.right", new THREE.PlaneGeometry(150, 19).rotateY(-Math.PI / 2).translate(X(RIGHT_X - 2), 9, 10), mCity, UNLIT);       // (low: under her REC row)
-    const cg2 = glowCard(60, "#ffb878", 0.12); cg2.scale.set(1.6, 0.36, 1); cg2.position.set(X(RIGHT_X - 4), 3, 0); cg2.rotation.y = -Math.PI / 2; group.add(cg2);
   }
+  // v8: THE AVENUE (sets/avenue.ts): the shops and their signs further down, the flats over them, the lit trees, the planted
+  // strip in the road, the street's continuation to the horizon and the city at its end, the stars
+  const avenue = buildAvenue(K, group, { X, wallZ: WZ, wallBack: WB, pod: POD, corn: CORN, farX: FAR_X, rightX: RIGHT_X, lampZ: Lp.z, eye: [-0.9, 1.5, 1.95], moon: MOON_DIR });
   const shopPool = lightPool(V(X(scx), 0.003, WZ + 1.4), V(0, 1, 0), 4.2, 3.0, "#ffb060", 0.3); group.add(shopPool);
   // the lobby light down the steps (one sheet over the treads and risers, a little proud of them)
   const spill = (() => {
@@ -741,7 +735,7 @@ const build = (K: Kit): PlaceBuild => {
     lampPool.material instanceof THREE.MeshBasicMaterial && (lampPool.material.opacity = tm === "night" ? 0.3 : 0.18);
     for (const fp of farPools) fp.material instanceof THREE.MeshBasicMaterial && (fp.material.opacity = tm === "night" ? 0.3 : 0.18);
     mPlate.color.setRGB(1, 1, 1).multiplyScalar(tm === "night" ? 1.15 : 1.0);
-    moonG.visible = L.moon;
+    moonG.visible = L.moon; avenue.night(tm === "night");
     applyLit(); applyLive();
   };
   applyTime("dusk");
@@ -750,7 +744,7 @@ const build = (K: Kit): PlaceBuild => {
     group,
     view(c: THREE.Vector3) {
       lampGlow.lookAt(c); for (const g of farGlows) g.lookAt(c); doorGlow.lookAt(c.x, doorGlow.position.y, Math.max(c.z, doorGlow.position.z + 0.5));
-      lobby.view(c);
+      lobby.view(c); avenue.view(c);
       moonG.lookAt(c);
       for (const s of steams) s.lookAt(c);
     },
