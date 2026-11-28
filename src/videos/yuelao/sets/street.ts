@@ -21,6 +21,7 @@ import type { PlaceBuild, PlaceLook, ParamValue } from "../../../kit/day/types";
 import { ceilQuad } from "../../romeo/sets/parts/b_common";
 import { ISLAND, STREET as S } from "../places";
 import { maker, boxG, paint, rng, css, blotch, NOINK, glowCard, lightPool, levelQuad, tileUV, bar, FONT, lightRig, V, flatFace } from "./common";
+import { buildLobby } from "./lobby";
 
 const X0 = ISLAND.street;
 const WZ: number = S.wallZ, WB = WZ - 0.3;             // the podium wall's front and back faces
@@ -300,56 +301,6 @@ const plateTex = () => paint(512, 84, (g, W, H) => {
   g.font = `bold 46px ${FONT}`; g.fillText("云 海 大 厦", W / 2, H * 0.42);
   g.font = `14px ${FONT}`; g.fillStyle = "#c8ccd4"; g.fillText("Y U N H A I   T O W E R", W / 2, H * 0.84);
 });
-const lobbyBackTex = () => paint(512, 448, (g, W, H) => {
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#f2dcb4"); gr.addColorStop(1, "#d8b688"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  const r = rng(431);
-  for (let i = 0; i < 20; i++) { g.strokeStyle = css("#c8a478", 0.4); g.lineWidth = 2; g.beginPath(); let x = W * r(), y = H * r(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += 40 * (r() - 0.3); y += 30 * (r() - 0.5); g.lineTo(x, y); } g.stroke(); }
-  // two lift doors (steel), their lit floor numbers
-  for (const x of [120, 300]) { g.fillStyle = "#b4b2ae"; g.fillRect(x, 150, 92, H - 150); g.fillStyle = "#8e8c88"; g.fillRect(x + 45, 150, 2, H - 150); g.fillStyle = "#6a4a2a"; g.fillRect(x - 8, 142, 108, 8); g.fillStyle = "#ffb050"; g.fillRect(x + 36, 118, 20, 14); }
-  // (no lettering on this wall: the tower's name is on the sign over the door outside; across the top of this wall it sat
-  // right behind her camera's REC display in every level shot of the door)
-});
-/** THE LOBBY'S SIDE WALLS (v6, owner's note 21 on v5): what the step scenes see through the glass to the right of his
- *  head. 5.0 m (u: from the glass, 0, to the back, 1) by 3.09 m. A warm wood wainscot to 0.9 m with a brass line; over
- *  it the tower's mural, a sea of clouds (云海, the tower's name) with blue-grey peaks and a red sun, in a dark frame, no
- *  lettering (in the level shots of the door this wall's top band is behind the REC display: it stays plain); two
- *  sconces. */
-const lobbySideTex = () => paint(1024, 632, (g, W, H) => {
-  const m = W / 5.0, yOf = (y: number) => H - y * (H / 3.09);
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#e9cfa4"); gr.addColorStop(1, "#d9b68a"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  // the wainscot and its brass line
-  g.fillStyle = "#8a5a36"; g.fillRect(0, yOf(0.9), W, yOf(0) - yOf(0.9));
-  g.fillStyle = "#74482a"; for (let x = 0; x < W; x += 0.62 * m) g.fillRect(x, yOf(0.9), 4, yOf(0) - yOf(0.9));
-  g.fillStyle = "#e0b45a"; g.fillRect(0, yOf(0.93), W, 5);
-  // the mural: frame, sky, the red sun, three bands of peaks, the cloud sea between them
-  const x0 = 0.25 * m, x1 = 3.15 * m, y0 = yOf(2.35), y1 = yOf(1.1);
-  g.fillStyle = "#3a2a20"; g.fillRect(x0 - 12, y0 - 12, x1 - x0 + 24, y1 - y0 + 24);
-  const sky = g.createLinearGradient(0, y0, 0, y1); sky.addColorStop(0, "#d8e2e6"); sky.addColorStop(1, "#f4efe4"); g.fillStyle = sky; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-  g.fillStyle = "#d8503a"; g.beginPath(); g.arc(x0 + (x1 - x0) * 0.74, y0 + (y1 - y0) * 0.3, 26, 0, 7); g.fill();
-  const r = rng(471);
-  const peaks = (base: number, hgt: number, col: string, n: number) => {
-    g.fillStyle = col; g.beginPath(); g.moveTo(x0, y1);
-    for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, up = (i % 2 ? 1 : 0.35 + 0.3 * r()) * hgt; g.lineTo(x, base - up); }
-    g.lineTo(x1, y1); g.closePath(); g.fill();
-  };
-  const cloud = (base: number, col: string) => { g.fillStyle = col; for (let i = 0; i < 14; i++) { const x = x0 + (x1 - x0) * (i / 13), rr = 22 + 16 * r(); g.beginPath(); g.arc(x, base - rr * 0.35, rr, Math.PI, 0); g.fill(); } g.fillRect(x0, base - 4, x1 - x0, y1 - base + 4); };
-  peaks(y0 + (y1 - y0) * 0.55, 70, "#9fb0ba", 9); cloud(y0 + (y1 - y0) * 0.62, "#fbf8f2");
-  peaks(y0 + (y1 - y0) * 0.78, 60, "#7d909c", 7); cloud(y0 + (y1 - y0) * 0.84, "#ffffff");
-  g.strokeStyle = "rgba(90,110,125,0.5)"; g.lineWidth = 2;
-  for (let i = 0; i < 6; i++) { const x = x0 + (x1 - x0) * (0.1 + 0.15 * i), y = y0 + (y1 - y0) * (0.62 + 0.04 * (i % 2)); g.beginPath(); g.arc(x, y, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
-  g.fillStyle = "#c8322a"; g.fillRect(x1 - 52, y1 - 64, 26, 30);   // its small red seal
-  // the sconces: a brass back plate, a warm shade, its glow on the wall
-  for (const u of [0.1, 3.6]) {
-    const x = u * m, y = yOf(2.05);
-    const glow = g.createRadialGradient(x, y, 4, x, y, 90); glow.addColorStop(0, "rgba(255,236,190,0.75)"); glow.addColorStop(1, "rgba(255,236,190,0)"); g.fillStyle = glow; g.fillRect(x - 90, y - 90, 180, 180);
-    g.fillStyle = "#b08440"; g.fillRect(x - 6, y - 10, 12, 30); g.fillStyle = "#fff0cc"; g.beginPath(); g.moveTo(x - 22, y - 20); g.lineTo(x + 22, y - 20); g.lineTo(x + 14, y + 8); g.lineTo(x - 14, y + 8); g.fill();
-  }
-});
-const lobbyFloorTex = () => paint(256, 256, (g, W, H) => {
-  g.fillStyle = "#d2b48a"; g.fillRect(0, 0, W, H);
-  g.strokeStyle = css("#a68a64", 0.6); g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * W / 4, 0); g.lineTo(i * W / 4, H); g.stroke(); g.beginPath(); g.moveTo(0, i * H / 4); g.lineTo(W, i * H / 4); g.stroke(); }
-  blotch(g, W * 0.5, H * 0.3, W * 0.4, "#fff2d8", 0.35);
-}, true);
 const ceilTex = () => paint(256, 256, (g, W, H) => {
   g.fillStyle = "#e4c89a"; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { blotch(g, W * (i + 0.5) / 3, H * (j + 0.5) / 3, 30, "#ffffff", 0.9); }
@@ -437,19 +388,12 @@ const build = (K: Kit): PlaceBuild => {
   Mk.mesh("street.cheek", tileUV(boxG(X(st.x1), X(st.x1 + 0.24), 0, st.landingY + 0.1, WZ, st.front), 1), mDark);
 
   // ------------------------------------------------------------------------------------------ the lobby (warm, unlit paint)
-  const lobbyMats: [THREE.MeshBasicMaterial, THREE.Color][] = [];
-  const lb = (c: string, map?: THREE.Texture) => { const m = Mk.basic(c, { map: map ?? null }); lobbyMats.push([m, m.color.clone()]); return m; };
+  // (v8: sets/lobby.ts, rebuilt: painted walls, floor and ceiling, and its things as drawn props with their own outline)
   const LZ = WB - 5.0, LY = st.landingY;
-  Mk.mesh("street.lobby.floor", levelQuad(X(BAY.x0), X(BAY.x1), LZ, WB, LY, (x, z) => [x / 1.6, -z / 1.6]), lb("#ffe6c4", lobbyFloorTex()), UNLIT);
-  Mk.mesh("street.lobby.ceil", ceilQuad(X(BAY.x0), X(BAY.x1), LZ, WB, 3.6, (x, z) => [x / 2, z / 2]), lb("#fff0d8", ceilTex()), UNLIT);
-  Mk.mesh("street.lobby.back", new THREE.PlaneGeometry(BAY.x1 - BAY.x0, 3.6 - LY).translate(X(0), (3.6 + LY) / 2, LZ), lb("#ffeedd", lobbyBackTex()), UNLIT);
-  const sideT = lobbySideTex();
-  Mk.mesh("street.lobby.side", new THREE.PlaneGeometry(5.0, 3.6 - LY).rotateY(Math.PI / 2).translate(X(BAY.x0), (3.6 + LY) / 2, (LZ + WB) / 2), lb("#ffffff", sideT), UNLIT);
-  Mk.mesh("street.lobby.side", new THREE.PlaneGeometry(5.0, 3.6 - LY).rotateY(-Math.PI / 2).translate(X(BAY.x1), (3.6 + LY) / 2, (LZ + WB) / 2), lb("#ffffff", sideT), UNLIT);
-  Mk.mesh("street.lobby.desk", boxG(X(0.35), X(1.75), LY, LY + 1.05, WB - 3.1, WB - 2.5), lb("#a8703e"), UNLIT);
-  Mk.mesh("street.lobby.desktop", boxG(X(0.3), X(1.8), LY + 1.05, LY + 1.1, WB - 3.15, WB - 2.45), lb("#e8dcc8"), UNLIT);
-  Mk.mesh("street.lobby.pot", new THREE.CylinderGeometry(0.22, 0.18, 0.5, 14).translate(X(-1.5), LY + 0.25, WB - 3.6), lb("#7a6656"), UNLIT);
-  Mk.mesh("street.lobby.plant", new THREE.SphereGeometry(0.4, 12, 8).scale(1, 1.4, 1).translate(X(-1.5), LY + 1.0, WB - 3.6), lb("#4e7a4a"), UNLIT);
+  const lobby = buildLobby(K, group, { X, x0: BAY.x0, x1: BAY.x1, front: WB, back: LZ, floor: LY, ceil: 3.6 });
+  const lobbyMats = lobby.mats;
+  // the sill between the glass and the room (the podium wall's top) is the room's stone, not the street's
+  { const m = Mk.basic("#d2b68c"); lobbyMats.push([m, m.color.clone()]); Mk.mesh("street.lobby.sill", levelQuad(X(BAY.x0), X(BAY.x1), WB, WZ - 0.05, LY + 0.002), m, UNLIT); }
 
   // ------------------------------------------------------------------------------------------ the glass front and its door
   const P = new Part(K);
@@ -459,21 +403,26 @@ const build = (K: Kit): PlaceBuild => {
     into.add(mSteel, boxG(X(x0), X(x1), y0, y0 + t, z - 0.03, z + 0.03), 0.005); into.add(mSteel, boxG(X(x0), X(x1), y1 - t, y1, z - 0.03, z + 0.03), 0.005);
     into.add(mSteel, boxG(X(x0), X(x0) + t, y0, y1, z - 0.03, z + 0.03), 0.005); into.add(mSteel, boxG(X(x1) - t, X(x1), y0, y1, z - 0.03, z + 0.03), 0.005);
   };
-  // the frosted safety band across all the glass at these people's waist height (0.6 m: higher, it crossed the face of anyone inside): on the leaves it shows the door sliding open
-  const mBand = new THREE.MeshBasicMaterial({ color: "#f2f6ff", transparent: true, opacity: 0.42, depthWrite: false, fog: false, side: THREE.DoubleSide }), BAND_Y = LY + 0.6;
+  // v8: no frosted band across the glass (a white bar through the hat of anyone sitting on the steps and across the room
+  // behind them). The glass reads by its steel frames, its tint, and one slant of the street's light on each fixed pane.
+  const sheenT = paint(128, 256, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    for (const [x, w, a] of [[0.16, 0.2, 0.5], [0.44, 0.07, 0.34]] as const) { g.fillStyle = css("#ffffff", a); g.beginPath(); g.moveTo(W * (x + 0.36), 0); g.lineTo(W * (x + 0.36 + w), 0); g.lineTo(W * (x + w - 0.1), H); g.lineTo(W * (x - 0.1), H); g.closePath(); g.fill(); }
+  });
+  const mSheen = new THREE.MeshBasicMaterial({ map: sheenT, color: "#dfeaff", transparent: true, opacity: 0.13, depthWrite: false, fog: false, side: THREE.DoubleSide });
   for (const [a, b] of [[BAY.x0, -hw], [hw, BAY.x1]] as const) {
     frame(a, b, LY, BAY.top, gZ); P.add(mGlass, new THREE.PlaneGeometry(b - a, BAY.top - LY).translate(X((a + b) / 2), (BAY.top + LY) / 2, gZ), 0);
-    P.add(mBand, new THREE.PlaneGeometry(b - a - 0.14, 0.11).translate(X((a + b) / 2), BAND_Y, gZ + 0.004), 0);
+    P.add(mSheen, new THREE.PlaneGeometry(b - a - 0.14, BAY.top - LY - 0.14).translate(X((a + b) / 2), (BAY.top + LY) / 2, gZ + 0.004), 0);
   }
   frame(-hw, hw, dh, BAY.top, gZ); P.add(mGlass, new THREE.PlaneGeometry(D.w, BAY.top - dh).translate(X(0), (BAY.top + dh) / 2, gZ), 0);
   P.add(mSteel, boxG(X(-hw - 0.04), X(hw + 0.04), dh - 0.04, dh + 0.04, gZ - 0.14, gZ + 0.03), 0.005);   // the door head
   const leaves: THREE.Group[] = [];
   for (const sgn of [-1, 1]) {
     const lg = new THREE.Group(); lg.name = "street.door.leaf"; group.add(lg); leaves.push(lg);
-    const L = new Part(K), x0 = sgn < 0 ? -hw : 0, x1 = sgn < 0 ? 0 : hw, z = gZ - 0.09;
-    frame(x0, x1, LY, dh - 0.04, z, 0.05, L);
-    L.add(mGlass, new THREE.PlaneGeometry(hw - 0.04, dh - LY - 0.06).translate(X((x0 + x1) / 2), (LY + dh) / 2, z), 0);
-    L.add(mBand, new THREE.PlaneGeometry(hw - 0.12, 0.11).translate(X((x0 + x1) / 2), BAND_Y, z + 0.004), 0);
+    // (each leaf hangs 3 cm clear of the floor, as a sliding door does: the old thread runs out UNDER it, not through its rail)
+    const L = new Part(K), x0 = sgn < 0 ? -hw : 0, x1 = sgn < 0 ? 0 : hw, z = gZ - 0.09, GAP = 0.03;
+    frame(x0, x1, LY + GAP, dh - 0.04, z, 0.05, L);
+    L.add(mGlass, new THREE.PlaneGeometry(hw - 0.04, dh - LY - GAP - 0.06).translate(X((x0 + x1) / 2), (LY + GAP + dh) / 2, z), 0);
     L.add(mSteel, bar(V(X(sgn * 0.12), LY + 0.7, z + 0.06), V(X(sgn * 0.12), LY + 1.5, z + 0.06), 0.016), 0.004);   // the pull bar
     L.into(lg, "street.door.leaf", { cast: false, receive: true });
   }
@@ -801,6 +750,7 @@ const build = (K: Kit): PlaceBuild => {
     group,
     view(c: THREE.Vector3) {
       lampGlow.lookAt(c); for (const g of farGlows) g.lookAt(c); doorGlow.lookAt(c.x, doorGlow.position.y, Math.max(c.z, doorGlow.position.z + 0.5));
+      lobby.view(c);
       moonG.lookAt(c);
       for (const s of steams) s.lookAt(c);
     },
