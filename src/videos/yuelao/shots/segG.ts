@@ -14,14 +14,15 @@
 //   一个时辰    him small on the step, the rider lingering above  the WIDE again                          back: the speaker changes
 //   完了        him and the knot he drops                         medium (slow push, 3 s)                 the thought lands
 //   the moon    the moon over the podium roof                     the sky                                 she looks at the night's clock: the join to H
+//               (v9: an even tilt up, held; scene H opens on the same frame of the moon, 40 minutes later, and tilts
+//               back down to him: the owner at 2:44, "the transition back is not coherent")
 import * as THREE from "three";
 import { seg, type Segment } from "../story";
 import { zoomBy } from "../cam";
 import { P, startOf, endOf, wordAt, ky, rel, V, smooth, walkAlong, hang, win, shotCam, through, turnTo, kick, VERBS, type ShotKey, hit } from "./kit";
 import { act, YL, XM, QS, type MoodKey } from "./act";
 import { lensThreads, mittenCover } from "./fx";
-import { CAMN, STAND_AT, stepSeat, STEP, DOOR_HER, DOOR_RIDER, WAY_OUT, LIFT_OUT, RIDER_UP, COIL_AT, oldLine, cushion } from "./night";
-import { MOON_LOCAL } from "../sets/street";
+import { CAMN, STAND_AT, stepSeat, STEP, DOOR_HER, DOOR_RIDER, WAY_OUT, LIFT_OUT, RIDER_UP, COIL_AT, oldLine, cushion, moonPt } from "./night";
 
 const S = seg("G"), HALF = Math.PI / 2;
 /** where he searches (1.5 m from her lens), where his face fills it (0.85 m), where he backs to with the knot */
@@ -58,11 +59,11 @@ export const SEG: Segment = {
     // ---------------------------------------------------------------------------------------------- the camera
     const CLOSE = { pos: CAMN, at: [-0.3, 1.19, 0.9], sx: 540, sy: 890, fov: 56 }, ECU = { pos: CAMN, at: [-0.3, 1.24, 1.55], sx: 540, sy: 815, fov: 56 }, KNOT = { pos: CAMN, at: [-0.3, 1.165, 1.0], sx: 430, sy: 720, fov: 56 };
     const WIDE = { pos: CAMN, at: [0.08, 1.7, -3.2], sx: 690, sy: 561, fov: 46 }, PAIR = { pos: CAMN, at: [0.08, 1.62, -3.2], sx: 540, sy: 700, fov: zoomBy(46, 0.62) };
-    const HIM = { pos: CAMN, at: [-0.85, 0.8, -2.18], sx: 340, sy: 800, fov: 28 }, MOON = { pos: CAMN, at: MOON_LOCAL, sx: 540, sy: 700, fov: 34 };   // (scene H opens with his head on this spot)
+    const HIM = { pos: CAMN, at: [-0.85, 0.8, -2.18], sx: 340, sy: 800, fov: 28 }, MOON = { pos: CAMN, at: moonPt(CAMN, 4.7), sx: 540, sy: 700, fov: 34 };   // (scene H opens on this same frame of the moon: segH MOON_G)
     const keys: ShotKey[] = [
       { f: S.from, ...CLOSE }, { f: creep0, ...CLOSE }, { f: creep1, ...ECU }, { f: back0, ...ECU }, { f: back1, ...KNOT },
       { f: g03 - 7, ...KNOT }, { f: g03 + 9, ...WIDE }, { f: again - 5, ...WIDE }, { f: again, ...PAIR }, { f: x04 + 2, ...PAIR }, { f: g05 + 6, ...WIDE },
-      { f: g05 + 46, ...WIDE }, { f: over + 2, ...HIM }, { f: up0, ...HIM }, { f: S.to - 5, ...MOON }, { f: S.to, ...MOON },
+      { f: g05 + 46, ...WIDE }, { f: over + 2, ...HIM }, { f: up0, ...HIM }, { f: S.to - 8, ...MOON }, { f: S.to, ...MOON },
     ];
     let camera = shotCam("street", f, keys, { mood: "calm", amp: 0.5 });
     for (const on of pulls) camera = kick(camera, f, on + 1, 0.006);   // (v6c: half as hard: at her lens the jolts read as a flicker)

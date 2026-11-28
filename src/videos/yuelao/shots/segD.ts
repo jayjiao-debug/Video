@@ -199,7 +199,12 @@ export const SEG: Segment = {
       w.prop("slip").put(two.lerp(one, oneK).add(V(Math.sin(facing), 0, Math.cos(facing)).multiplyScalar(0.035 - 0.075 * oneK)), { yaw: facing, pitch: -0.15 * (1 - oneK) - 0.04 * oneK, scale: tuck });
     }
     // the spool: out of his robe, shown, thrown underhand at her lens, its thread paying out behind it from his fingers
-    if (f >= d05 + 2 && f < thrown) inHand(w, "spool", r, 0, { dy: -0.03, yaw: facing });
+    // (v9: his sleeves now reach his hands, the owner's note at 0:10; the spool sits 4.5 cm on past the fist along the
+    // forearm, out of the cuff: at the fist its upper rim went up inside the sleeve)
+    if (f >= d05 + 2 && f < thrown) {
+      const fist = r.handWorld(0), fore = fist.clone().sub(r.elbowWorld(0)).normalize();
+      w.prop("spool").put(fist.addScaledVector(fore, 0.045).add(V(0, -0.03, 0)), { yaw: facing });
+    }
     else if (f >= thrown) {
       const u = Math.min(1, (f - thrown) / (land - thrown)), from = r.handWorld(0), p = from.clone().lerp(lensPt, u); p.y += 0.16 * 4 * u * (1 - u);
       w.prop("spool").put(p, { yaw: facing + 7 * u, pitch: 1.3 + 9 * u });

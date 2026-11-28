@@ -3,11 +3,21 @@ import * as THREE from "three";
 import { P, V, SEATS } from "./kit";
 import { lay, droop, part, STREET_FLOOR } from "./thread";
 import type { World } from "../world";
+import { MOON_LOCAL } from "../sets/street";
 
 /** the rider by his scooter */
 export const BY_SCOOTER = P("street", 2.3, 0, -1.0);
 /** where she stands with her camera at night (street local) */
 export const CAMN: [number, number, number] = [-0.3, 1.5, 2.4];
+/** v9 (the owner at 2:44, the tilt up to the moon and the cut to scene H: "the transition back is not coherent"): a
+ *  look point in the moon's direction from `pos`, `d` m away (street local). The moon stands 150 m off, and the lens
+ *  move lerps its look point: from a subject 4 m away to the moon itself the look swung up almost at once and then
+ *  crept (a snap, not a tilt). Aimed at this point the moon lands on the same screen point, and a move from a near
+ *  subject to it (both about as far off) is an even tilt. */
+export const moonPt = (pos: readonly number[], d: number): [number, number, number] => {
+  const dx = MOON_LOCAL[0] - pos[0], dy = MOON_LOCAL[1] - pos[1], dz = MOON_LOCAL[2] - pos[2], k = d / Math.hypot(dx, dy, dz);
+  return [pos[0] + dx * k, pos[1] + dy * k, pos[2] + dz * k];
+};
 /** the lowest step, left of the door: his seat; where he stands in front of it before he sits */
 export const STEP = SEATS.step, STAND_AT = P("street", -0.85, 0, -1.73);   // his hem (v6 cloud hem, 26 cm and more) clear of the step's face
 /** the seat with its top moved out over the pavement while he is on his feet (k 1 = standing in front of the step, at
