@@ -375,9 +375,28 @@ export const buildProps = (M: Mats) => {
   const CORE: Record<string, THREE.Material> = {};
   const coreMat = (col: string) => { const t = twist(col); t.wrapS = t.wrapT = THREE.RepeatWrapping; return K.flat("#ffffff", { map: t, rough: 0.8 }); };
   const PERIOD = 0.022, INK = 0.0034;
+  // (v9, the owner at 2:29: "Clipping through his cloth, we can use a mask such that its in front of the cloth?"): a
+  // thread can be drawn IN FRONT of what lies just behind it: its depth is taken `front` metres nearer the lens than it
+  // is (its place on screen unchanged), so a thread hanging from his fist past the wide cuff draws over the cuff's
+  // cloth, while anything more than that in front of it (a table, a person) still hides it.
+  const FRONTED = new Map<string, THREE.Material>();
+  const fronted = (m: THREE.Material, d: number, key: string) => {
+    let b = FRONTED.get(key);
+    if (b) return b;
+    b = m.clone();
+    const dd = d.toFixed(3);
+    b.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+  { vec4 ylFront = projectionMatrix * vec4(mvPosition.xyz + vec3(0.0, 0.0, ${dd}), 1.0); gl_Position.z = ylFront.z / ylFront.w * gl_Position.w; }`);
+    };
+    b.customProgramCacheKey = () => "ylFront" + dd;
+    FRONTED.set(key, b);
+    return b;
+  };
   /** a thread through `pts` (world): r = radius (default 0.0065), col (default the film's red), cut 0..1 = draw only
-   *  that share from the start, closed = a loop. (glow is accepted and ignored: v6 threads do not glow.) */
-  const thread = (key: string, pts: THREE.Vector3[], o: { r?: number; glow?: number; col?: string; cut?: number; closed?: boolean } = {}) => {
+   *  that share from the start, closed = a loop, front = drawn over what lies up to that many metres behind it (see
+   *  fronted). (glow is accepted and ignored: v6 threads do not glow.) */
+  const thread = (key: string, pts: THREE.Vector3[], o: { r?: number; glow?: number; col?: string; cut?: number; closed?: boolean; front?: number } = {}) => {
     let t = threads.get(key);
     if (!t) {
       const core = new THREE.Mesh(new THREE.BufferGeometry(), coreMat(RED)), hull = new THREE.Mesh(new THREE.BufferGeometry(), K.ink);
@@ -387,6 +406,8 @@ export const buildProps = (M: Mats) => {
     }
     if (pts.length < 2) return;
     const col = o.col ?? RED; t.core.material = (CORE[col] ??= coreMat(col));
+    t.hull.material = K.ink;
+    if (o.front) { t.core.material = fronted(t.core.material as THREE.Material, o.front, `core|${col}|${o.front}`); t.hull.material = fronted(K.ink, o.front, `ink|${o.front}`); }
     const curve = new THREE.CatmullRomCurve3(pts, !!o.closed, "catmullrom", 0.5), L = curve.getLength(), n = Math.max(12, Math.min(220, Math.ceil(L / 0.012))), r = Math.max(0.006, o.r ?? 0.0065);
     t.core.geometry.dispose(); t.hull.geometry.dispose();
     const cg = new THREE.TubeGeometry(curve, n, r, 8, !!o.closed), uv = cg.attributes.uv as THREE.BufferAttribute;

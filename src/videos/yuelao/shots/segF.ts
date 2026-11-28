@@ -51,8 +51,9 @@ const rein = (w: World, f: number, s: Rein, reel: number, lag: THREE.Vector3) =>
   const d = f - s.free, L = THREE.MathUtils.lerp(s.len, 0.15, reel), dir = knot.clone().sub(s.hand).normalize();
   const pts = recoil(s.hand, s.hand.clone().addScaledVector(dir, L), d, FLAT, { n: 14, whip: 0.35 });
   pts.forEach((p, i) => { const u = i / 14; if (p.y > 0.03) { p.addScaledVector(lag, -0.14 * u * u); p.x += 0.018 * u * Math.sin(f * 0.21 + s.len * 9); } });
-  w.props.thread(s.key, pts, { r: 0.007 });
-  w.props.thread(s.key + "a", noose(pts[pts.length - 1]), { r: 0.0065, closed: true });
+  // (v9: the free thread hangs from his fist past the wide cuff: drawn in front of the cuff's cloth, see props.ts fronted)
+  w.props.thread(s.key, pts, { r: 0.007, front: 0.09 });
+  w.props.thread(s.key + "a", noose(pts[pts.length - 1]), { r: 0.0065, closed: true, front: 0.09 });
   if (reel > 0.12) w.props.thread(s.key + "b", anklet(s.hand.clone().add(V(0, -0.012, 0)), 0.036, 0.7, 1.2), { r: 0.006, closed: true });
 };
 

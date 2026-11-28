@@ -14,8 +14,9 @@
 //   小满妈   plum cardigan, a bun, kneeling in the temple (seen only through the burner's smoke).
 //   相亲男   navy jacket, side parting, round glasses, a checklist.
 //   骑手     the delivery rider: yellow top, a yellow helmet, a paper bag.
+import * as THREE from "three";
 import type { Expr, Look } from "../group/kit/toon";
-import type { Acc, Rig, RigCast, RigFace } from "../group/kit/rig3d";
+import { hairLine, type Acc, type Rig, type RigCast, type RigFace } from "../group/kit/rig3d";
 import { classmate } from "../group/kit/cast";
 import { addPerson as addSuPerson, type Person as SuPerson } from "../su/people";
 import { futou } from "../su/acc/hats";
@@ -31,7 +32,7 @@ import { YL, hemmed, ylEyes, longBrows, cloudMoustache, cloudBeard, forehead, wi
 /** a Person (su's) + the legs' colours + bald (acc/yl.ts: no hair painted on the head ball at all; his hair is 3D) +
  *  combed (acc/yl.ts combedBack: the painted hair drawn back, clear of the face drawing; deg from the crown) +
  *  round (acc/yl.ts roundBeard: the beard goes on round the head behind the face drawing, the hair is combed) */
-export type Person = SuPerson & { legs?: { leg?: string; foot?: string }; bald?: boolean; combed?: Combed; round?: boolean };
+export type Person = SuPerson & { legs?: { leg?: string; foot?: string }; bald?: boolean; combed?: Combed; round?: boolean; fall?: Fall };
 export function addPerson(rc: RigCast, p: Person): Rig {
   const r = addSuPerson(rc, p);
   if (p.legs) legColours(r, p.legs);
@@ -43,8 +44,59 @@ export function addPerson(rc: RigCast, p: Person): Rig {
   freeDepth(r);
   // (the beard's ring cover, acc/yl.ts cloudBeard: drawn only on the head's own ink ring)
   ringCovers(r);
+  smallInk(r, p.scale ?? 1);
+  if (p.fall) longFall(r, p.look, p.fall);
   return r;
 }
+/** v9 (the owner at 2:42, 林小满 walking back to the lift with her bag: "Same issue as I mentioned before with the
+ *  ladies' hair"): seen from behind her head was a cap of hair with a pale crescent of bare ball under it, so her long
+ *  hair read as a helmet. The rig's "long" line comes down beside the face to about 129 deg from the crown at the ears,
+ *  su's napeHair (people.ts of su) takes it to 165 only straight behind, and her walk leans her forward (act.ts XM lean),
+ *  which turns the underside of the ball toward a lens behind her: the skin under the hair at the sides showed. Long
+ *  hair covers the ears and the whole back and sides of the head: from `from` deg round from the face the line goes
+ *  down to `deg` from the crown (the bottom of the ball) by `full` deg round. In front of `from` the line is the rig's
+ *  own to the degree, so her face and fringe are drawn as before; in profile the hair now frames the face down to the
+ *  jaw instead of stopping at a skin nape. Swaps this figure's own hairline lookup (the head
+ *  shader's uHair, rig3d.ts hairTex format: 256 samples round the head from -180 deg, 16 bits of deg / 180 in R and
+ *  G), as su's napeHair does; the rig file is untouched. */
+export type Fall = { from?: number; full?: number; deg?: number };
+const fallTex = new Map<string, THREE.DataTexture>();
+const longFall = (r: Rig, L: Look, o: Fall) => {
+  const u = (r as unknown as { faceU?: { uHair?: { value: THREE.Texture } } }).faceU?.uHair;
+  if (!u || !(u.value instanceof THREE.DataTexture)) { console.log("QA: longFall: the rig's head has no uHair lookup (rig3d.ts changed?): her hair stays as su's napeHair left it"); return; }
+  const from = o.from ?? 60, full = Math.max(from + 5, o.full ?? 86), deg = o.deg ?? 179, key = [L.hair, L.part ?? 1, from, full, deg].join("|");
+  let t = fallTex.get(key);
+  if (!t) {
+    const N = 256, data = new Uint8Array(N * 4), sm = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+    for (let k = 0; k < N; k++) {
+      const az = -Math.PI + ((k + 0.5) / N) * 2 * Math.PI, base = hairLine(L, az), a = (Math.abs(az) * 180) / Math.PI;
+      const line = Math.max(base, base + (deg - base) * sm((a - from) / (full - from))), v = Math.round((Math.min(179, Math.max(8, line)) / 180) * 65535);
+      data[k * 4] = v >> 8; data[k * 4 + 1] = v & 255; data[k * 4 + 3] = 255;
+    }
+    t = new THREE.DataTexture(data, N, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+    t.wrapS = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+    fallTex.set(key, t);
+  }
+  u.value = t;
+};
+/** v9 (the owner at 1:32: "Her head shadow is way too thick no?"): the rig's ink outline is pushed out by a width in
+ *  WORLD metres, thicker on the side away from the light (rig3d HULL_VERT: uW * (1 + uThick * side)), and a scaled
+ *  figure is drawn scaled after it is solved, so the half-size mother wore a full-size outline: twice as thick for her
+ *  size, a black crescent under her head. A figure much smaller than life gets its outlines' width scaled with it
+ *  (the pixel minimum stays). Only the film's own figures; the rig is untouched. */
+const smallInk = (r: Rig, s: number) => {
+  if (s >= 0.9) return;
+  r.group.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+    if (!o.userData.hull || !m || Array.isArray(m) || !m.onBeforeCompile) return;
+    const prev = m.onBeforeCompile.bind(m);
+    m.onBeforeCompile = (sh, rr) => {
+      prev(sh, rr);
+      const u = sh.uniforms.uW as { value: number } | undefined;
+      if (u) sh.uniforms.uW = { get value() { return u.value * s; }, set value(v: number) { u.value = v / s; } } as unknown as THREE.IUniform;
+    };
+  });
+};
 const face = (eyes: Expr, mouth: Expr, brows: Expr, marks?: Expr): RigFace => ({ eyes, mouth, brows, marks: marks ?? brows });
 
 /** the film's colours: 朱红 is his alone */
@@ -69,7 +121,9 @@ const ylFace = (o: { beard?: Acc; moustache?: Acc | false; forehead?: Acc | fals
  *  the crescent token */
 const ylRobe = (o: { sleeves?: boolean; token?: boolean; tokenAz?: number } = {}): Acc[] => [
   hemmed(robe({ col: COL.red, band: COL.gold, sash: COL.redDeep, inner: YL.cream })), robeTrim(),
-  ...(o.sleeves === false ? [] : [wideSleeves()]),
+  // (v9, the owner at 0:10: "His arm joints are showing can we extend the robe further to cover them?": the sleeve ran to
+  // ring 30 of the arm's 32 and the bare wrist showed between the cuff and the hand; now it runs to the hand itself)
+  ...(o.sleeves === false ? [] : [wideSleeves({ end: 32 })]),
   ...(o.token === false ? [] : [pendant({ col: YL.jade, cord: COL.red, side: 1, az: o.tokenAz ?? 30 }), moonToken()]),
 ];
 const ylAcc = (extra: Acc[] = []): Acc[] => [
@@ -112,7 +166,7 @@ const modern = (seed: number, o: Partial<Look> & Pick<Look, "top" | "topCol" | "
 // middle, a warm dark brown instead of flat black, and a touch of blush. Same glasses, same hoodie: still herself.
 export const XIAOMAN: Person = {
   name: "xiaoman", scale: 0.97, expr: face("deadpan", "neutral", "neutral") as unknown as Expr,
-  look: modern(3107, { top: "hoodie", topCol: COL.hoodie, trim: "#e9edf2", hair: "long", hairCol: "#3a2a27", width: 0.86, lanyard: "#2f6fd0" }),
+  look: modern(3107, { top: "hoodie", topCol: COL.hoodie, trim: "#e9edf2", hair: "long", hairCol: "#3a2a27", width: 0.86, lanyard: "#2f6fd0" }), fall: {},
   acc: () => [glasses({ kind: "square", col: "#2a2c34" }), softBrows({ weight: 3.0, col: "#3a2a27" }), lashes({}), cheeks({ k: 0.26 }), phone({ col: "#e0567a", hand: 1 })],
   limbs: { hand: SKIN.fair, arm: COL.hoodie }, legs: { leg: COL.jeans, foot: "#e8e4dc" },
 };
