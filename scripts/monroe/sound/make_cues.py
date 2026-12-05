@@ -21,7 +21,7 @@ at = lambda f, off=0.0: ["A", "from", round((f - B["scenes"]["A"][0]) / FPS + of
 G = {   # one static gain per cue (dB), set by measuring the stems of the built mix (check_mix.py)
     "street": -23.0, "scrum": -21.0, "scrum_far": -30.0, "subway": -20.0,
     "music": -17.0, "accent": -17.0,
-    "beep": -24.0, "steps": -21.0, "thud": -17.0, "stick": -15.0, "inhale": -22.0, "bulbs": -15.3, "gasp": -19.0,
+    "beep": -24.0, "steps": -21.0, "thud": -17.0, "stick": -15.0, "inhale": -25.0, "bulbs": -15.3, "gasp": -19.0,
     "marquee": -18.0, "motif": -17.0,
 }
 beds = [

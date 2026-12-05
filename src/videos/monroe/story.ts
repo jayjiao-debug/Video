@@ -21,6 +21,9 @@ export const { lensTan, lensFov } = makeLens(H);
 export type Fx = {
   /** film grain 0..1 (the grey intro) */ grain?: number;
   /** a white-out over the picture 0..1 (a flashbulb into the lens) */ white?: number;
+  /** a black-out over the picture 0..1 (the dark of a doorway we go through; time passing; the camera switched off) */ dark?: number;
+  /** gold at the edges of the frame 0..1 ("Marilyn" beginning to come on, in a room that has no gold light) */ edge?: number;
+  /** the reporter whispering to us 0..1: the edges of the picture go dark and her line is tagged 悄悄说 */ hush?: number;
   /** star glints: px on the frame, size in px, strength 0..1 */ glints?: { x: number; y: number; s: number; k: number; rot?: number }[];
   /** her head on the frame (the intro card stands clear of it and points at it) */ head?: { x: number; y: number; r: number };
 };

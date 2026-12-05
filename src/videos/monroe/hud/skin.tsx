@@ -54,7 +54,7 @@ const Star: React.FC<{ x: number; y: number; s: number; k: number; rot: number; 
 /** THE FINISH over the picture, under her camera's display: grain, a bulb's white, the glints */
 export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
   if (!fx) return null;
-  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [];
+  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [], dark = fx.dark ?? 0, edge = fx.edge ?? 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {glints.length ? (
@@ -68,7 +68,9 @@ export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
       {grain > 0.01 ? (
         <AbsoluteFill style={{ backgroundImage: `url(${grainUrl()})`, backgroundSize: "512px 512px", backgroundPosition: `${Math.floor(hash01(f, 1) * 512)}px ${Math.floor(hash01(f, 2) * 512)}px`, mixBlendMode: "overlay", opacity: 0.5 * grain }} />
       ) : null}
+      {edge > 0.004 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 62% 56% at 50% 46%, rgba(255,200,96,0) 52%, rgba(255,196,92,0.5) 82%, rgba(255,186,72,0.9) 100%)", mixBlendMode: "screen", opacity: clamp01(edge) }} /> : null}
       {white > 0.004 ? <AbsoluteFill style={{ background: "#fffcf0", opacity: clamp01(white) }} /> : null}
+      {dark > 0.004 ? <AbsoluteFill style={{ background: "#07060a", opacity: clamp01(dark) }} /> : null}
     </AbsoluteFill>
   );
 };

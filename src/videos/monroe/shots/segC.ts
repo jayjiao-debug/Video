@@ -1,3 +1,211 @@
-// SCENE C (the door and the stairs): block-out until its shots are written.
-import { blockout } from "./blockout";
-export const SEG = blockout("C", "stairs", "plain");
+// SCENE C · the door and the stairs (P3 by day, then P4). One take through the reporter's camera (script v10 short,
+// "3. The stairs").
+// The whip off the train lands on West 44th Street: an old church with peeling paint. No sign, no crowd, not one
+// photographer: just a door, and the woman in the scarf going up its steps. We go in after her, through the dark of
+// the doorway. Inside, a narrow staircase; chairs scraping and a lot of voices upstairs. She signs the sheet on the
+// wall, still behind the glasses. Three steps up she sits down on the stairs and takes the glasses off, for the last
+// time: "I can't remember a single line." "G… g-gi—": it won't come; her knuckles go to her mouth. Silence. Then, from
+// behind the camera, slowly, in careful English: "Gimme a whiskey." Her head comes up. "…How did you know that?"
+// 「你在地铁上念了一路。」 "Ten years they've been taking my picture. Not one of them ever listened to a word I said."
+// Chairs scrape upstairs; she looks up at the noise. 「那就变成她。三秒钟，他们全爱你。」 "I know." She looks at her hands.
+// "I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane."
+// She stands, wipes her palms on her coat: "So today she stays down here. I go up." And she climbs, into the light.
+//
+// CAMERA PLAN (her eyes, one take; this is the film's quiet scene: after the first seconds, four moves in forty):
+//   church  LOOK AT a church front, a door, her small    wide, from low in the street           the whip lands; she is going in: we go after her (the dark of the door)
+//   sheet   her back, her hand on the sheet              full figure, from the doorway           we have just come in: we stop
+//   low     her, small, three steps up a tall flight     wide, from the floor at the foot         she sits: we get down too (the approved frame)
+//   near    her face                                     close, from two steps below her          she has looked at us: we go and sit with her, while we answer
+//   up      the door at the top, the noise               the same place, tilted up                along her look, and back
+//   push    her face, a little closer                    one slow push over three lines           the thought landing; nothing else moves
+//   stand   her, tall, the flight over her               wide, from the floor again               she stands: we stay down
+//   up      her back, climbing into the light            the same wide, tipping up after her      she goes up; we do not
+import * as THREE from "three";
+import { seg, FPS, type Segment, type Fx } from "../story";
+import { BC } from "./beatsC";
+import { nudge } from "../cam";
+import { PLAIN, BLOOM } from "../look";
+import type { RigPose, RigState } from "../../group/kit/rig3d";
+import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, shotCam, who, type ShotKey } from "./common";
+
+const S = seg("C");
+const CH = (x: number, z: number, y = 0) => at("church", x, y, z);
+const STR = (x: number, z: number, y = 0) => at("stairs", x, y, z);
+const {
+  c01, c02, stuck, e02, c05, c06, c07, listened, c08, love, c09, c10, norma, c11, c12, norma2, e12, c13, here, iGo,
+  RUSH, DARK, INSIDE, SIGNED, CLIMB, SITS, SAT, OFF, POCKET, KNUCK, LIFT, UNKNUCK, COME, THERE, SCRAPE, UPLOOK, DOWNLOOK, HANDS, STAND, STOOD, WIPE, GOUP, WHITE,
+} = BC;
+void c09; void SCRAPE; void UNKNUCK;
+
+// ------------------------------------------------------------------------------------------------------ the two flights
+/** the church's stoop (sets/v8_places.ts p3Church): four steps of 0.18 from z -0.4, 0.28 deep, to the landing at 0.9 */
+const stoopY = (z: number) => {
+  if (z > -0.4) return 0;
+  const q = (-0.4 - z) / 0.28, i = Math.min(4, Math.floor(q)), lvl = (n: number) => (n < 0 ? 0 : n >= 4 ? 0.9 : (n + 1) * 0.18);
+  return mix(lvl(i - 1), lvl(i), smooth((q - i) / 0.45));
+};
+/** the staircase inside (p4Stairs): twelve steps of 0.2 from z 0, 0.25 deep, to the landing at 2.4 */
+const lvl = (i: number) => (i < 0 ? 0 : i >= 12 ? 2.4 : (i + 1) * 0.2 + 0.017);
+const stairY = (z: number) => { if (z >= 0) return 0; const q = -z / 0.25, i = Math.min(12, Math.floor(q)); return mix(lvl(i - 1), lvl(i), smooth((q - i) / 0.45)); };
+
+// ------------------------------------------------------------------------------------------------------ who is where
+/** the church by day: across the pavement and up the stoop to the door */
+const WALK_CH = [CH(0.45, 0.9), CH(0.1, -0.3), CH(0.0, -1.75)];
+/** the stairs: at the sheet on the left wall; the foot of the flight; the second step, where her feet stay while she
+ *  sits on the third */
+const SHEET = STR(-0.28, 0.42), F_SHEET = -0.8, FOOT = STR(-0.08, 0.1), STEP1 = STR(-0.08, -0.42, lvl(1)), F_SIT = 0.1;
+const SEAT_Y = 0.62, SEAT_Z = -0.6, TOPSTEP = STR(-0.02, -3.12), DOORWAY = STR(0.12, -3.85);
+/** her head when she sits (for the lens) */
+const HEAD_SAT = STR(-0.08, SEAT_Z - 0.02, SEAT_Y + 0.57);
+/** the pencil on the sheet: along her line, an unsteady hand */
+const pen = (f: number) => STR(-0.45, 0.6 - 0.09 * clamp01((f - INSIDE) / (SIGNED - INSIDE)), 1.09 + 0.007 * Math.sin(f * 2.1) + 0.004 * Math.sin(f * 3.7));
+
+// ------------------------------------------------------------------------------------------------------ the camera
+const KEYS_CH: ShotKey[] = [
+  // the approved frame: from low in the street, the whole front over her
+  { f: S.from, pos: [0.9, 0.3, 4.7], at: [0.05, 2.27, -2.4], sx: 540, sy: 960, fov: 64 },
+  { f: RUSH, pos: [0.85, 0.34, 4.45], at: [0.05, 2.2, -2.4], sx: 540, sy: 960, fov: 64 },
+  // in after her
+  { f: INSIDE, pos: [0.2, 1.0, -0.6], at: [0.0, 1.9, -2.4], sx: 540, sy: 960, fov: 50, ease: (t) => t * t },
+];
+const LOW: [number, number, number] = [0.12, 0.3, 1.75], LOWAT: [number, number, number] = [-0.02, 1.55, -2.2], NEAR: [number, number, number] = [0.12, 0.8, 1.1];
+/** her head when she stands on the second step (for the lens) */
+const HEAD_UP = STR(-0.08, -0.42, lvl(1) + 1.04);
+const KEYS_ST: ShotKey[] = [
+  // through the door: the foot of the stairs; the sheet on the wall, and her at it
+  { f: INSIDE, pos: [0.2, 1.15, 3.1], at: [-0.36, 1.1, 0.5], sx: 440, sy: 840, fov: 50 },
+  { f: INSIDE + 12, pos: [0.2, 1.15, 2.8], at: [-0.36, 1.1, 0.5], sx: 440, sy: 840, fov: 50, ease: (t) => 1 - Math.pow(1 - t, 2) },
+  { f: SIGNED + 2, pos: [0.2, 1.15, 2.75], at: [-0.36, 1.1, 0.5], sx: 440, sy: 840, fov: 50 },
+  // she sits: we get down on the floor at the foot of the flight
+  { f: SAT - 2, pos: LOW, at: LOWAT, sx: 540, sy: 960, fov: 62 },
+  { f: COME, pos: LOW, at: LOWAT, sx: 540, sy: 960, fov: 62 },
+  // it won't come: we go to her, and sit two steps below
+  { f: THERE, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
+  { f: UPLOOK, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
+  // the noise upstairs: up the flight along her look, and back
+  { f: UPLOOK + 12, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 1180, fov: 46 },
+  { f: DOWNLOOK, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 1180, fov: 46 },
+  { f: DOWNLOOK + 14, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
+  { f: c10 - 6, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
+  // one slow push through the three lines, and nothing else
+  { f: e12, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 780, fov: 38, ease: (t) => t },
+  { f: STAND - 2, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 780, fov: 38 },
+  // she stands: we stay where we sit, and look up at her (the whole of her, the flight behind her)
+  { f: STOOD + 2, pos: NEAR, at: HEAD_UP, sx: 540, sy: 700, fov: 50 },
+  { f: GOUP + 4, pos: NEAR, at: HEAD_UP, sx: 540, sy: 700, fov: 50 },
+  // she goes up: we do not
+  { f: S.to, pos: NEAR, at: [-0.02, 2.3, -1.9], sx: 540, sy: 760, fov: 50 },
+];
+
+// ------------------------------------------------------------------------------------------------------ her face
+const F3 = (eyes: string, mouth: string, brows: string) => ({ eyes, mouth, brows, marks: "neutral" }) as RigState["expr"];
+const TRY = F3("nervous", "neutral", "sad"), OPEN = F3("neutral", "neutral", "shock");
+const SOFT = F3("neutral", "neutral", "sad"), BITTER = F3("neutral", "smile", "sad"), LIFTED = F3("neutral", "smile", "neutral");
+const herFace = (f: number): RigState["expr"] =>
+  f < SAT ? face("plain") : f < c02 - 4 ? SOFT : f < KNUCK ? TRY : f < LIFT ? SOFT : f < c05 ? OPEN : f < UPLOOK ? SOFT : f < DOWNLOOK ? face("plain")
+    : f < c11 - 4 ? SOFT : f < c12 - 6 ? BITTER : f < STAND ? SOFT : f < iGo - 4 ? face("plain") : LIFTED;
+
+export const SEG: Segment = {
+  id: "C", from: S.from, to: S.to,
+  enter() {}, exit() {},
+  pose(w, f) {
+    const t = f / FPS;
+    const fx: Fx = { grain: 0, white: 0, dark: Math.min(smooth((f - RUSH - 2) / (DARK - RUSH - 2)), 1 - smooth((f - INSIDE - 1) / 7)) };
+
+    // ========================================================================================== the church, by day
+    if (f < INSIDE) {
+      const bg = stage(w, "church", { v: "day" });
+      let camera = shotCam("church", f, KEYS_CH, { mood: [[S.from, "calm"]], walk: [[S.from, 0.3], [RUSH, 0.3], [RUSH + 4, 1]], amp: 0.6 });
+      if (f < S.from + 6) camera = nudge(camera, { yaw: -30 * Math.pow(1 - (f - S.from) / 6, 3) });       // the whip off the train lands here
+      w.setCamera(camera);
+      const leg = walkAlong(WALK_CH, 1.3, (f - (S.from - 14)) / FPS), p = leg.at; p.y = stoopY(p.z);
+      put(w, "herCoatShades", { at: p, facing: leg.facing, pose: leg.pose, blink: lid(t, 0), gaze: 0, expr: face("plain") });
+      w.update();
+      return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "C church" };
+    }
+
+    // ========================================================================================== the stairs
+    const bg = stage(w, "stairs", { v: "plain", her: [-0.08, 0.6, -0.6] });
+    const camera = shotCam("stairs", f, KEYS_ST, {
+      mood: [[INSIDE, "calm"]],
+      walk: [[INSIDE, 0.8], [INSIDE + 12, 0.2], [SIGNED, 0], [SIGNED + 8, 0.5], [SAT - 10, 0.5], [SAT, 0], [COME, 0], [COME + 8, 0.4], [THERE - 8, 0.4], [THERE, 0]],
+      amp: 0.5,
+    });
+    w.setCamera(camera);
+    fx.white = smooth((f - WHITE) / (S.to - WHITE));                                                     // the door at the top: its light takes the frame
+
+    // ------------------------------------------------------------------------------------------ her
+    const figName = f < OFF ? "herCoatShades" : f < POCKET ? "herShadesRight" : "herCoatNJ";
+    const hipY = w.actor(who(figName)).dim.hipY;
+    const st: Partial<RigState> = { blink: lid(t, 0), gaze: 0, expr: herFace(f) };
+    /** how far she is up from the step (0 = sitting, 1 = standing on the second step) */
+    const up = f < SITS ? 1 : f < STAND ? 1 - smooth((f - SITS - 4) / 12) : smooth((f - STAND) / (STOOD - STAND));
+    let p: THREE.Vector3, fc: number, sat = false;
+    if (f < CLIMB) { p = SHEET.clone(); fc = F_SHEET; st.pose = { kind: "hold", t } as RigPose; st.gaze = -1; st.lookDown = 4; }
+    else if (f < SITS) {
+      const leg = walkAlong([SHEET, FOOT, STEP1], 1.0, (f - CLIMB) / FPS, { startFacing: F_SHEET });
+      p = leg.at; p.y = stairY(p.z); fc = leg.facing; st.pose = leg.pose;
+    } else if (f < GOUP) {
+      fc = f < STAND ? lerpA(Math.PI, F_SIT, smooth((f - SITS) / 8)) : F_SIT;
+      p = STEP1.clone();
+      if (up > 0.999) st.pose = { kind: "hold", t } as RigPose;
+      else {
+        sat = true;
+        st.seat = { top: STR(-0.08, SEAT_Z + 0.18 * up, mix(SEAT_Y, lvl(1) + hipY - 0.028, up)), floor: lvl(1) };
+        st.pose = { kind: "hold", t } as RigPose;
+      }
+    } else {
+      const leg = walkAlong([STEP1, TOPSTEP, DOORWAY], 1.1, (f - GOUP - 6) / FPS, { startFacing: Math.PI });
+      p = leg.at; p.y = stairY(p.z); fc = f < GOUP + 6 ? lerpA(F_SIT, Math.PI, smooth((f - GOUP) / 6)) : leg.facing; st.pose = leg.pose;
+    }
+    st.at = p; st.facing = fc;
+    /** the feet point of a standing figure whose head is where hers is (hands are placed from it, sitting or not) */
+    const pe = sat ? V(st.seat!.top.x, (st.seat!.top.y as number) + 0.57 - 1.04, st.seat!.top.z - 0.03) : p;
+    const lapR = rel(pe, fc, -0.1, 0.67, 0.18), eyesR = rel(pe, fc, -0.215, 0.99, 0.13), pocket = rel(pe, fc, -0.17, 0.52, 0.06), mouthR = rel(pe, fc, -0.03, 0.9, 0.22);
+    let right: THREE.Vector3 | null = null, left: THREE.Vector3 | null = null;
+    // the pencil: an unsteady hand on the sheet; then it lets go
+    if (f < CLIMB + 6) left = pen(Math.min(f, SIGNED)).lerp(hang(p, fc, 1), smooth((f - SIGNED) / 7));              // (the sheet is at her left: the hand that reaches it)
+    // the glasses: off, for the last time; into her pocket
+    if (f >= OFF - 8 && f < POCKET + 8) {
+      const a = smooth((f - (OFF - 8)) / 7), b = smooth((f - OFF - 2) / 10), c = smooth((f - POCKET) / 8);
+      right = lapR.clone().lerp(eyesR, a).lerp(pocket, b).lerp(lapR, c);
+    }
+    // it won't come: her knuckles against her mouth; they come down as her head comes up
+    const kn = ky(f, [[KNUCK, 0], [KNUCK + 8, 1], [LIFT, 1], [LIFT + 18, 0]]);
+    if (kn > 0.01) { right = lapR.clone().lerp(mouthR, smooth(kn)); st.armFront = [kn > 0.3, undefined]; }
+    // standing: she wipes her palms on her coat, twice
+    if (f >= WIPE && f < c13 + 4 && up > 0.999) {
+      const k = Math.min(smooth((f - WIPE) / 5), 1 - smooth((f - c13 + 4) / 8)), rub = 0.05 * Math.sin((f - WIPE) * 0.5);
+      right = hang(p, fc, 0).lerp(rel(p, fc, -0.14, 0.52 + rub, 0.1), k); left = hang(p, fc, 1).lerp(rel(p, fc, 0.14, 0.52 - rub, 0.1), k);
+    }
+    if (right || left) st.hands = [right, left];
+
+    // her eyes and her head
+    st.lookDown =
+      f < SAT ? 0
+        : f < c02 - 6 ? 12 * smooth((f - SAT) / 10)                                                     // sitting: her eyes low
+        : f < KNUCK ? 12 * (1 - smooth((f - (c02 - 6)) / 8))                                             // she tries the line, to the air
+        : f < LIFT ? 16 * smooth((f - KNUCK) / 8)                                                        // it won't come
+        : f < c05 + 30 ? 16 * (1 - smooth((f - LIFT) / 22))                                              // "Gimme a whiskey.": her head comes up, slowly
+        : f < UPLOOK ? 7 * ky(f, [[c05 + 30, 0], [c05 + 40, 1], [c06 - 8, 1], [c06 + 2, 0]])             // (she did not know she was saying it out loud)
+        : f < DOWNLOOK + 10 ? 0                                                                          // (the noise upstairs: her eyes and her head go to it, below)
+        : f < HANDS ? 10 * smooth((f - love) / 10)                                                       // "…they all love you.": her eyes drop
+        : f < STAND ? ky(f, [[HANDS, 10], [HANDS + 10, 22], [norma - 12, 22], [norma, 0], [c12 - 4, 0], [norma2 + 6, 0], [e12 + 4, 14]])   // her hands; up to us on "Norma Jeane"; down again at the end
+        : f < GOUP ? 14 * (1 - smooth((f - STAND) / 10)) + 12 * Math.min(smooth((f - (here - 8)) / 6), 1 - smooth((f - (here + 12)) / 8))   // "she stays down here": a look at the step
+        : 0;
+    st.head = heads(
+      accent("jolt", f, c02, { amp: 0.5 }), accent("jolt", f, stuck, { amp: 0.7 }), accent("jolt", f, stuck + 7, { amp: 0.8 }),
+      accent("lean", f, c06 + 4, { dur: 1.4, dir: 1 }), accent("nod", f, listened, { amp: 0.7 }),
+      accent("lean", f, c10 + 6, { dur: 1.6, dir: -1 }), accent("nod", f, norma, { amp: 0.5 }), accent("nod", f, norma2, { amp: 0.5 }),
+      accent("nod", f, here, { amp: 0.6 }), accent("pop", f, iGo + 4), accent("jolt", f, UPLOOK - 3, { amp: 0.6 }),
+      { tilt: 7 * Math.min(smooth((f - UPLOOK + 2) / 6), 1 - smooth((f - DOWNLOOK) / 10)), dy: 0.08 * Math.min(smooth((f - UPLOOK + 2) / 6), 1 - smooth((f - DOWNLOOK) / 10)) },
+    );
+    if (f >= UPLOOK - 2 && f < DOWNLOOK + 4) st.gaze = 1;
+    if ((f >= e12 + 2 && f < e12 + 9) || (f >= KNUCK + 5 && f < LIFT - 2)) st.blink = 1;                 // a long blink, before she gets up; her eyes shut while it won't come                                                       // a long blink, before she gets up
+    Object.assign(st, talk("mm", f, 0));
+    put(w, figName, st);
+
+    w.update();
+    return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "C stairs" };
+  },
+};

@@ -126,8 +126,8 @@ const KEYS: ShotKey[] = [
   { f: WAVE, pos: CLOSE, at: herHead, sx: 735, sy: 800, fov: 46 },
   // the wave: pushed back and aside, the pack between us and her (her gold head through a gap in it)
   { f: WAVE + 16, pos: [1.1, 1.3, 4.3], at: herHead, sx: 580, sy: 800, fov: 50 },
-  { f: a09 + 30, pos: [0.5, 1.62, 4.3], at: [2.25, 1.0, 2.3], sx: 560, sy: 900, fov: 50 },
-  { f: LOST + 8, pos: [0.0, 1.62, 3.8], at: [2.25, 1.0, 2.3], sx: 600, sy: 900, fov: 50 },
+  { f: a09 + 30, pos: [0.5, 1.9, 4.3], at: [2.25, 1.0, 2.3], sx: 560, sy: 900, fov: 50 },      // (held up at arm's length, over the hats)
+  { f: LOST + 8, pos: [0.0, 1.9, 3.8], at: [2.25, 1.0, 2.3], sx: 600, sy: 900, fov: 50 },
   // we look for her: along the pack, the wrong way up the street, and back to the pack's far edge
   { f: e09 + 6, pos: ASIDE, at: [2.5, 1.1, 2.8], sx: 540, sy: 840, fov: 50 },
   { f: e09 + 20, pos: ASIDE, at: [-2.4, 1.0, 0.4], sx: 540, sy: 860, fov: 50 },
