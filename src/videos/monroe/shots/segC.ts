@@ -54,7 +54,7 @@ const stairY = (z: number) => { if (z >= 0) return 0; const q = -z / 0.25, i = M
 const WALK_CH = [CH(0.45, 0.9), CH(0.1, -0.3), CH(0.0, -1.75)];
 /** the stairs: at the sheet on the left wall; the foot of the flight; the second step, where her feet stay while she
  *  sits on the third */
-const SHEET = STR(-0.28, 0.42), F_SHEET = -0.8, FOOT = STR(-0.08, 0.1), STEP1 = STR(-0.08, -0.42, lvl(1)), F_SIT = 0.1;
+const SHEET = STR(-0.18, 0.42), F_SHEET = -0.8, FOOT = STR(-0.08, 0.1), STEP1 = STR(-0.08, -0.42, lvl(1)), F_SIT = 0.1;
 const SEAT_Y = 0.62, SEAT_Z = -0.6, TOPSTEP = STR(-0.02, -3.12), DOORWAY = STR(0.12, -3.85);
 /** the step she sits on, for the rig (its top under her hips), and for her coat (garb.ts setSeat: its top, and its front
  *  edge, the riser at z -0.5): the coat lies over her lap and hangs from her knees, instead of standing in the step

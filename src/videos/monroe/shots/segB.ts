@@ -172,7 +172,7 @@ export const SEG: Segment = {
     // ------------------------------------------------------------------------------------------ the car's people
     // (the set's own staging: the bench of commuters, the man at the other strap; nobody looks at her)
     (setDef("train").others ?? []).forEach((F, i) => {
-      if (F.who === "tabloidMan" || F.who === "pedW2") return;      // (the woman seated behind her: her head sat right against the lead's in every frame)
+      if (F.who === "tabloidMan" || F.who === "pedW2" || F.who === "pedD") return;      // (the woman seated behind her: her head sat right against the lead's in every frame; the man standing at the far strap: he stood inside the bench, his head in his neighbour's)
       const id = 10 + i, seatd = F.seat !== undefined;
       const q = TR(F.at[0], F.at[2]).add(V(seatd ? 0 : sway(f, id), 0, seatd ? 0.4 * lurch(f) : lurch(f)));
       fig(w, "train", f, F, id, { at: q, head: heads(accent("jolt", f, DOORS + (i % 3)), accent("jolt", f, BRAKE + 1 + (i % 3)), { tilt: 1.6 * Math.sin(f * 0.173 + id * 1.3) }) }, `o${i}`);
