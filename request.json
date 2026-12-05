@@ -1,5 +1,5 @@
 {
- "id": "monroe-voice-04",
+ "id": "monroe-voice-05",
  "own_branch": true,
  "model_prefs": [
   "eleven_v4"
@@ -8,7 +8,26 @@
  "items": [
   {
    "type": "dialogue",
-   "name": "A01",
+   "name": "B01",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[dry, annoyed] A smoke screen like that, and I still can't lose you.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B02",
    "lang": "zh",
    "model": "eleven_v4",
    "seed": 1956,
@@ -17,7 +36,7 @@
    },
    "lines": [
     {
-     "text": "[hushed, excited] 前面那个，是玛丽莲·梦露。",
+     "text": "[curious] 你包成这样，是去见谁？",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -28,7 +47,7 @@
   },
   {
    "type": "dialogue",
-   "name": "A02",
+   "name": "B04",
    "lang": "zh",
    "model": "eleven_v4",
    "seed": 1956,
@@ -37,7 +56,7 @@
    },
    "lines": [
     {
-     "text": "[hushed] 跟了三条街。没有一个人认出她。",
+     "text": "[eager] 谁？",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -48,7 +67,7 @@
   },
   {
    "type": "dialogue",
-   "name": "A03",
+   "name": "B05",
    "lang": "en",
    "model": "eleven_v4",
    "seed": 1956,
@@ -57,27 +76,7 @@
    },
    "lines": [
     {
-     "text": "[annoyed] Watch it, lady!",
-     "voice": {
-      "owner": "b6bc467bfcec8f05df281cfdeb1012c213f18f92ed16ae623b26a3168133ffff",
-      "voice_id": "v54DUrx2qPTkyzeYbsyW",
-      "name": "Uncle Dan"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "A04",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry, wary] Three blocks. You with the papers?",
+     "text": "[deadpan] Eugene O'Neill.",
      "voice": {
       "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
       "name": "Lead D 1950s LA (film)"
@@ -87,7 +86,27 @@
   },
   {
    "type": "dialogue",
-   "name": "A06",
+   "name": "B06",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[hesitant, surprised] ……写《安娜·克里斯蒂》那个？",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B07",
    "lang": "en",
    "model": "eleven_v4",
    "seed": 1956,
@@ -96,7 +115,7 @@
    },
    "lines": [
     {
-     "text": "[sly] Do you want to see her?",
+     "text": "[surprised, amused] A newshound who goes to the theatre?",
      "voice": {
       "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
       "name": "Lead D 1950s LA (film)"
@@ -106,8 +125,8 @@
   },
   {
    "type": "dialogue",
-   "name": "A07",
-   "lang": "en",
+   "name": "B08",
+   "lang": "zh",
    "model": "eleven_v4",
    "seed": 1956,
    "settings": {
@@ -115,18 +134,18 @@
    },
    "lines": [
     {
-     "text": "[screaming, thrilled] It's Marilyn!!",
+     "text": "狗仔不看。我看。",
      "voice": {
-      "owner": "624f7274a0168e70b3b8d8da6b5c3892c9922ad186cb78f8d002a9abac6a2de4",
-      "voice_id": "bshPAWYM9E3kueiqa6gJ",
-      "name": "Kate"
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "A09",
+   "name": "B09",
    "lang": "en",
    "model": "eleven_v4",
    "seed": 1956,
@@ -135,7 +154,608 @@
    },
    "lines": [
     {
-     "text": "[shouting] Marilyn! Who you seeing in New York? Who's the fella?!",
+     "text": "[chuckling] Get a load of this. The dumb blonde wants to do Dostoevsky. [laughs] Betcha she can't even spell it.",
+     "voice": {
+      "owner": "44782d60ac8f235131ea1db780b2e7431599ab1ae039519e79cc18b03e4a2a2d",
+      "voice_id": "ICwKbPHDHAM3eal5tHEZ",
+      "name": "Tony"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B10",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[resigned] …Yeah. That is pretty funny.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B11",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[indignant, under her breath] 你怎么不变成她？吓死他。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B12",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[matter-of-fact] It isn't me he's laughing at. It's her.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B13",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "有区别吗？",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "B14",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[thoughtful] I'll know today.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C01",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[nervous] I can't remember a single line.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C03",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[slowly, carefully] Gimme a whiskey.",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C04",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[astonished] …How did you know that?",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C05",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[gently] 你在地铁上念了一路。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C06",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[plain] Ten years they've been taking my picture.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C07",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[hurt, plain] Not one of them ever listened to a word I said.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C08",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[urging] 那就变成她。三秒钟，他们全爱你。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C09",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[flat] I know.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C11",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[plain] Now the whole world wants her.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C12",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[plain, hurt] And still, nobody wants Norma Jeane.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C13",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[resolved] So today she stays down here. I go up.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E01",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[upset, shaky] I was awful.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E02",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "第一个字，你卡住了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E03",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[deflated] …I knew it.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E04",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[warmly] 后面那几分钟，满屋子没人敢喘气。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E05",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[wry] Some newshound you are. Your flashbulb never went off once.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E06",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[brisk] Come on. I'll give you her. That's a front page.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E07",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "不用。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E08",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[surprised] No?",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E09",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "今天的，我拍到了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E10",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[plain] She wasn't here today.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E11",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "所以才拍。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E12",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[laughs] Well. That'll never sell.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E13",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[shouting] There she is! Marilyn!",
+     "voice": {
+      "owner": "84d1607c42b79e113f66b441704fa20f65fdb4026ba04013c22f870a84501173",
+      "voice_id": "43fEWpykcgwywpuOvweS",
+      "name": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E14",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[calm, sure] Now watch. This time, I'm going because I want to.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E15",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[shouting] Marilyn! Who's the man?!",
      "voice": {
       "owner": "f3c8113acaafaefbc510e32c84f058a8921910f3cbaa0b281eff59add09959db",
       "voice_id": "wtRaeIodKZ4hg8GU7Q1Z",
@@ -146,7 +766,7 @@
   },
   {
    "type": "dialogue",
-   "name": "A10",
+   "name": "E17",
    "lang": "en",
    "model": "eleven_v4",
    "seed": 1956,
@@ -155,18 +775,38 @@
    },
    "lines": [
     {
-     "text": "[annoyed, pushing past] Outta the way, lady!",
+     "text": "[shouting, confused] Who? What studio's he with?!",
      "voice": {
-      "owner": "2d26f9cbe652aca75011093bf3c9956b70ca64ae060a90970db7b096603ff3f1",
-      "voice_id": "6u6bed4NTCOSBD9afwc7",
-      "name": "Dyada"
+      "owner": "84d1607c42b79e113f66b441704fa20f65fdb4026ba04013c22f870a84501173",
+      "voice_id": "43fEWpykcgwywpuOvweS",
+      "name": "Scott"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "A11",
+   "name": "E19",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[confused, muttering] O… apostrophe… how d'you spell that?",
+     "voice": {
+      "owner": "5f9881584d5aaa834c4fe242466342a0d1c4cdf23e0eb90e7874e691b0ee9d22",
+      "voice_id": "QCOsaFukRxK1IUh7WVlM",
+      "name": "Andrew"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A01_r2",
    "lang": "zh",
    "model": "eleven_v4",
    "seed": 1956,
@@ -175,7 +815,7 @@
    },
    "lines": [
     {
-     "text": "[stunned] ……她拿自己当烟雾弹。",
+     "text": "[quietly, thrilled] 前面那个，是玛丽莲·梦露。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -186,7 +826,7 @@
   },
   {
    "type": "dialogue",
-   "name": "D01",
+   "name": "A02_r2",
    "lang": "zh",
    "model": "eleven_v4",
    "seed": 1956,
@@ -195,11 +835,150 @@
    },
    "lines": [
     {
-     "text": "[hushed] 这间屋子有个规矩：从来不鼓掌。",
+     "text": "[quietly] 跟了三条街。没有一个人认出她。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
       "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A11_r2",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[amazed, quietly] ……她拿自己当烟雾弹。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D01_r2",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[quietly] 这间屋子有个规矩：从来不鼓掌。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A01_r3",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "前面那个，是玛丽莲·梦露。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A02_r3",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[low voice, amused] 跟了三条街。没有一个人认出她。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A11_r3",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[impressed] ……她拿自己当烟雾弹。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D01_r3",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[whispers] 这间屋子有个规矩：从来不鼓掌。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "X_murmur",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[muttering under her breath, rehearsing] Gimme a whiskey. Ginger ale on the side. And don't be stingy, baby.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
      }
     }
    ]
