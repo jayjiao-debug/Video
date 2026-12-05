@@ -1,0 +1,16 @@
+{
+ "note": "采访玛丽莲·梦露的一天 cast (ElevenLabs, eleven_v4). Her voice is a DESIGNED voice (described in words, never cloned from anyone's recordings): the owner picked D out of four on 5 Dec 2026. The reporter keeps the series voice Lin, who also says her two English lines. The New Yorkers are public library voices, chosen from their descriptions on 5 Dec 2026.",
+ "cast": {
+  "ji": {"name": "Lin", "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a", "voice_id": "I23uc91tu5zY2PA1tKEN"},
+  "je": {"name": "Lin", "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a", "voice_id": "I23uc91tu5zY2PA1tKEN"},
+  "mm": {"name": "Lead D 1950s LA (film)", "voice_id": "4eqe9MMnOZ2rpFS2Sooy"},
+  "pa": {"name": "Uncle Dan", "owner": "b6bc467bfcec8f05df281cfdeb1012c213f18f92ed16ae623b26a3168133ffff", "voice_id": "v54DUrx2qPTkyzeYbsyW"},
+  "pb": {"name": "Kate", "owner": "624f7274a0168e70b3b8d8da6b5c3892c9922ad186cb78f8d002a9abac6a2de4", "voice_id": "bshPAWYM9E3kueiqa6gJ"},
+  "p1": {"name": "Scott", "owner": "84d1607c42b79e113f66b441704fa20f65fdb4026ba04013c22f870a84501173", "voice_id": "43fEWpykcgwywpuOvweS"},
+  "p2": {"name": "Joe Vector", "owner": "f3c8113acaafaefbc510e32c84f058a8921910f3cbaa0b281eff59add09959db", "voice_id": "wtRaeIodKZ4hg8GU7Q1Z"},
+  "p3": {"name": "Andrew", "owner": "5f9881584d5aaa834c4fe242466342a0d1c4cdf23e0eb90e7874e691b0ee9d22", "voice_id": "QCOsaFukRxK1IUh7WVlM"},
+  "fa": {"name": "Dyada", "owner": "2d26f9cbe652aca75011093bf3c9956b70ca64ae060a90970db7b096603ff3f1", "voice_id": "6u6bed4NTCOSBD9afwc7"},
+  "tm": {"name": "Tony", "owner": "44782d60ac8f235131ea1db780b2e7431599ab1ae039519e79cc18b03e4a2a2d", "voice_id": "ICwKbPHDHAM3eal5tHEZ"},
+  "mo": {"name": "Heather Rey", "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935", "voice_id": "MnUw1cSnpiLoLhpd3Hqp"}
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "film": "monroe",
+ "composition": "MonroeFilm",
+ "dir": "src/videos/monroe",
+ "story": "story.ts",
+ "hooks": "kit.world.ts",
+ "entries": {
+  "overlay": "Film.tsx",
+  "segFile": "shots/seg{SEG}"
+ },
+ "tsc": [
+  "world.ts",
+  "story.ts",
+  "cam.ts",
+  "people.ts",
+  "places.ts",
+  "props.ts",
+  "sets/index.ts",
+  "hud.tsx",
+  "Film.tsx",
+  "kit.world.ts",
+  "shots/common.ts",
+  "shots/blockout.ts",
+  "shots/segA.ts",
+  "shots/segB.ts",
+  "shots/segC.ts",
+  "shots/segD.ts",
+  "shots/segE.ts"
+ ],
+ "domOnly": [
+  "hud/"
+ ],
+ "langs": [
+  "zh"
+ ],
+ "work": "/home/user/monroe_work"
+}

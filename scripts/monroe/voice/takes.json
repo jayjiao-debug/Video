@@ -1,0 +1,19 @@
+{
+ "_note": "采访玛丽莲·梦露的一天, the short cut v10: which take plays each line. A run is a branch of the voice farm (jayjiao-debug/video, public): its report.json holds the service's character times, <file>.mp3 the take. post 'stage' = her stage voice in the room (prep_lines.py STAGE: a tone and a half lower, a twentieth slower). build = cut from another take (prep_lines.py BUILD): TTS cannot stutter, so both stutters are the first sounds of her own 'Gimme'.",
+ "runs": {"02": "vo-monroe-voice-02", "04": "vo-monroe-voice-04", "05": "vo-monroe-voice-05", "06": "vo-monroe-voice-06"},
+ "lines": {
+  "A01": ["04", "A01"], "A02": ["04", "A02"], "A03": ["04", "A03"], "A04": ["04", "A04"], "A05": ["02", "n2"], "A06": ["04", "A06"],
+  "A07": ["04", "A07"], "A08": ["02", "m1"], "A09": ["04", "A09"], "A10": ["04", "A10"], "A11": ["05", "A11_r2"],
+  "B01": ["05", "B01"], "B02": ["06", "B02_s57"], "B03": ["02", "n5"], "B04": ["05", "B04"], "B05": ["05", "B05"], "B06": ["05", "B06"],
+  "B07": ["06", "B07_d2"], "B08": ["05", "B08"], "B09": ["05", "B09"], "B10": ["05", "B10"], "B11": ["05", "B11"], "B12": ["06", "B12_d2"],
+  "B13": ["05", "B13"], "B14": ["05", "B14"],
+  "C01": ["05", "C01"], "C02": ["02", "s1", {"build": "stutter3"}], "C03": ["05", "C03"], "C04": ["06", "C04_d2"], "C05": ["06", "C05_s57"],
+  "C06": ["05", "C06"], "C07": ["05", "C07"], "C08": ["05", "C08"], "C09": ["05", "C09"], "C10": ["02", "n4"], "C11": ["05", "C11"],
+  "C12": ["06", "C12_s57"], "C13": ["05", "C13"],
+  "D01": ["05", "D01_r2"], "D02": ["02", "s1", {"build": "stutter1", "post": "stage"}], "D03": ["02", "s1", {"post": "stage"}], "D04": ["02", "s3", {"post": "stage"}],
+  "E01": ["06", "E01_d2"], "E02": ["05", "E02"], "E03": ["05", "E03"], "E04": ["05", "E04"], "E05": ["05", "E05"], "E06": ["06", "E06_d2"],
+  "E07": ["05", "E07"], "E08": ["05", "E08"], "E09": ["06", "E09_d2"], "E10": ["05", "E10"], "E11": ["05", "E11"], "E12": ["05", "E12"],
+  "E13": ["05", "E13"], "E14": ["05", "E14"], "E15": ["05", "E15"], "E16": ["02", "m3"], "E17": ["05", "E17"], "E18": ["02", "m4"], "E19": ["05", "E19"]
+ },
+ "extra": {"murmur": ["05", "X_murmur"]}
+}
