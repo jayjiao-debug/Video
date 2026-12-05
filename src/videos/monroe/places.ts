@@ -8,7 +8,8 @@
 //   - set params, per frame:  v = the variant;  gold 0..1 = how much of the "Marilyn" light is on (a variant with a
 //     glam source: the day key and sky come down to the still's levels and the gold spot comes up);  tx / ty / tz =
 //     where she stands (LOCAL, her feet): the gold spot and the figures' key follow her;  flashes = the set's own
-//     painted flash cards (off: the film pops its own);
+//     painted flash cards (off: the film pops its own);  marquee = how many characters of the theatre's title are lit
+//     (the gold street: dark covers, cut from the set's own unlit board, hide the rest);
 //   - the figures' light follows the params (cast());
 //   - positions in a SetDef are LOCAL to the place; the world adds ISLAND[place] on x (at() below).
 // The shots place every figure themselves; a SetDef's own `her` / `others` / `cam` are the approved still's staging and
@@ -22,6 +23,8 @@ import type { CastLight } from "../group/kit/cast";
 import { LAB_CAST_LIGHT } from "../group/sets/lab";
 import { SETS } from "./sets";
 import { makeK, FILL_DAY, type SetDef, type State, type V3 } from "./sets/kit";
+import { marquee as marqueeBoard } from "./sets/props";
+import { NOINK } from "../../kit/fx/ink";
 
 export type Place = "street" | "train" | "church" | "stairs" | "room";
 export const PLACES: Place[] = ["street", "train", "church", "stairs", "room"];
@@ -52,8 +55,10 @@ type Built = {
   key: THREE.DirectionalLight; hemi: THREE.HemisphereLight; spot?: THREE.SpotLight; pool?: THREE.PointLight;
   /** the set's own painted flash cards (additive) */
   flashes: THREE.Object3D[];
+  /** the gold street: one dark cover per character of the marquee's title (left to right) */
+  covers: THREE.Object3D[];
 };
-type Live = { place: Place; cur: Built | null; built: Map<string, Built>; gold: number; t: [number, number, number]; flashes: boolean };
+type Live = { place: Place; cur: Built | null; built: Map<string, Built>; gold: number; t: [number, number, number]; flashes: boolean; marquee: number };
 const LIVE = {} as Record<Place, Live>;
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -90,10 +95,37 @@ const lightsOf = (g: THREE.Group, S: SetDef, mm: boolean) => {
   return { key: L.key, hemi: L.hemi, spot, pool };
 };
 
+/** THE MARQUEE'S TITLE (sets/v8_places.ts p1Street: the board is 4.0 x 0.68 m, its card 0.042 in front) */
+export const MARQUEE = { text: "采访玛丽莲·梦露的一天", w: 4.0, h: 0.68, /** the board's middle, LOCAL to the street */ at: [1.4, 3.75, -2.75] as V3 };
+/** the gold street's lit title board, covered character by character: the covers are slices of the set's own UNLIT
+ *  board (built once into a throwaway group with the set's own marquee()), laid 4 mm in front of the lit card */
+const marqueeCovers = (K: Kit, group: THREE.Group): THREE.Object3D[] => {
+  let lit: THREE.Mesh | null = null;
+  group.traverse((o) => {
+    const me = o as THREE.Mesh, g = me.geometry as THREE.PlaneGeometry | undefined;
+    if (g && g.type === "PlaneGeometry" && Math.abs(g.parameters.width - MARQUEE.w) < 1e-3 && Math.abs(g.parameters.height - MARQUEE.h) < 1e-3) lit = me;
+  });
+  if (!lit) throw new Error("places: the street's marquee card was not found (sets/v8_places.ts changed?)");
+  const tmp = new THREE.Group();
+  marqueeBoard(makeK(K.M, "nj", "hero", tmp), MARQUEE.text, false, MARQUEE.w, MARQUEE.h);
+  let dark: THREE.Texture | null = null;
+  tmp.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined; if (m && m.isMeshBasicMaterial && m.map) dark = m.map; });
+  if (!dark) throw new Error("places: the unlit marquee board has no painted card");
+  const n = [...MARQUEE.text].length, cw = MARQUEE.w / n, card = lit as THREE.Mesh, covers: THREE.Object3D[] = [];
+  for (let i = 0; i < n; i++) {
+    const t = (dark as THREE.Texture).clone(); t.repeat.set(1 / n, 1); t.offset.set(i / n, 0); t.needsUpdate = true;
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(cw, MARQUEE.h), new THREE.MeshBasicMaterial({ map: t }));
+    c.position.set(card.position.x - MARQUEE.w / 2 + (i + 0.5) * cw, card.position.y, card.position.z + 0.004);
+    c.layers.set(NOINK); c.name = `marquee.cover${i}`;
+    card.parent!.add(c); covers.push(c);
+  }
+  return covers;
+};
+
 const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
   const root = new THREE.Group(); root.name = place; root.position.x = ISLAND[place];
   const first = VARIANTS[place][0];
-  const live: Live = (LIVE[place] = { place, cur: null, built: new Map(), gold: 1, t: [0, 0, 0], flashes: false });
+  const live: Live = (LIVE[place] = { place, cur: null, built: new Map(), gold: 1, t: [0, 0, 0], flashes: false, marquee: 99 });
   let want = first.key;
   const ensure = (key: string): Built => {
     let B = live.built.get(key);
@@ -106,7 +138,8 @@ const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
     const mm = V.state === "mm" && !!S.glam;
     const flashes: THREE.Object3D[] = [];
     group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined; if (m && m.isMeshBasicMaterial && m.blending === THREE.AdditiveBlending) flashes.push(o); });
-    B = { V, S, group, mm, ...lightsOf(group, S, mm), flashes };
+    const covers = place === "street" && mm ? marqueeCovers(K, group) : [];
+    B = { V, S, group, mm, ...lightsOf(group, S, mm), flashes, covers };
     live.built.set(key, B);
     console.log(`[monroe] place ${place}.${key} built in ${Math.round((typeof performance !== "undefined" ? performance.now() : 0) - t0)} ms`);
     return B;
@@ -124,6 +157,7 @@ const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
       B.pool.position.set(live.t[0], live.t[1] + 1.6, live.t[2] + 0.6);
     }
     for (const o of B.flashes) o.visible = live.flashes;
+    B.covers.forEach((c, i) => { c.visible = i >= Math.floor(live.marquee); });
   };
   /** the variant that is wanted shows (built now if it never was) */
   const show = () => {
@@ -142,6 +176,7 @@ const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
       else if (name === "ty") live.t[1] = Number(v);
       else if (name === "tz") live.t[2] = Number(v);
       else if (name === "flashes") live.flashes = !!v;
+      else if (name === "marquee") live.marquee = Number(v);
       apply();
     },
     // (the World asks for the figures' light of the place that shows: the moment a place is first really needed)
@@ -156,7 +191,7 @@ const lookOf = (place: Place): PlaceLook => ({
   bloom: 0.3,
 });
 /** every place has the same params (a place without a gold state ignores gold and the target) */
-const PARAMS = (place: Place): Record<string, ParamValue> => ({ v: VARIANTS[place][0].key, gold: 1, tx: 0, ty: 0, tz: 0, flashes: false });
+const PARAMS = (place: Place): Record<string, ParamValue> => ({ v: VARIANTS[place][0].key, gold: 1, tx: 0, ty: 0, tz: 0, flashes: false, marquee: 99 });
 const DEF = Object.fromEntries(PLACES.map((p) => [p, { look: lookOf(p), params: PARAMS(p), build: buildPlace(p) } as PlaceDef])) as Record<Place, PlaceDef>;
 
 export const buildSets = (gl: THREE.WebGLRenderer) => makeSets(gl, PLACES, DEF, { name: "monroe", baked: BAKED });

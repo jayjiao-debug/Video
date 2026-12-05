@@ -182,7 +182,7 @@ FILM = {
         "D": {"time": "楼上", "en": "Upstairs", "place": "room"},
         "E": {"time": "入夜", "en": "Nightfall", "place": "church"},
     },
-    "gap": 0.12, "lead": 0.12,
+    "gap": 0.12, "lead": 0.034,
     "engine": {
         "spoken": {"ji": "zh", "je": "en", "mm": "en", "pa": "en", "pb": "en", "p1": "en", "p2": "en", "p3": "en", "fa": "en", "tm": "en"},
         "places": ["street", "train", "church", "stairs", "room"],

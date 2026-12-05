@@ -8,6 +8,7 @@ import { FPS, QUOTES, type Place } from "../story";
 import { EYE, FOV } from "../cam";
 import { at, placeBg, ISLAND } from "../places";
 import { PEOPLE, FACES, type Person } from "../people";
+import { OWN } from "../cast";
 import type { World } from "../world";
 import type { Fig } from "../sets/kit";
 
@@ -16,7 +17,7 @@ export const { V, v3, yawTo, wrapA, lerpA, speak, accent, heads, ky, kv, path, r
 export { at };
 
 /** a person of the cast by name */
-export const who = (name: string): Person => { const p = (PEOPLE as Record<string, Person>)[name]; if (!p) throw new Error(`nobody called ${name}`); return p; };
+export const who = (name: string): Person => { const p = (PEOPLE as Record<string, Person>)[name] ?? OWN[name]; if (!p) throw new Error(`nobody called ${name}`); return p; };
 /** a face by name (people.ts FACES) or a rig expression */
 export const face = (name: string): RigState["expr"] => (name in FACES ? FACES[name] : (name as Expr)) as RigState["expr"];
 
@@ -48,3 +49,47 @@ export const fig = (w: World, place: Place, f: number, F: Fig, id: number, extra
   r.set({ ...st, ...extra });
   return r;
 };
+
+// ---------------------------------------------------------------------------------------------------- beats and tools
+import { line, type Speaker } from "../story";
+import { cap, capWord } from "../captions";
+import { lensCam, handheld } from "../cam";
+import type { LensKey, HandO } from "../../../kit/day/cam";
+import type { Rig } from "../../group/kit/rig3d";
+
+/** the frame a word of a line starts on (a Han character of a Chinese line, an English word of hers) */
+export const wordAt = (id: string, word: string) => capWord(id, word).from;
+/** the first frame of a line's first word, of its screen i, and the last frame of its speech */
+export const startOf = (id: string) => cap(id, 0).from;
+export const screenOf = (id: string, i: number) => cap(id, i).from;
+export const endOf = (id: string) => line(id).to;
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
+export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+/** 0..1 up over n frames from `on`, down over m frames to `off` */
+export const win = (f: number, on: number, off: number, n = 8, m = n) => Math.min(smooth((f - on) / n), 1 - smooth((f - (off - m)) / m));
+/** an impulse at `on` that dies over n frames (1 on the first frame) */
+export const hit = (f: number, on: number, n = 10) => (f < on || f >= on + n ? 0 : Math.pow(1 - (f - on) / n, 2));
+/** a speaker's lip sync on this frame (nothing outside their lines) */
+export const talk = (sp: Speaker, f: number, id: number, stress?: number[]) => { const q = saying(sp, f); return q ? speak(q, f, id, stress) : {}; };
+/** a deterministic 0..1 from two integers */
+export const hash01 = (i: number, k = 0) => { const s = Math.sin(i * 12.9898 + k * 78.233 + 0.37) * 43758.5453; return s - Math.floor(s); };
+
+/** ONE FIGURE this frame: a person of the cast (people.ts key) with a state; `key` tells two of the same person apart */
+export const put = (w: World, name: string, st: Partial<RigState>, key = ""): Rig => { const r = w.actor(who(name), key); r.set({ visible: true, ...st }); return r; };
+/** step keys of faces by name */
+export const faceAt = (f: number, keys: [number, string][]): RigState["expr"] => { let e = keys[0][1]; for (const [k, x] of keys) if (f >= k) e = x; return face(e); };
+
+// ---- A SHOT'S CAMERA BY WHAT IS WHERE ON THE FRAME (cam.ts lensCam): each key says where the lens is (LOCAL to the
+// place) and which world point sits on which px of the 1080 x 1920 frame; her hand's breathing goes on top.
+export type ShotKey = { f: number; pos: readonly number[] | ((f: number) => readonly number[]); at: readonly number[] | THREE.Vector3 | ((f: number) => THREE.Vector3 | readonly number[]); sx: number; sy: number; fov: number; roll?: number; ease?: (t: number) => number };
+export const lensKeys = (place: Place, keys: ShotKey[]): LensKey[] => {
+  const off = ISLAND[place];
+  const pt = (p: readonly number[] | THREE.Vector3, local: boolean): [number, number, number] => (p instanceof THREE.Vector3 ? [p.x, p.y, p.z] : [p[0] + (local ? off : 0), p[1], p[2]]);
+  return keys.map((k) => ({
+    f: k.f, sx: k.sx, sy: k.sy, fov: k.fov, roll: k.roll, ease: k.ease,
+    pos: typeof k.pos === "function" ? (g: number) => pt((k.pos as (f: number) => readonly number[])(g), true) : pt(k.pos, true),
+    at: typeof k.at === "function" ? (g: number) => pt((k.at as (f: number) => THREE.Vector3 | readonly number[])(g), true) : pt(k.at, true),
+  }));
+};
+export const shotCam = (place: Place, f: number, keys: ShotKey[], o: HandO = {}) => handheld(lensCam(f, lensKeys(place, keys)), f, o);

@@ -1,0 +1,28 @@
+{
+ "film": "monroe",
+ "title": "采访玛丽莲·梦露的一天",
+ "composition": "MonroeFilm",
+ "branch": "claude/monroe-film",
+ "render": {
+  "crf": 16,
+  "gl": "angle",
+  "concurrency": "50%"
+ },
+ "langs": {
+  "zh": {}
+ },
+ "gate": {
+  "accept": []
+ },
+ "sound": {
+  "build": "bash scripts/monroe/sound/build_sound.sh {WORK}/sound {MIX}",
+  "stems": "python3 scripts/kit/day/sound/build.py --film monroe --work {WORK}/sound --timing {WORK}/sound/voice/voice_timing.json --voice {WORK}/sound/voice/voice_48k_ride.wav --clips {WORK}/sound/clips --cues {WORK}/sound/cues.json --only {GROUP} --nosafety --out {STEM}",
+  "groups": [
+   "voice",
+   "music",
+   "amb",
+   "sfx"
+  ]
+ },
+ "_note": "Sound (5 Dec 2026): scripts/monroe/sound/build_sound.sh rebuilds the whole mix from the repo and the voice farm's branches: the 61 lines (takes.json; it stops if the rebuilt timing is out of step with voice/timing_ref.json), the ElevenLabs recordings of the sealed run in sound/el.json (opened with the Mac's own key ~/Claude/keys/yuelao_sound.pem, or $MONROE_SOUND_KEY), the dense sounds laid on the picture's own frames (beats.ts, make_stems.py), the cue sheet (make_cues.py), the voice ridden against the bed by clip gain (the music is never touched), then the kit's build.py. So far the cue sheet covers the opening (scene A); scenes B to E carry the voices only until their sound is recorded."
+}

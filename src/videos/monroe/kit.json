@@ -25,7 +25,10 @@
   "shots/segB.ts",
   "shots/segC.ts",
   "shots/segD.ts",
-  "shots/segE.ts"
+  "shots/segE.ts",
+  "look.ts",
+  "cast.ts",
+  "hud/skin.tsx"
  ],
  "domOnly": [
   "hud/"

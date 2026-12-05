@@ -17,9 +17,15 @@ export { PLACES };
 export const FPS = 30;
 export const W = 1080, H = 1920;
 export const { lensTan, lensFov } = makeLens(H);
-/** a shot's pose. gold 0..1 = how much of the "Marilyn" light is on this frame (the film's layers read it: the grain
- *  and the grey of the intro go, the glints come) */
-export type Pose = DayPose<{ gold?: number; grey?: number }>;
+/** what a shot says about the frame's finish, for the film's layers (hud/skin.tsx draws it; shots stay data only) */
+export type Fx = {
+  /** film grain 0..1 (the grey intro) */ grain?: number;
+  /** a white-out over the picture 0..1 (a flashbulb into the lens) */ white?: number;
+  /** star glints: px on the frame, size in px, strength 0..1 */ glints?: { x: number; y: number; s: number; k: number; rot?: number }[];
+  /** her head on the frame (the intro card stands clear of it and points at it) */ head?: { x: number; y: number; r: number };
+};
+/** a shot's pose: the day engine's, plus the frame's finish */
+export type Pose = DayPose<{ fx?: Fx }>;
 export type Segment = DaySegment<World, Pose>;
 
 /** minutes from 00:00 of each scene's first frame (the battery runs on it; no digits on screen: no source gives the hours) */
