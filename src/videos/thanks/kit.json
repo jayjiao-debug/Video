@@ -1,0 +1,7 @@
+{
+  "film": "thanks",
+  "composition": "ThanksFilm",
+  "dir": "src/videos/thanks",
+  "story": "story.ts",
+  "tsc": ["set.ts", "world.ts", "story.ts", "camtrack.ts", "Film.tsx"]
+}

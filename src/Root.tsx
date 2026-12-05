@@ -13,6 +13,7 @@ import { SuFilm, SU_FRAMES } from "./videos/su/Film";
 import { LibaiFilm, LIBAI_FRAMES } from "./videos/libai/Film";
 import { NewtonFilm, NEWTON_FRAMES } from "./videos/newton/Film";
 import { DayTemplateFilm, DAY_TEMPLATE_FRAMES } from "./videos/day_template/Film";
+import { ThanksFilm, THANKS_FRAMES } from "./videos/thanks/Film";
 import { RomeoFilm, ROMEO_FRAMES } from "./videos/romeo/Film";
 import { SihangFilm, SIHANG_FRAMES } from "./videos/sihang/Film";
 import { YuelaoFilm, YUELAO_FRAMES } from "./videos/yuelao/Film";
@@ -34,5 +35,6 @@ export const Root: React.FC = () => <>
   <Composition id="SihangFilm" component={SihangFilm} durationInFrames={SIHANG_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="YuelaoFilm" component={YuelaoFilm} durationInFrames={YUELAO_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MonroeFilm" component={MonroeFilm} durationInFrames={MONROE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ThanksFilm" component={ThanksFilm} durationInFrames={THANKS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DayTemplate" component={DayTemplateFilm} durationInFrames={DAY_TEMPLATE_FRAMES} fps={30} width={1080} height={1920} />
 </>;
