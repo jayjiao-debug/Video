@@ -1,283 +1,94 @@
 {
- "id": "monroe-voice-02",
+ "id": "monroe-voice-03",
  "own_branch": true,
- "model_prefs": [
-  "eleven_v4"
- ],
- "words": true,
  "items": [
   {
-   "type": "save_voice",
-   "name": "mmD",
-   "generated_voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-   "description": "An American actress of twenty-nine with a General American accent, the golden age of Hollywood. A breathy, velvety, feather-soft voice in a medium-high register, slow and musical, with careful over-enunciated diction and a smile in it. Witty, coy and warm, with a fragile sincerity underneath. In private her voice drops lower and plainer. Clean, close microphone. Perfect studio audio quality.",
-   "voice_name": "Lead D 1950s LA (film)"
+   "type": "voices",
+   "name": "m_newyork",
+   "lang": "en",
+   "gender": "male",
+   "search": "new york",
+   "n": 25
   },
   {
-   "type": "dialogue",
-   "name": "n1",
+   "type": "voices",
+   "name": "m_brooklyn",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "Three blocks. You with the papers?",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "male",
+   "search": "brooklyn",
+   "n": 15
   },
   {
-   "type": "dialogue",
-   "name": "n2",
+   "type": "voices",
+   "name": "m_gruff",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry] Don't look much like her, do I.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "male",
+   "accent": "american",
+   "search": "gruff",
+   "n": 15
   },
   {
-   "type": "dialogue",
-   "name": "n3",
+   "type": "voices",
+   "name": "m_newsman",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[tired] A year they've been laughing. I walked out on Hollywood, they laughed. I started my own company, they laughed.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "male",
+   "accent": "american",
+   "search": "reporter",
+   "n": 15
   },
   {
-   "type": "dialogue",
-   "name": "n4",
+   "type": "voices",
+   "name": "m_mid",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "I made her because nobody wanted Norma Jeane.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "male",
+   "accent": "american",
+   "age": "middle_aged",
+   "n": 25
   },
   {
-   "type": "dialogue",
-   "name": "n5",
+   "type": "voices",
+   "name": "m_old",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "A man.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "male",
+   "accent": "american",
+   "age": "old",
+   "n": 15
   },
   {
-   "type": "dialogue",
-   "name": "m1",
+   "type": "voices",
+   "name": "f_newyork",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[playful, smiling] Well… hello there.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "female",
+   "search": "new york",
+   "n": 20
   },
   {
-   "type": "dialogue",
-   "name": "m2",
+   "type": "voices",
+   "name": "f_warm_mid",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[delighted, breathy] Well… hello there.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "female",
+   "accent": "american",
+   "age": "middle_aged",
+   "n": 25
   },
   {
-   "type": "dialogue",
-   "name": "m3",
+   "type": "voices",
+   "name": "f_brassy",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[playful, smiling] Eugene O'Neill.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "female",
+   "accent": "american",
+   "search": "sassy",
+   "n": 15
   },
   {
-   "type": "dialogue",
-   "name": "m4",
+   "type": "voices",
+   "name": "f_young",
    "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[sweetly teasing] Look it up.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "s1",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[weary, flat] Gimme a whiskey. Ginger ale on the side.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "s2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[exhausted, hoarse] Gimme a whiskey. Ginger ale on the side.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "s3",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry] And don't be stingy, baby.",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "g1",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[nervous, stammering] G… g-gi—",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "g2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1956,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "Gi—",
-     "voice": {
-      "voice_id": "@mmD",
-      "name": "Lead D"
-     }
-    }
-   ]
+   "gender": "female",
+   "accent": "american",
+   "age": "young",
+   "search": "excited",
+   "n": 15
   }
  ]
 }
