@@ -1,94 +1,208 @@
 {
- "id": "monroe-voice-03",
+ "id": "monroe-voice-04",
  "own_branch": true,
+ "model_prefs": [
+  "eleven_v4"
+ ],
+ "words": true,
  "items": [
   {
-   "type": "voices",
-   "name": "m_newyork",
-   "lang": "en",
-   "gender": "male",
-   "search": "new york",
-   "n": 25
+   "type": "dialogue",
+   "name": "A01",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[hushed, excited] 前面那个，是玛丽莲·梦露。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "m_brooklyn",
-   "lang": "en",
-   "gender": "male",
-   "search": "brooklyn",
-   "n": 15
+   "type": "dialogue",
+   "name": "A02",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[hushed] 跟了三条街。没有一个人认出她。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "m_gruff",
+   "type": "dialogue",
+   "name": "A03",
    "lang": "en",
-   "gender": "male",
-   "accent": "american",
-   "search": "gruff",
-   "n": 15
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[annoyed] Watch it, lady!",
+     "voice": {
+      "owner": "b6bc467bfcec8f05df281cfdeb1012c213f18f92ed16ae623b26a3168133ffff",
+      "voice_id": "v54DUrx2qPTkyzeYbsyW",
+      "name": "Uncle Dan"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "m_newsman",
+   "type": "dialogue",
+   "name": "A04",
    "lang": "en",
-   "gender": "male",
-   "accent": "american",
-   "search": "reporter",
-   "n": 15
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[dry, wary] Three blocks. You with the papers?",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "m_mid",
+   "type": "dialogue",
+   "name": "A06",
    "lang": "en",
-   "gender": "male",
-   "accent": "american",
-   "age": "middle_aged",
-   "n": 25
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[sly] Do you want to see her?",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "m_old",
+   "type": "dialogue",
+   "name": "A07",
    "lang": "en",
-   "gender": "male",
-   "accent": "american",
-   "age": "old",
-   "n": 15
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[screaming, thrilled] It's Marilyn!!",
+     "voice": {
+      "owner": "624f7274a0168e70b3b8d8da6b5c3892c9922ad186cb78f8d002a9abac6a2de4",
+      "voice_id": "bshPAWYM9E3kueiqa6gJ",
+      "name": "Kate"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "f_newyork",
+   "type": "dialogue",
+   "name": "A09",
    "lang": "en",
-   "gender": "female",
-   "search": "new york",
-   "n": 20
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[shouting] Marilyn! Who you seeing in New York? Who's the fella?!",
+     "voice": {
+      "owner": "f3c8113acaafaefbc510e32c84f058a8921910f3cbaa0b281eff59add09959db",
+      "voice_id": "wtRaeIodKZ4hg8GU7Q1Z",
+      "name": "Joe Vector"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "f_warm_mid",
+   "type": "dialogue",
+   "name": "A10",
    "lang": "en",
-   "gender": "female",
-   "accent": "american",
-   "age": "middle_aged",
-   "n": 25
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[annoyed, pushing past] Outta the way, lady!",
+     "voice": {
+      "owner": "2d26f9cbe652aca75011093bf3c9956b70ca64ae060a90970db7b096603ff3f1",
+      "voice_id": "6u6bed4NTCOSBD9afwc7",
+      "name": "Dyada"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "f_brassy",
-   "lang": "en",
-   "gender": "female",
-   "accent": "american",
-   "search": "sassy",
-   "n": 15
+   "type": "dialogue",
+   "name": "A11",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[stunned] ……她拿自己当烟雾弹。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "voices",
-   "name": "f_young",
-   "lang": "en",
-   "gender": "female",
-   "accent": "american",
-   "age": "young",
-   "search": "excited",
-   "n": 15
+   "type": "dialogue",
+   "name": "D01",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[hushed] 这间屋子有个规矩：从来不鼓掌。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   }
  ]
 }
