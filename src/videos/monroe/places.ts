@@ -45,7 +45,7 @@ export type Variant = { key: string; set: string; state: State; opt: string; /**
 export const VARIANTS: Record<Place, Variant[]> = {
   street: [{ key: "plain", set: "P1", state: "nj", opt: "hero", bg: "#a7adb5" }, { key: "gold", set: "P1", state: "mm", opt: "hero", bg: "#3e4258" }],
   train: [{ key: "plain", set: "P2", state: "nj", opt: "strap-film", bg: "#14151a" }],
-  church: [{ key: "day", set: "P3", state: "nj", opt: "day", bg: "#b9bfc6" }, { key: "night", set: "P3", state: "nj", opt: "nightwide", bg: "#141826" }, { key: "pack", set: "P3", state: "mm", opt: "nightwide", bg: "#1c1a2a" }],
+  church: [{ key: "day", set: "P3", state: "nj", opt: "day", bg: "#b9bfc6" }, { key: "night", set: "P3", state: "nj", opt: "night", bg: "#141826" }, { key: "pack", set: "P3", state: "mm", opt: "nightwide", bg: "#1c1a2a" }],
   stairs: [{ key: "plain", set: "P4", state: "nj", opt: "low", bg: "#2a2420" }],
   room: [{ key: "plain", set: "P5", state: "nj", opt: "back-film", bg: "#b3a890" }, { key: "play", set: "P5", state: "nj", opt: "play-film", bg: "#b3a890" }],
 };

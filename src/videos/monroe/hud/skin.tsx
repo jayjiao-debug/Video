@@ -11,10 +11,11 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { defineSkin } from "../../../kit/overlay/skin";
-import { life, part, easeOut, easeIn, easeOutBack, hash01, clamp01 } from "../../../kit/overlay/time";
-import { tornBox } from "../../../kit/overlay/marks";
-import { FONT_STACK, textW } from "../../../kit/overlay/text";
+import { life, part, easeOut, easeIn, easeOutBack, hash01, clamp01, slap } from "../../../kit/overlay/time";
+import { tornBox, roughFilter, seal } from "../../../kit/overlay/marks";
+import { FONT_STACK, textW, fitPx } from "../../../kit/overlay/text";
 import type { Fx } from "../story";
+import { CAP } from "../hud";
 
 export const SKIN = defineSkin({
   film: "monroe",
@@ -54,7 +55,7 @@ const Star: React.FC<{ x: number; y: number; s: number; k: number; rot: number; 
 /** THE FINISH over the picture, under her camera's display: grain, a bulb's white, the glints */
 export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
   if (!fx) return null;
-  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [], dark = fx.dark ?? 0, edge = fx.edge ?? 0;
+  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [], dark = fx.dark ?? 0, edge = fx.edge ?? 0, hush = fx.hush ?? 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {glints.length ? (
@@ -69,6 +70,7 @@ export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
         <AbsoluteFill style={{ backgroundImage: `url(${grainUrl()})`, backgroundSize: "512px 512px", backgroundPosition: `${Math.floor(hash01(f, 1) * 512)}px ${Math.floor(hash01(f, 2) * 512)}px`, mixBlendMode: "overlay", opacity: 0.5 * grain }} />
       ) : null}
       {edge > 0.004 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 62% 56% at 50% 46%, rgba(255,200,96,0) 52%, rgba(255,196,92,0.5) 82%, rgba(255,186,72,0.9) 100%)", mixBlendMode: "screen", opacity: clamp01(edge) }} /> : null}
+      {hush > 0.004 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 74% 60% at 50% 45%, rgba(23,20,26,0) 0%, rgba(23,20,26,0) 44%, rgba(23,20,26,0.4) 72%, rgba(23,20,26,0.78) 100%)", opacity: clamp01(hush) }} /> : null}
       {white > 0.004 ? <AbsoluteFill style={{ background: "#fffcf0", opacity: clamp01(white) }} /> : null}
       {dark > 0.004 ? <AbsoluteFill style={{ background: "#07060a", opacity: clamp01(dark) }} /> : null}
     </AbsoluteFill>
@@ -90,11 +92,11 @@ const Pencil = (p: { x0: number; x1: number; y: number; k: number; seed: number 
   );
 };
 /** a red pencil ring round a word: drawn on over k 0..1 */
-const Ring = (p: { cx: number; cy: number; rx: number; ry: number; k: number }) => {
+const Ring = (p: { cx: number; cy: number; rx: number; ry: number; k: number; w?: number }) => {
   const n = 40, pts: string[] = [];
   for (let i = 0; i <= n * 1.12; i++) { const a = -2.2 + (i / n) * Math.PI * 2, w = 1 + 0.05 * Math.sin(a * 2.3) + 0.045 * (i / n); pts.push(`${(p.cx + Math.cos(a) * p.rx * w).toFixed(1)},${(p.cy + Math.sin(a) * p.ry * w).toFixed(1)}`); }
   const L = 2 * Math.PI * Math.max(p.rx, p.ry) * 1.25;
-  return <polyline points={pts.join(" ")} fill="none" stroke={C.accent} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - clamp01(p.k))} opacity={0.92} />;
+  return <polyline points={pts.join(" ")} fill="none" stroke={C.accent} strokeWidth={p.w ?? 5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - clamp01(p.k))} opacity={0.92} />;
 };
 export type CardText = { name: string; lines: string[] };
 /** split "name｜line｜line｜line" */
@@ -148,6 +150,96 @@ export const IntroCard: React.FC<{ f: number; from: number; to: number; zh: stri
         {lines.map((s, i) => { const r = row(i); return <g key={i} opacity={r.o} transform={`translate(${r.x.toFixed(1)},0)`}><T x={pad} y={y0 + 22 + i * gap} px={linePx} ls={0.5}>{s}</T></g>; })}
         {own ? <Pencil x0={pad + own.a - 2} x1={pad + own.b + 6} y={y0 + 22 + gap + linePx * 0.62} k={part(t, 20, 9)} seed={3} /> : null}
         {sheM ? <Ring cx={pad + (sheM.a + sheM.b) / 2 + 1} cy={y0 + 22 + 2 * gap} rx={(sheM.b - sheM.a) / 2 + 2} ry={linePx * 0.74} k={easeOut(part(t, 30, 10))} /> : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------------- the whisper
+/** 悄悄说: the reporter's aside to us. The picture's edges go dark (Finish, fx.hush); her line stays a subtitle, with the
+ *  paper's red flag over it: 悄悄说. `k` = fx.hush 0..1 */
+export const HushTag: React.FC<{ f: number; k: number }> = ({ f, k }) => {
+  const c = k > 0.01 ? CAP.capOn(f) : null;
+  if (!c || c.who !== "ji") return null;
+  const B = CAP.capLayout(c.zh, CAP.enShown(c)).box, px = 30, w = textW("悄悄说", px, 5) + 36, h = 50, cx = 540, y1 = Math.min(B.y0 - 12, 1372);
+  const sc = 0.6 + 0.4 * easeOutBack(clamp01(k * 1.4), 2.2);
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <g transform={`translate(${cx},${y1}) rotate(${SKIN.display.tilt}) scale(${sc.toFixed(4)})`} opacity={clamp01(k * 2)}>
+        <rect x={-w / 2 + 3} y={-h + 5} width={w} height={h} fill={C.ink} opacity={0.5} />
+        <rect x={-w / 2} y={-h} width={w} height={h} fill={C.accent} />
+        <path d={`M-9,-1 L0,11 L9,-1 Z`} fill={C.accent} />
+        <T x={2} y={-h / 2 + 1} px={px} fill="#fff6ea" anchor="middle" ls={5}>悄悄说</T>
+      </g>
+    </svg>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------------- 真事
+/** THE TRUE-STORY SLIP ("真事｜date｜who says｜what they said"): a typed slip of newsprint in the lower band, the date as
+ *  its dateline, the quote large, the editor's red pencil under its heart, and a rubber stamp 真事 slapped on the corner */
+export const TrueCard: React.FC<{ f: number; from: number; to: number; zh: string; under?: string }> = ({ f, from, to, zh, under = "第一次" }) => {
+  const L = life(f, from, to, SKIN.motion.arrive, SKIN.motion.leave);
+  if (!L) return null;
+  const [stamp, date, by, quote] = zh.split("｜"), t = L.t;
+  const W = 780, H = 304, x0 = 110, y0 = 1112, pad = 40;
+  const land = easeOutBack(part(t, 0, 6), SKIN.motion.over), out = easeIn(L.leave);
+  const tilt = -2 - 6 * (1 - land) - 8 * out, sc = 1.18 - 0.18 * land, cx = x0 + W / 2, cy = y0 + H / 2;
+  const qPx = fitPx(quote, 50, W - 2 * pad + 18, 1), row = (i: number) => { const k = easeOut(part(t, 5 + 5 * i, 6)); return { o: k, x: -14 * (1 - k) }; };
+  const ui = quote.indexOf(under), ua = ui < 0 ? null : { a: textW(quote.slice(0, ui), qPx, 1) + (ui > 0 ? 1 : 0), b: textW(quote.slice(0, ui) + under, qPx, 1) };
+  const st = slap(t, 11, 1.9), box: { x0: number; y0: number; x1: number; y1: number } = { x0: 0, y0: 0, x1: W, y1: H };
+  const r = [row(0), row(1), row(2)];
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <defs>
+        <filter id="mm-true-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#07060a" floodOpacity="0.5" /></filter>
+        <pattern id="mm-true-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="3.5" cy="3.5" r="1.25" fill={C.ink} opacity="0.075" /></pattern>
+        <linearGradient id="mm-true-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f7f0df" /><stop offset="1" stopColor="#e9dfc8" /></linearGradient>
+        {roughFilter("mm-true-rough", { fx: 0.11, fy: 0.11, scale: 3.2, seed: 9 })}
+      </defs>
+      <g transform={`translate(${(cx - 640 * out).toFixed(1)},${(cy - 90 * out).toFixed(1)}) rotate(${tilt.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-W / 2},${-H / 2})`} opacity={1 - out * 0.6}>
+        <g filter="url(#mm-true-shadow)"><path d={tornBox(box, { jag: 5, step: 17, seed: 11, sides: ["top", "right", "left"] })} fill="url(#mm-true-paper)" /></g>
+        <path d={tornBox(box, { jag: 5, step: 17, seed: 11, sides: ["top", "right", "left"] })} fill="url(#mm-true-dots)" />
+        <rect x={0} y={H - 10} width={W} height={10} fill={C.ink} />
+        {/* the dateline */}
+        <g opacity={r[0].o} transform={`translate(${r[0].x.toFixed(1)},0)`}><T x={pad} y={52} px={30} ls={4} opacity={0.66}>{date}</T></g>
+        <rect x={pad} y={80} width={W - 2 * pad} height={3} fill={C.ink} /><rect x={pad} y={87} width={W - 2 * pad} height={1.2} fill={C.ink} />
+        {/* who says; what they said */}
+        <g opacity={r[1].o} transform={`translate(${r[1].x.toFixed(1)},0)`}><T x={pad} y={132} px={36} ls={1}>{by}</T></g>
+        <g opacity={r[2].o} transform={`translate(${r[2].x.toFixed(1)},0)`}><T x={pad - 14} y={212} px={qPx} ls={1}>{quote}</T></g>
+        {ua ? <Pencil x0={pad - 14 + ua.a - 2} x1={pad - 14 + ua.b + 4} y={212 + qPx * 0.64} k={part(t, 34, 9)} seed={5} /> : null}
+        {/* the rubber stamp, slapped on: a frame and two characters in the red ink, worn */}
+        {st > 0 ? (
+          <g transform={`translate(${W - 116},${56}) rotate(-11) scale(${st.toFixed(3)})`} opacity={0.9} filter="url(#mm-true-rough)">
+            {seal("mm-true", [stamp], 58, { fill: C.accent, text: C.accent, frame: 7, radius: 9, inner: C.accent })}
+          </g>
+        ) : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------------- 本人
+/** THE EDITOR'S PENCIL ON THE PICTURE: a red ring round a head and a word scrawled by it (the train: the man laughs at
+ *  "her" on the front page; the pencil rings the woman beside him: 本人). `head` = that head on the frame (fx.head) */
+export const SelfNote: React.FC<{ f: number; from: number; to: number; word: string; head?: { x: number; y: number; r: number } }> = ({ f, from, to, word, head }) => {
+  const L = life(f, from, to, 4, 6);
+  if (!L || !head) return null;
+  const t = L.t, out = easeIn(L.leave), px = 70, w = textW(word, px, 6);
+  const rx = head.r * 1.34, ry = head.r * 1.3;
+  // the word: under the ring, to its right, inside the phone-safe frame
+  const wy = head.y + ry + px * 0.62, wx = Math.min(head.x + rx * 0.5, (wy > 1000 ? 890 : 970) - w / 2 - 8);
+  const s = slap(t, 9, 1.7);
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} opacity={1 - out}>
+      <defs>{roughFilter("mm-note-rough", { fx: 0.08, fy: 0.08, scale: 3.4, seed: 4 })}</defs>
+      <g filter="url(#mm-note-rough)">
+        <Ring cx={head.x} cy={head.y - head.r * 0.04} rx={rx} ry={ry} k={easeOut(part(t, 0, 10))} w={10} />
+        {s > 0 ? (
+          <g transform={`translate(${wx.toFixed(1)},${wy.toFixed(1)}) rotate(-7) scale(${s.toFixed(3)})`}>
+            <text x={0} y={0} fontFamily={FONT_STACK} fontWeight={700} fontSize={px} letterSpacing={6} textAnchor="middle" dominantBaseline="central" fill={C.accent} stroke={C.paper} strokeWidth={10} strokeLinejoin="round" style={{ paintOrder: "stroke fill" } as React.CSSProperties}>{word}</text>
+          </g>
+        ) : null}
       </g>
     </svg>
   );

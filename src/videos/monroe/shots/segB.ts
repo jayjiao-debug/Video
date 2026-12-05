@@ -29,12 +29,12 @@ import { nudge } from "../cam";
 import { setDef } from "../places";
 import { PLAIN, BLOOM } from "../look";
 import type { RigPose, RigState, RigMouth } from "../../group/kit/rig3d";
-import { V, at, ky, walkAlong, lerpA, accent, heads, shake, rel, hang, lid, stage, put, fig, face, talk, smooth, clamp01, hit, shotCam, type ShotKey } from "./common";
+import { V, at, ky, walkAlong, lerpA, accent, heads, headPx, shake, rel, hang, lid, stage, put, fig, face, talk, smooth, clamp01, hit, shotCam, type ShotKey } from "./common";
 
 const S = seg("B");
 const TR = (x: number, z: number, y = 0) => at("train", x, y, z);
 const {
-  b01, b02, e02, b05, e05, b07, b09, e09, b10, funny, e10, b11, b12, itsHer, e12, b14,
+  b01, b02, e02, b05, e05, b07, b09, e09, b10, funny, e10, b11, b12, itsHer, e12, b14, dumb, betcha,
   DOORS, FOUND, SEES, AWAY, TURNED, PUSH, ROUND, FACING, OFF, ALMOST, SNAP, SHOWS, NUDGE, TWO, BACK, LEAN, MIRROR, BRAKE, ON, GOES,
 } = BB;
 void FOUND;
@@ -148,7 +148,7 @@ export const SEG: Segment = {
     Object.assign(st, talk("mm", f, 0));
     // her lips at her line: until she sees us, and again while we ask our question (her face to the window)
     if (f < SEES || (f >= b02 - 4 && f < e02 + 6)) st.mouth = mutter(f);
-    put(w, f < OFF || f >= ON ? "herCoatShades" : "herShadesRight", st);
+    const herRig = put(w, f < OFF || f >= ON ? "herCoatShades" : "herShadesRight", st);
 
     // ------------------------------------------------------------------------------------------ the man with the tabloid
     {
@@ -182,6 +182,8 @@ export const SEG: Segment = {
 
     w.update();
     const fx: Fx = { grain: 0, white: 0 };
+    // the editor's pencil rings her (本人: Film.tsx SELF, hud/skin.tsx SelfNote): her head on the frame
+    if (f >= dumb && f <= betcha) { const c = headPx(w, herRig); fx.head = { x: c.x, y: c.y, r: c.r }; }
     return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "B train" };
   },
 };
