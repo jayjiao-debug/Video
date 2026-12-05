@@ -230,6 +230,7 @@
    "id": "A09",
    "scene": "A",
    "who": "p2",
+   "gain_db": -4.0,
    "zh": "梦露，你躲在纽约见谁？那个男人是谁？！",
    "en": "Marilyn! Who you seeing in New York? Who's the fella?!",
    "screens": [
@@ -1107,7 +1108,7 @@
    "id": "E18",
    "scene": "E",
    "who": "mm",
-   "gain_db": -1.6,
+   "gain_db": -0.8,
    "zh": "自己查。",
    "en": "Look it up.",
    "screens": [

@@ -30,7 +30,11 @@ E · THE STEPS: the night's air and her voice, nothing else. Far bulbs flicker; 
   them. OUR flash fires once: the band and the crowd stop dead on it (the photograph is silent), the print lands on
   the next beat. Under the closing slip her four notes, one as each line comes on, and with the pencil the note they
   were waiting for all film. The camera switches off (the series' own sound).
-Levels: hits are cut to a -1.3 dBFS peak, the engine adds +6.2 dB, so a hit's peak in the mix = gain + 4.9 dBFS."""
+Levels: hits are cut to a -1.3 dBFS peak, the engine adds +6.2 dB, so a hit's peak in the mix = gain + 4.9 dBFS.
+The house rule (the delivery gate, scripts/studio/gate): every line 14 to 22 dB over what plays under it, never under 10.
+So the quiet rooms (the stairwell, the hall, the night street) sit about 22 dB under the voice, not lower; the band sits
+where the lines spoken over it keep about 10 dB (the press's shouts and her answers carry a pinned gain in the lines file);
+and the band's cue is high-passed at 120 Hz (four poles) (its walking bass was 43% of its energy under 120 Hz: a thump on a phone)."""
 import json, sys
 B = json.load(open(sys.argv[1])); ST = json.load(open(sys.argv[2])); FPS = B["fps"]
 A, Bb, Cb, Db, Eb = B["A"], B["B"], B["C"], B["D"], B["E"]
@@ -43,18 +47,18 @@ def at(f, off=0.0):
 secs = lambda a: SC[a[0]][0] / FPS + a[2] if a[1] == "from" else (SC[a[0]][1] + 1) / FPS + a[2]
 
 G = {   # one static gain per cue (dB), set by measuring the stems of the built mix (check_mix.py)
-    "street": -23.0, "scrum": -21.0, "scrum_far": -30.0, "subway": -20.0,
-    "music": -17.0, "accent": -17.0,
+    "street": -23.0, "scrum": -22.5, "scrum_far": -30.0, "subway": -20.0,
+    "music": -18.5, "accent": -18.5,
     "beep": -24.0, "steps": -21.0, "thud": -17.0, "stick": -15.0, "inhale": -25.0, "bulbs": -15.3, "gasp": -19.0,
-    "marquee": -18.0, "motif": -17.0,
+    "marquee": -18.0, "motif": -18.0,
     # B
     "train": -24.0, "doors": -14.0, "paper": -15.0, "brake": -19.0,
     # C
-    "door": -13.0, "stairwell": -40.0, "upstairs": -19.0,
+    "door": -13.0, "stairwell": -32.0, "upstairs": -19.0,
     # D
-    "hall": -38.0, "creak": -21.0, "nose": -30.0, "glass": -24.0, "clap": -12.0, "applause": -9.0,
+    "hall": -32.0, "creak": -21.0, "nose": -30.0, "glass": -24.0, "clap": -12.0, "applause": -9.0,
     # E
-    "night": -33.0, "flicks": -28.0, "run": -15.0, "music_e": -18.5, "scrum_e": -23.0, "ourflash": -11.0, "off": -16.0,
+    "night": -32.0, "flicks": -28.0, "run": -15.0, "music_e": -20.0, "scrum_e": -25.0, "ourflash": -11.0, "off": -16.0,
 }
 beds = [
     {"label": "A the plain street", "clip": "amb_street", "at": at(0), "until": at(A["UNTIE"] + 18), "fade": 0.3, "fade_out": 1.0, "gain": G["street"]},
@@ -71,7 +75,7 @@ beds = [
     # D
     {"label": "D a packed hall, holding its breath", "clip": "amb_hall", "at": ["D", "from", 0.0], "until": ["D", "to", 0.0], "fade": 0.4, "fade_out": 0.25, "gain": G["hall"]},
     # E
-    {"label": "E the night street", "clip": "amb_night", "at": ["E", "from", 0.1], "until": at(Eb["GOLD"], 0.3), "fade": 0.6, "fade_out": 0.4, "gain": G["night"]},
+    {"label": "E the night street", "clip": "amb_night", "at": ["E", "from", 0.0], "until": at(Eb["GOLD"], 0.3), "fade": 0.6, "fade_out": 0.4, "gain": G["night"]},
     {"label": "E the pack, round the corner", "clip": "amb_scrum", "at": at(Eb["COMES"]), "until": at(Eb["GOLD"], 0.2), "fade": 3.0, "fade_out": 0.3, "gain": G["scrum_far"], "lp": [1400]},
     {"label": "E the pack, coming up the street", "clip": "amb_scrum", "at": at(Eb["TURNBACK"]), "until": at(Eb["GOLD"], 0.2), "fade": round((Eb["HERE"] - Eb["TURNBACK"]) / FPS, 3), "fade_out": 0.3, "gain": G["scrum_e"] - 1},
     {"label": "E the pack, all round us", "clip": "amb_scrum", "at": at(Eb["GOLD"], -0.1), "until": at(Eb["PASS"] + 12), "fade": 0.35, "fade_out": 0.9, "gain": G["scrum_e"]},
@@ -82,8 +86,8 @@ hits = [
     {"label": "A her heels", "clip": "stem_steps", "at": at(ST["stem_steps"]["from"]), "gain": G["steps"]},
     {"label": "A the man clips her shoulder", "clip": "sfx_thud", "at": at(A["BUMP"]), "sync": 0.085, "gain": G["thud"] - 3},
     {"label": "A her breath in", "clip": "sfx_inhale", "at": at(A["BREATH"]), "gain": G["inhale"]},
-    {"label": "A the band's cue: hit on the switch, full band on her card", "clip": "mus_gold", "at": at(A["GOLD"]), "sync": 0.02, "gain": G["music"], "hp": [120, 2]},
-    {"label": "A the switch: the band's first hit, doubled", "clip": "mus_hit", "at": at(A["GOLD"]), "sync": 0.02, "gain": G["accent"], "hp": [120, 2]},
+    {"label": "A the band's cue: hit on the switch, full band on her card", "clip": "mus_gold", "at": at(A["GOLD"]), "sync": 0.02, "gain": G["music"], "hp": [120, 4]},
+    {"label": "A the switch: the band's first hit, doubled", "clip": "mus_hit", "at": at(A["GOLD"]), "sync": 0.02, "gain": G["accent"], "hp": [120, 4]},
     {"label": "A the press's bulbs", "clip": "stem_bulbs", "at": at(ST["stem_bulbs"]["from"]), "gain": G["bulbs"]},
     {"label": "A the street gasps", "clip": "sfx_gasp", "at": at(A["GOLD"] + 8), "sync": 0.15, "gain": G["gasp"]},
     {"label": "A the title lights up", "clip": "stem_marquee", "at": at(ST["stem_marquee"]["from"]), "gain": G["marquee"]},
@@ -120,8 +124,8 @@ hits = [
     {"label": "E her breath in", "clip": "sfx_inhale", "at": at(Eb["BREATH"]), "gain": G["inhale"]},
     {"label": "E count-in 1", "clip": "sfx_stick_a", "at": at(Eb["ONE"]), "sync": 0.012, "gain": G["stick"]},
     {"label": "E count-in 2", "clip": "sfx_stick_b", "at": at(Eb["TWO"]), "sync": 0.012, "gain": G["stick"] + 1.0},
-    {"label": "E the band's cue, the whole of it until our flash", "clip": "mus_gold", "at": at(Eb["GOLD"]), "sync": 0.02, "len": round((Eb["FLASH"] - Eb["GOLD"]) / FPS + 0.02, 3), "fade_out": 0.03, "gain": G["music_e"], "hp": [120, 2]},
-    {"label": "E the switch: the band's first hit, doubled", "clip": "mus_hit", "at": at(Eb["GOLD"]), "sync": 0.02, "gain": G["music_e"], "hp": [120, 2]},
+    {"label": "E the band's cue, the whole of it until our flash", "clip": "mus_gold", "at": at(Eb["GOLD"]), "sync": 0.02, "len": round((Eb["FLASH"] - Eb["GOLD"]) / FPS + 0.02, 3), "fade_out": 0.03, "gain": G["music_e"], "hp": [120, 4]},
+    {"label": "E the switch: the band's first hit, doubled", "clip": "mus_hit", "at": at(Eb["GOLD"]), "sync": 0.02, "gain": G["music_e"], "hp": [120, 4]},
     {"label": "E OUR flash: the bulb", "clip": "sfx_pop", "at": at(Eb["FLASH"]), "sync": 0.036, "gain": G["ourflash"], "rate": 0.72},
     {"label": "E OUR flash: its crack", "clip": "sfx_pop", "at": at(Eb["FLASH"]), "sync": 0.036, "gain": G["ourflash"] - 5},
     {"label": "E the print lands", "clip": "sfx_paper", "at": at(Eb["PRINT"]), "sync": 0.087, "gain": G["paper"] - 9, "rate": 1.25},
