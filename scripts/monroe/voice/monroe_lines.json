@@ -218,8 +218,8 @@
    "after": 3.3,
    "tts": "[playful, smiling] Well… hello there.",
    "card": {
-    "zh": "玛丽莲·梦露｜29岁 · 好莱坞最红的女明星｜本名：诺玛·简｜特长：三秒钟变成“她”",
-    "en": "Marilyn Monroe | 29, the biggest star in Hollywood | born Norma Jeane | special skill: turning into \"her\" in three seconds"
+    "zh": "玛丽莲·梦露｜本名：诺玛·简｜特长：三秒变“她”",
+    "en": "Marilyn Monroe | born Norma Jeane | special skill: turning into \"her\" in three seconds"
    },
    "card_delay": 0.5,
    "card_hold": 2.8,
@@ -230,7 +230,6 @@
    "id": "A09",
    "scene": "A",
    "who": "p2",
-   "gain_db": -4.0,
    "zh": "梦露，你躲在纽约见谁？那个男人是谁？！",
    "en": "Marilyn! Who you seeing in New York? Who's the fella?!",
    "screens": [
@@ -244,7 +243,8 @@
     }
    ],
    "pre": 0.2,
-   "tts": "[shouting] Marilyn! Who you seeing in New York? Who's the fella?!"
+   "tts": "[shouting] Marilyn! Who you seeing in New York? Who's the fella?!",
+   "gain_db": -4.0
   },
   {
    "n": 10,
@@ -1108,7 +1108,6 @@
    "id": "E18",
    "scene": "E",
    "who": "mm",
-   "gain_db": -0.8,
    "zh": "自己查。",
    "en": "Look it up.",
    "screens": [
@@ -1117,14 +1116,14 @@
      "en": "Look it up."
     }
    ],
-   "tts": "[sweetly teasing] Look it up."
+   "tts": "[sweetly teasing] Look it up.",
+   "gain_db": -0.8
   },
   {
    "n": 61,
    "id": "E19",
    "scene": "E",
    "who": "p3",
-   "gain_db": 9.0,
    "zh": "奥……尼……怎么拼？",
    "en": "O… apostrophe… how d'you spell that?",
    "screens": [
@@ -1134,14 +1133,15 @@
     }
    ],
    "pre": 0.5,
-   "after": 8.0,
+   "after": 8.8,
    "tts": "[confused, muttering] O… apostrophe… how d'you spell that?",
+   "gain_db": 9.0,
    "card": {
     "zh": "八天后，她带着自己的合同回到好莱坞。｜那部电影上映时，《纽约时报》的影评写道：｜「玛丽莲·梦露终于证明了，她是个演员。」",
     "en": "Eight days later she flew back to Hollywood with a contract of her own. | When that film came out, the New York Times review said: | she \"has finally proved herself an actress\"."
    },
    "card_delay": 1.3,
-   "card_hold": 6.6,
+   "card_hold": 7.4,
    "kind": "closing"
   }
  ]

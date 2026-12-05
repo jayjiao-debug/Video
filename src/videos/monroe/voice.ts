@@ -131,13 +131,13 @@ export const LINE_RAW: [number, string, string, Speaker, number, number, string,
   [58, "E16", "E", "mm", 0.3, 0, "尤金·奥尼尔。", "Eugene O'Neill."],
   [59, "E17", "E", "p1", 0, 0, "谁？哪个片厂的？！", "Who? What studio's he with?!"],
   [60, "E18", "E", "mm", 0, 0, "自己查。", "Look it up."],
-  [61, "E19", "E", "p3", 0.5, 8.0, "奥……尼……怎么拼？", "O… apostrophe… how d'you spell that?"],
+  [61, "E19", "E", "p3", 0.5, 8.8, "奥……尼……怎么拼？", "O… apostrophe… how d'you spell that?"],
 ];
 export const VOICE_END_S = 228.425;
 /** frames before the first word, frames of film after the last word, the film's length in frames */
 export const VOICE_LEAD_F = 1;
-export const VOICE_TAIL_F = 264;
-export const VOICE_TOTAL_F = 7117;
+export const VOICE_TAIL_F = 288;
+export const VOICE_TOTAL_F = 7141;
 /** each line is a quote of its speaker: [line, who, start s, end s, syllables (Han characters / English, estimated), the words said] */
 export const QUOTE_RAW: [number, Speaker, number, number, number, string][] = [
   [1, "ji", 0.034, 2.644, 10, "前面那个，是玛丽莲·梦露。"],
@@ -209,14 +209,14 @@ export const SEGMENT_RAW: [string, number, number, number, number][] = [
   ["B", 12, 25, 1414, 2831],
   ["C", 26, 38, 2832, 4239],
   ["D", 39, 42, 4240, 5139],
-  ["E", 43, 61, 5140, 7116],
+  ["E", 43, 61, 5140, 7140],
 ];
 /** the fact cards: [line, line id, first frame, last frame (inclusive), zh, en]: from the end of the line (+ its "card_delay")
  *  for its "card_hold" seconds (else its "after", else 3.5 s) */
 export const CARD_RAW: [number, string, number, number, string, string][] = [
-  [8, "A08", 952, 1035, "玛丽莲·梦露｜29岁 · 好莱坞最红的女明星｜本名：诺玛·简｜特长：三秒钟变成“她”", "Marilyn Monroe | 29, the biggest star in Hollywood | born Norma Jeane | special skill: turning into \"her\" in three seconds"],
+  [8, "A08", 952, 1035, "玛丽莲·梦露｜本名：诺玛·简｜特长：三秒变“她”", "Marilyn Monroe | born Norma Jeane | special skill: turning into \"her\" in three seconds"],
   [42, "D04", 5023, 5148, "真事｜1956年2月17日｜在场的演员回忆：｜「那是我第一次在那儿听到掌声。」", "True | 17 February 1956 | An actor who was in the room: | \"It was the first time I'd ever heard applause there.\""],
-  [61, "E19", 6893, 7090, "八天后，她带着自己的合同回到好莱坞。｜那部电影上映时，《纽约时报》的影评写道：｜「玛丽莲·梦露终于证明了，她是个演员。」", "Eight days later she flew back to Hollywood with a contract of her own. | When that film came out, the New York Times review said: | she \"has finally proved herself an actress\"."],
+  [61, "E19", 6893, 7114, "八天后，她带着自己的合同回到好莱坞。｜那部电影上映时，《纽约时报》的影评写道：｜「玛丽莲·梦露终于证明了，她是个演员。」", "Eight days later she flew back to Hollywood with a contract of her own. | When that film came out, the New York Times review said: | she \"has finally proved herself an actress\"."],
 ];
 /** the title block (PLAN 5): [first frame, last frame (inclusive), title zh, title en, subtitle zh, subtitle en]: on the
  *  shut door, 0.35 s after the last word of A07, for 2.6 s */

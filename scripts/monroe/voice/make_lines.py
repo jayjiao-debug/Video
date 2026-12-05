@@ -43,12 +43,14 @@ L("A06", "mm", [("想看看“她”吗？", "Do you want to see her?")], pre=0.
 L("A07", "pb", [("是梦露！！", "It's Marilyn!!")], pre=2.8, after=0.2, tts="[screaming, thrilled] It's Marilyn!!")
 # the marquee lights up (the title block), then the first time we hear the screen voice; the wink; FREEZE: her card
 L("A08", "mm", [("你们好呀。", "Well… hello there.")], pre=2.6, after=3.3, tts="[playful, smiling] Well… hello there.",
-  card={"zh": "玛丽莲·梦露｜29岁 · 好莱坞最红的女明星｜本名：诺玛·简｜特长：三秒钟变成“她”",
-        "en": "Marilyn Monroe | 29, the biggest star in Hollywood | born Norma Jeane | special skill: turning into \"her\" in three seconds"},
+  # (the delivery gate's reading rule: a card needs 0.5 s + a second for every 7 characters. The card had a row more,
+  # "29岁 · 好莱坞最红的女明星", and 28 characters for its 2.8 s; these 16 can be read in the time it is up)
+  card={"zh": "玛丽莲·梦露｜本名：诺玛·简｜特长：三秒变“她”",
+        "en": "Marilyn Monroe | born Norma Jeane | special skill: turning into \"her\" in three seconds"},
   card_delay=0.5, card_hold=2.8, kind="intro")
 # the crowd hits like a wave (other shouts are in the sound, not lines)
 L("A09", "p2", [("梦露，你躲在纽约见谁？", "Marilyn! Who you seeing in New York?"), ("那个男人是谁？！", "Who's the fella?!")], pre=0.2,
-  tts="[shouting] Marilyn! Who you seeing in New York? Who's the fella?!")
+  tts="[shouting] Marilyn! Who you seeing in New York? Who's the fella?!", gain_db=-4.0)   # (gain_db: this line's level in the mix, pinned: he shouts over the band)
 # we spin round; at the edge of the crowd a woman in a headscarf and dark glasses squeezes OUT
 L("A10", "fa", [("别挡道！", "Outta the way, lady!")], pre=2.0, tts="[annoyed, pushing past] Outta the way, lady!")
 # she looks back across the heads, the smallest shrug, gone down the subway stairs
@@ -152,13 +154,13 @@ L("E14", "mm", [("看好了。", "Now watch."), ("这回，是我自己要去的
 L("E15", "p2", [("梦露！那个男人到底是谁？！", "Marilyn! Who's the man?!")], pre=2.3, tts="[shouting] Marilyn! Who's the man?!")
 L("E16", "mm", [("尤金·奥尼尔。", "Eugene O'Neill.")], pre=0.3, tts="[playful, smiling] Eugene O'Neill.")
 L("E17", "p1", [("谁？哪个片厂的？！", "Who? What studio's he with?!")], tts="[shouting, confused] Who? What studio's he with?!")
-L("E18", "mm", [("自己查。", "Look it up.")], tts="[sweetly teasing] Look it up.")
+L("E18", "mm", [("自己查。", "Look it up.")], tts="[sweetly teasing] Look it up.", gain_db=-0.8)
 # she keeps walking; deep in the white light she glances back: the crooked smile; OUR flash, once; FREEZE; the two cards
-L("E19", "p3", [("奥……尼……怎么拼？", "O… apostrophe… how d'you spell that?")], pre=0.5, after=8.0,
-  tts="[confused, muttering] O… apostrophe… how d'you spell that?",
+L("E19", "p3", [("奥……尼……怎么拼？", "O… apostrophe… how d'you spell that?")], pre=0.5, after=8.8,
+  tts="[confused, muttering] O… apostrophe… how d'you spell that?", gain_db=9.0,   # (he mutters: lifted over the band)
   card={"zh": "八天后，她带着自己的合同回到好莱坞。｜那部电影上映时，《纽约时报》的影评写道：｜「玛丽莲·梦露终于证明了，她是个演员。」",
         "en": "Eight days later she flew back to Hollywood with a contract of her own. | When that film came out, the New York Times review said: | she \"has finally proved herself an actress\"."},
-  card_delay=1.3, card_hold=6.6, kind="closing")
+  card_delay=1.3, card_hold=7.4, kind="closing")   # (7.4 s: its 47 characters need 7.2 s to be read)
 
 FILM = {
     "film": "monroe", "version": 2,

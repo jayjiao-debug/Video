@@ -13,7 +13,7 @@ import { AbsoluteFill } from "remotion";
 import { defineSkin } from "../../../kit/overlay/skin";
 import { life, part, easeOut, easeIn, easeOutBack, hash01, clamp01, slap } from "../../../kit/overlay/time";
 import { tornBox, roughFilter, seal } from "../../../kit/overlay/marks";
-import { FONT_STACK, textW, fitPx } from "../../../kit/overlay/text";
+import { FONT_STACK, textW, fitPx, charEm } from "../../../kit/overlay/text";
 import type { Fx } from "../story";
 import { CAP } from "../hud";
 
@@ -102,13 +102,13 @@ export type CardText = { name: string; lines: string[] };
 /** split "name｜line｜line｜line" */
 export const cardText = (zh: string): CardText => { const [name, ...lines] = zh.split("｜"); return { name, lines }; };
 /** the card's box on the frame: beside and below her face, on the side with more room (the face from the shot) */
-export const CARD_W = 548, CARD_H = 408;
+export const CARD_W = 548, CARD_H = 374;
 export const cardBox = (head?: { x: number; y: number; r: number }) => {
   const h = head ?? { x: 700, y: 780, r: 210 };
   const left = h.x >= 540, x0 = left ? 110 : Math.min(890 - CARD_W, 1080 - 190 - CARD_W), y0 = Math.max(360, Math.min(1440 - CARD_H, h.y + h.r * 1.02));
   return { x0, y0, x1: x0 + CARD_W, y1: y0 + CARD_H, left };
 };
-/** HER INTRO CARD: a clipping torn out of a tabloid, landing with a bulb's pop: the name as the headline, three lines
+/** HER INTRO CARD: a clipping torn out of a tabloid, landing with a bulb's pop: the name as the headline, two lines
  *  of copy, the editor's red pencil under her own name and round "她" */
 export const IntroCard: React.FC<{ f: number; from: number; to: number; zh: string; head?: { x: number; y: number; r: number } }> = ({ f, from, to, zh, head }) => {
   const L = life(f, from, to, SKIN.motion.arrive, SKIN.motion.leave);
@@ -119,10 +119,14 @@ export const IntroCard: React.FC<{ f: number; from: number; to: number; zh: stri
   const dx = -640 * out, dy = -120 * out;
   const W = CARD_W, H = CARD_H, pad = 38, namePx = Math.min(92, Math.floor((W - 2 * pad - 8) / [...name].length));   // (the middle dot takes a whole em in this face)
   const row = (i: number) => { const k = easeOut(part(t, 5 + 4 * i, 6)); return { o: k, x: -14 * (1 - k) }; };
-  const linePx = 35, y0 = 210, gap = 58;
-  // the marks: her own name (line 2, after the colon), and "她" in the last line
-  const mark = (s: string, sub: string) => { const i = s.indexOf(sub); return i < 0 ? null : { a: textW(s.slice(0, i), linePx), b: textW(s.slice(0, i) + sub, linePx) }; };
-  const own = lines[1] ? mark(lines[1], lines[1].split("：")[1] ?? "") : null, sheM = lines[2] ? mark(lines[2], "“她”") : null;
+  const linePx = 40, y0 = 218, gap = 66;
+  // the marks: her own name (the 本名 line, after the colon), and "她" in the line that has it
+  // (where a row's characters are in THIS face: the curly quotes and the middle dot take a whole em each, the quote
+  // marks drawn in the half next to the word; every character is followed by the row's letter spacing)
+  const ls = 0.5, rowW = (s: string) => [...s].reduce((w, c) => w + (/[“”·]/.test(c) ? 1 : charEm(c)) * linePx + ls, 0);
+  const mark = (s: string, sub: string) => { const i = s.indexOf(sub); return i < 0 ? null : { a: rowW(s.slice(0, i)), b: rowW(s.slice(0, i) + sub) }; };
+  const iOwn = lines.findIndex((s) => s.startsWith("本名")), iShe = lines.findIndex((s) => s.includes("“她”"));
+  const own = iOwn >= 0 ? mark(lines[iOwn], lines[iOwn].split("：")[1] ?? "") : null, sheM = iShe >= 0 ? mark(lines[iShe], "“她”") : null;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
@@ -148,8 +152,8 @@ export const IntroCard: React.FC<{ f: number; from: number; to: number; zh: stri
         <rect x={pad} y={184} width={W - 2 * pad} height={1.2} fill={C.ink} opacity={0.7} />
         {/* the copy */}
         {lines.map((s, i) => { const r = row(i); return <g key={i} opacity={r.o} transform={`translate(${r.x.toFixed(1)},0)`}><T x={pad} y={y0 + 22 + i * gap} px={linePx} ls={0.5}>{s}</T></g>; })}
-        {own ? <Pencil x0={pad + own.a - 2} x1={pad + own.b + 6} y={y0 + 22 + gap + linePx * 0.62} k={part(t, 20, 9)} seed={3} /> : null}
-        {sheM ? <Ring cx={pad + (sheM.a + sheM.b) / 2 + 1} cy={y0 + 22 + 2 * gap} rx={(sheM.b - sheM.a) / 2 + 2} ry={linePx * 0.74} k={easeOut(part(t, 30, 10))} /> : null}
+        {own ? <Pencil x0={pad + own.a - 2} x1={pad + own.b + 4} y={y0 + 22 + iOwn * gap + linePx * 0.62} k={part(t, 16, 9)} seed={3} /> : null}
+        {sheM ? <Ring cx={pad + (sheM.a + sheM.b) / 2} cy={y0 + 22 + iShe * gap} rx={(sheM.b - sheM.a) / 2 - linePx * 0.5 + 3} ry={linePx * 0.74} k={easeOut(part(t, 26, 10))} /> : null}
       </g>
     </svg>
   );
