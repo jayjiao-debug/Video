@@ -1,5 +1,5 @@
 {
- "id": "monroe-sound-01",
+ "id": "monroe-sound-02",
  "own_branch": true,
  "seal_rsa": [
   "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuDhg1afKCF6T6HwFAE0z\n9uDkcoUIXVG4+zQj8BtYaJqHRgf7tfcNLszCJXRh8MdYT8VbGUe7XxLEqQaGNEuV\n5UhNHbULnAfpteeo//LHPbDzB4cAdPKZNRyAa0QKasSL01Sd8S1799O/7+yQCPAL\nm00J86PUDGxj4aMGAM6AsldQX7MGccD8LG+mvjP1qr0nsv4h9sqeXXs7oXkpqmwP\nV1WhxWvoq0ANHgqL3P9GajJIgq8V9AdegShyqCZk4sxTM1HKPWLEiyeOJbJkGsAb\n2VucY0QcEDLa848Y22CZgb4irdSuRe93G9CgMoR6J8rjzNxrFj+Wd4D7T63/s0Db\nyU1MuVZzreGxtmLNjer3SZl9gjnGD8zmKyPIe/9OZzQHISXjC9HqkGxDmSVXcaYQ\nlXLQ2pgEvK3RdXHeQGW/d+Tjs9aEI/W46gcoF2hFkLmbjUIwK/HvfoxCMWyo4oUH\naJLZqRkkzmOaJ69MGB3ijROG8GlDXlrYK06pn0SC+i4FAgMBAAE=\n-----END PUBLIC KEY-----\n",
@@ -11,224 +11,87 @@
  "items": [
   {
    "type": "sfx",
-   "name": "amb_street",
+   "name": "amb_train",
    "duration": 8,
    "format": "mp3_44100_192",
-   "text": "Busy New York City street in the 1950s by day, heard from the pavement: a steady rumble of old car engines rolling past, one distant car horn, many footsteps of passers-by, a low indistinct murmur of people. Even continuous ambience, no music, no clear words, no sirens."
+   "text": "Inside a rattling 1950s New York City subway car in motion, heard by a standing passenger: a steady low rumble of the wheels, a rhythmic clatter over the rail joints, the creak and squeak of the old car swaying. Even continuous ambience from the first moment to the last. No announcements, no voices, no music."
   },
   {
    "type": "sfx",
-   "name": "amb_scrum",
-   "duration": 8,
-   "format": "mp3_44100_192",
-   "text": "A frantic pack of 1950s press photographers and excited fans mobbing a movie star on a city street: many men shouting over each other, women squealing, bodies jostling, a continuous loud excited hubbub that never lets up. No music, no clear words."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_bulbs",
-   "duration": 6,
-   "format": "mp3_44100_192",
-   "text": "Vintage 1950s press camera flashbulbs firing one at a time, with a second of silence between each: a sharp glassy pop with a tiny fizz, four separate pops. Close and dry. No music, no voice."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_brake",
+   "name": "sfx_traindoors",
    "duration": 3,
    "format": "mp3_44100_192",
-   "text": "An old 1950s taxi cab brakes hard to a sudden stop on a city street: one short squeal of tyres and a creak of the chassis. No crash, no horn, no music, no voice."
+   "text": "The sliding doors of an old 1950s subway car slam shut: a heavy metal rumble along the track and one loud clunk as the doors meet, then nothing. Close and dry. No chime, no voices, no music."
   },
   {
    "type": "sfx",
-   "name": "sfx_heels",
-   "duration": 6,
+   "name": "sfx_trainstop",
+   "duration": 3,
    "format": "mp3_44100_192",
-   "text": "A woman walking briskly in low heeled shoes on a concrete city pavement, steady even footsteps, close microphone, dry. No music, no voice, no traffic."
+   "text": "An old 1950s subway train brakes hard into a station: it starts at once with a long piercing squeal of steel brakes, the rumble slows and dies, and it ends with a short hiss of air. No voices, no announcements, no music."
   },
   {
    "type": "sfx",
-   "name": "sfx_gasp",
+   "name": "sfx_paper",
+   "duration": 2,
+   "format": "mp3_44100_192",
+   "text": "A man snaps a big broadsheet newspaper open with one sharp flick of his wrists: a loud crisp crack of paper, then a short rustle as he settles it. Close and dry. No voice, no music."
+  },
+  {
+   "type": "sfx",
+   "name": "sfx_door",
+   "duration": 3,
+   "format": "mp3_44100_192",
+   "text": "A heavy old wooden church door swings shut with a deep boom that echoes up a bare stairwell, and its iron latch clacks. Then silence. No voice, no music."
+  },
+  {
+   "type": "sfx",
+   "name": "sfx_chairs",
    "duration": 4,
    "format": "mp3_44100_192",
-   "text": "A crowd on a city street gasps all at once in surprise, then bursts into excited chatter and a few delighted squeals. No music, no clear words."
+   "text": "Heard from the floor below, through a wooden ceiling: several folding chairs being scraped and dragged across bare floorboards upstairs, and the muffled murmur of a room full of people. Dull, distant, overhead. No clear words, no music."
   },
   {
    "type": "sfx",
-   "name": "sfx_bump",
-   "duration": 3,
+   "name": "sfx_creak",
+   "duration": 2,
    "format": "mp3_44100_192",
-   "text": "Two people in heavy wool coats bump shoulders hard while walking: a dull cloth thud and a rustle of fabric. Twice, with a second of silence between. No voice, no music."
+   "text": "In a silent room a wooden folding chair creaks once as somebody shifts their weight on it. One short dry creak, close, then silence. No voice, no music."
   },
   {
    "type": "sfx",
-   "name": "amb_subway",
+   "name": "amb_hall",
    "duration": 6,
    "format": "mp3_44100_192",
-   "text": "Heard from the top of a New York subway entrance staircase: a train arriving in the station below, its deep rumble swelling up the stairwell with a rush of air and a faint squeal of steel wheels. No music, no voice."
+   "text": "A bare rehearsal hall packed with about fifty people sitting very still and watching in tense silence: the faint rustle of clothes, one small cough, a chair ticking, quiet breathing, a radiator hissing softly. A hushed, even room tone. Nobody speaks, no music."
   },
   {
    "type": "sfx",
-   "name": "sfx_marquee",
-   "duration": 5,
+   "name": "sfx_claps",
+   "duration": 4,
    "format": "mp3_44100_192",
-   "text": "A row of old theatre marquee light bulbs switching on one after another in quick succession: about twelve small electric clicks and glassy tinks, evenly spaced and quickening, then a soft electric hum. No music, no voice."
+   "text": "In a quiet wooden hall one person claps their hands once, firmly. Two seconds of silence. Then one single clap again. Only those two separate claps, close, with a little echo of the room. No voices, no music."
   },
   {
    "type": "sfx",
-   "name": "sfx_sticks",
+   "name": "sfx_applause",
+   "duration": 7,
+   "format": "mp3_44100_192",
+   "text": "About fifty people in a bare wooden rehearsal hall break into warm applause: a few scattered claps first, swelling quickly into strong, steady applause that keeps going to the end. Indoors, close. No cheering, no whistling, no voices, no music."
+  },
+  {
+   "type": "sfx",
+   "name": "sfx_run",
+   "duration": 4,
+   "format": "mp3_44100_192",
+   "text": "A pack of men in leather shoes running fast along a city pavement at night, coming closer: many hurried hard footsteps, coats flapping, heavy press cameras rattling on their straps. No voices, no shouting, no music."
+  },
+  {
+   "type": "sfx",
+   "name": "amb_night",
    "duration": 6,
    "format": "mp3_44100_192",
-   "text": "A jazz drummer counts in the band by clicking two wooden drumsticks together: four even clicks, a second of silence, then four more even clicks. Dry studio, close microphone. No drums, no music, no voice."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_piano",
-   "duration": 6,
-   "format": "mp3_44100_192",
-   "text": "A single soft note struck once on a grand piano near middle C and left to ring and fade on the sustain pedal. Then, after it fades, one more single note a little higher, left to ring. Warm, close, intimate, dry room. No melody, no chords."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_stab",
-   "duration": 3,
-   "format": "mp3_44100_192",
-   "text": "A 1950s big band brass section, trumpets, trombones and saxophones, plays one single explosive staccato chord together with a cymbal crash, then lets it ring out in the hall. One hit only. Hollywood showbiz."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_inhale",
-   "duration": 3,
-   "format": "mp3_44100_192",
-   "text": "A young woman takes one slow deep breath in through parted lips, close to the microphone, intimate and soft, then silence. No words, no voice, no music."
-  },
-  {
-   "type": "music",
-   "name": "mus_gold",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Showtime]",
-      "duration_ms": 5000,
-      "positive_styles": [
-       "instrumental",
-       "1950s Hollywood big band swing",
-       "120 BPM",
-       "E-flat major",
-       "opens with one explosive brass stab and cymbal crash on the very first beat, no intro",
-       "screaming trumpets, trombones and a saxophone section",
-       "walking upright bass",
-       "swing drums with ride cymbal",
-       "glamorous, brassy, showbiz, a star makes her entrance",
-       "the brass climbs higher step by step"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "electric guitar",
-       "synthesizer",
-       "electronic",
-       "modern pop",
-       "rock"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Stop-time break]",
-      "duration_ms": 3000,
-      "positive_styles": [
-       "instrumental",
-       "1950s Hollywood big band swing",
-       "120 BPM",
-       "E-flat major",
-       "stop-time break: the whole band cuts out",
-       "only a soft brushed hi-hat keeps time",
-       "one soft plucked double bass note",
-       "hushed, teasing, holding its breath"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "electric guitar",
-       "synthesizer",
-       "electronic",
-       "modern pop",
-       "rock",
-       "loud",
-       "brass"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Shout chorus]",
-      "duration_ms": 8000,
-      "positive_styles": [
-       "instrumental",
-       "1950s Hollywood big band swing",
-       "120 BPM",
-       "E-flat major",
-       "the full band slams back in on the first beat",
-       "shout chorus, screaming high trumpets, riffing saxophones, trombone hits",
-       "driving swing drums with cymbal crashes",
-       "frenzy, flashbulbs, a mob of photographers"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "electric guitar",
-       "synthesizer",
-       "electronic",
-       "modern pop",
-       "rock"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Fall away]",
-      "duration_ms": 3000,
-      "positive_styles": [
-       "instrumental",
-       "1950s Hollywood big band swing",
-       "120 BPM",
-       "E-flat major",
-       "the band winds down and drops out player by player",
-       "a last soft cymbal and one fading bass note",
-       "the glamour draining away"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "electric guitar",
-       "synthesizer",
-       "electronic",
-       "modern pop",
-       "rock",
-       "loud"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "text": "A quiet New York side street late on a winter night in the 1950s: a very soft far-away hum of the city, a faint cold wind, one distant car passing blocks away. Sparse, calm, almost silent, even from start to end. No voices, no horns, no sirens, no music."
   }
  ]
 }
