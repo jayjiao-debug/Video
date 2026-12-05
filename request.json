@@ -1,662 +1,77 @@
 {
- "id": "yuelao-music-v9",
+ "id": "monroe-voice-01",
  "own_branch": true,
- "seal_rsa": [
-  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyyJ4RiV1JyIskDMCUU9w\nHcklLAuqe1X6cjlnunTgDkkc++0mUIAoOSR8XwYb+phkJhlqd1HxomySx5pnbwy1\n7To6Qh73wfGDkease72aGt3SlAoOfqR1NRjzGZ4RMFEmhxvZnStBPQPnTqzvXCTY\nSEDjmMqCQu6T54Otf2RrYzPKtaQAH69qRLpGmqueXQJ/34ubZVVE4rj0fr5A5WZZ\neJnfjRzspZuI9fArLDvRd+WYzQkcaxGWnXpsIdTnKwN8U+i6G+rm9Q4mgHWb2zRL\nn4Qoqm7gS4DOVzzFuVdYQp0mbPeorQR6FqPb7l8I3f4f6745CAI6CSYi3ydi/fR4\n0iBoucOFrDvJkn4BsEfNt4MNoW+7+LJ0vzjrJYmj30dhokj0DLLYBuXGC3vyzPVI\nECNAJSqB0G1XbuRXJleYcrU+UrZRmNP2+DqHCNBJ96a5qlKaSbSowGp/U5cn/PiS\n+4LsXnsx6Stmmek7orunNKaSJn2/GbU5cWTGV7mGMXOdAgMBAAE=\n-----END PUBLIC KEY-----\n",
-  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7ipGvGr+/aVGw4GnMFmf\niAmdTASNCEssxvAJ2UfgXzspQxVbt86U00WY1nd6Muttme/vlC3N7tTSqAwsU9Nw\nFliccK2bpA3uvIlOiCLL9g2VX2jJTZamYSd5xY0xh3l9zM+AkMRlWvjjOWv4kFIf\noBwBx7ugTO60F5nh96niAaflogGBCVDaLTgD8lzmJw7eukR3uIH+D+fNoiI6sfo5\nBMeh0L7OINd2udi1r4Hm7S318MP/2fc9z7wXYnxEVARUHiE27JuLEld/XSLq8s7k\nqSOu/DUCd5m276BpUyvcjXZ4D70wvImPyoeTs+EJBc3vkeoR+itnyG3BQR+kSNTW\nTsOUxuimB8OOzUnOjsl7pVRqYx1bXUMwAB//BhQE2sSOB/7oWynR2HNHRfzl0iL/\nLScSFG90+RtA9xrYDOnd085tLWwzUhOfpG5pN5UV1EB5fVSOVSSV5AyR+qOlu+mq\nybrh7nKhSLksk66toaYkZICZTgDu6XJpPXm37UoXEUH9AgMBAAE=\n-----END PUBLIC KEY-----\n"
- ],
- "tag": true,
- "settle": 300,
+ "words": true,
  "items": [
   {
-   "type": "music",
-   "name": "mus_ab",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Tangled up]",
-      "duration_ms": 8633,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "mischievous tiptoeing pizzicato strings",
-       "comic suspense",
-       "a god caught in a tangle of red threads",
-       "staccato",
-       "playful",
-       "104 BPM",
-       "D major pentatonic"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "dark",
-       "epic"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Title theme]",
-      "duration_ms": 11900,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "bright catchy main theme on dizi",
-       "bouncy",
-       "fawning and eager comedy",
-       "Chinese variety show title music",
-       "light hand drums",
-       "104 BPM",
-       "D major pentatonic",
-       "lands on a confident accent at the end"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "rock",
-       "EDM",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Busy bureau]",
-      "duration_ms": 15767,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "busy office groove",
-       "abacus-like clicking percussion",
-       "the theme played fast and frantic",
-       "overworked",
-       "comic",
-       "112 BPM",
-       "D major pentatonic"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "rock",
-       "EDM",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Deadline]",
-      "duration_ms": 13767,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "worried comic tension",
-       "a ticking woodblock clock",
-       "low pizzicato",
-       "B minor",
-       "the deadline is midnight",
-       "nervous",
-       "112 BPM",
-       "ends abruptly"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "horror",
-       "epic orchestra"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "type": "voices",
+   "name": "lib_us_young",
+   "lang": "en",
+   "accent": "american",
+   "gender": "female",
+   "age": "young",
+   "n": 30
   },
   {
-   "type": "music",
-   "name": "mus_cd",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Storybook of legends]",
-      "duration_ms": 28567,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "proud storybook showcase",
-       "flowing dizi melody over guzheng arpeggios",
-       "small chimes",
-       "whimsical and grand in a comic way",
-       "like turning the pages of old legends",
-       "92 BPM",
-       "G major pentatonic"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "rock",
-       "EDM",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Deflated]",
-      "duration_ms": 9133,
-      "positive_styles": [
-       "instrumental",
-       "guzheng",
-       "erhu",
-       "deflated and sheepish",
-       "slow sighing erhu phrase",
-       "sparse",
-       "a clock ticking as the morning drifts away",
-       "72 BPM",
-       "E minor"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "epic",
-       "horror"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[A mother's prayer]",
-      "duration_ms": 11200,
-      "positive_styles": [
-       "instrumental",
-       "erhu",
-       "soft guzheng",
-       "temple bell at the start",
-       "incense smoke",
-       "tender and earnest",
-       "a mother praying for her daughter",
-       "warm and a little sad",
-       "76 BPM",
-       "A minor"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "epic",
-       "horror",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Off we go]",
-      "duration_ms": 6400,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "determined",
-       "the theme returns quick and resolute",
-       "rising run",
-       "building momentum",
-       "120 BPM",
-       "D major pentatonic",
-       "ends on a sudden rising swoosh"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "rock",
-       "EDM"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "type": "voices",
+   "name": "lib_breathy",
+   "lang": "en",
+   "gender": "female",
+   "search": "breathy",
+   "n": 30
   },
   {
-   "type": "music",
-   "name": "mus_ef",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Invisible in the office]",
-      "duration_ms": 13600,
-      "positive_styles": [
-       "instrumental",
-       "modern city office",
-       "soft lo-fi beat",
-       "plucky synth",
-       "a guzheng motif sneaking in",
-       "tiptoeing invisible gods",
-       "curious",
-       "96 BPM",
-       "F major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "vocals",
-       "heavy bass",
-       "aggressive",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Left swipes]",
-      "duration_ms": 11067,
-      "positive_styles": [
-       "instrumental",
-       "lo-fi beat",
-       "plucky synth",
-       "guzheng",
-       "comic disaster",
-       "sharp staccato snaps",
-       "the beat stumbles",
-       "panicky",
-       "then a sheepish deflated ending",
-       "96 BPM"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy bass",
-       "aggressive",
-       "dark",
-       "horror"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Blind date at the noodle shop]",
-      "duration_ms": 15267,
-      "positive_styles": [
-       "instrumental",
-       "awkward light bossa nova",
-       "pipa and nylon guitar",
-       "brushed drums",
-       "polite and stiff",
-       "comic awkward pauses",
-       "opens with a quick run as the afternoon flies by",
-       "100 BPM",
-       "C major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "rock",
-       "romantic strings",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Not fated yet]",
-      "duration_ms": 3867,
-      "positive_styles": [
-       "instrumental",
-       "erhu",
-       "pipa",
-       "deflating comic descending phrase",
-       "sparse",
-       "sad trombone feeling on Chinese instruments",
-       "70 BPM"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "epic",
-       "horror"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "type": "voices",
+   "name": "lib_vintage",
+   "lang": "en",
+   "gender": "female",
+   "search": "vintage",
+   "n": 20
   },
   {
-   "type": "music",
-   "name": "mus_g",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[Where is my thread]",
-      "duration_ms": 6133,
-      "positive_styles": [
-       "instrumental",
-       "night",
-       "quiet plucked strings",
-       "guzheng harmonics",
-       "nervous tiptoe",
-       "frantic but hushed",
-       "84 BPM",
-       "D minor"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "epic",
-       "horror",
-       "loud"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[You again]",
-      "duration_ms": 4500,
-      "positive_styles": [
-       "instrumental",
-       "night",
-       "a gentle celesta music box motif",
-       "soft guzheng",
-       "a small warm hint of romance",
-       "light",
-       "84 BPM",
-       "D major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "epic",
-       "loud"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Done for]",
-      "duration_ms": 4667,
-      "positive_styles": [
-       "instrumental",
-       "night",
-       "solo guzheng",
-       "slow sinking phrase",
-       "lonely",
-       "the moon",
-       "a last held low note that fades to silence",
-       "60 BPM",
-       "D minor"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "strings swell",
-       "epic",
-       "loud"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "type": "voices",
+   "name": "lib_soft",
+   "lang": "en",
+   "accent": "american",
+   "gender": "female",
+   "search": "soft",
+   "n": 20
   },
   {
-   "type": "music",
-   "name": "mus_ij",
-   "model": "music_v2_5",
-   "format": "mp3_48000_192",
-   "plan": {
-    "chunks": [
-     {
-      "text": "[The old thread]",
-      "duration_ms": 11400,
-      "positive_styles": [
-       "instrumental",
-       "hushed wonder",
-       "soft celesta",
-       "guzheng harmonics",
-       "gentle strings entering",
-       "tender and magical",
-       "starts very quietly from silence",
-       "70 BPM",
-       "D major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "drums",
-       "loud",
-       "epic",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Love theme]",
-      "duration_ms": 7333,
-      "positive_styles": [
-       "instrumental",
-       "warm gentle love theme",
-       "dizi melody",
-       "guzheng",
-       "soft strings",
-       "hopeful",
-       "an extra egg in the noodles",
-       "84 BPM",
-       "D major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "epic",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[It worked]",
-      "duration_ms": 6000,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "joyful burst",
-       "the main theme triumphant and comic",
-       "full ensemble",
-       "festive drums and cymbals",
-       "celebration",
-       "104 BPM",
-       "D major pentatonic"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "rock",
-       "EDM",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Ahem]",
-      "duration_ms": 5567,
-      "positive_styles": [
-       "instrumental",
-       "traditional Chinese instruments",
-       "guzheng",
-       "dizi bamboo flute",
-       "pipa",
-       "light woodblock",
-       "light and wry",
-       "playful",
-       "a sheepish little coda",
-       "pizzicato",
-       "104 BPM",
-       "D major pentatonic"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "dark"
-      ],
-      "context_adherence": "high"
-     },
-     {
-      "text": "[Your thread]",
-      "duration_ms": 12900,
-      "positive_styles": [
-       "instrumental",
-       "warm tender final statement of the theme",
-       "guzheng and dizi",
-       "soft strings",
-       "gentle",
-       "heartfelt",
-       "resolving to a final held chord over the last three seconds",
-       "80 BPM",
-       "D major"
-      ],
-      "negative_styles": [
-       "vocals",
-       "lyrics",
-       "singing",
-       "choir",
-       "humming",
-       "spoken words",
-       "whistling",
-       "heavy drums",
-       "epic",
-       "dark"
-      ],
-      "context_adherence": "high"
-     }
-    ]
-   }
+   "type": "design",
+   "name": "mmN1",
+   "lang": "en",
+   "model": "eleven_ttv_v3",
+   "seed": 1926,
+   "description": "A 29-year-old American woman, born and raised in Los Angeles, with a General American accent of the 1950s. This is her private, off-camera voice: soft-spoken, warm and a little low, slightly husky, plain and unhurried, with a quiet wry humour and small thoughtful pauses. Gentle and intelligent, a touch tired, never theatrical. She can lift it into a light, breathy, playful murmur when she chooses. Clear natural diction. Perfect studio audio quality.",
+   "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby."
+  },
+  {
+   "type": "design",
+   "name": "mmN2",
+   "lang": "en",
+   "model": "eleven_ttv_v3",
+   "seed": 1955,
+   "description": "A young American woman in her late twenties from Southern California, General American accent, mid twentieth century. A light, gentle, medium-pitched voice with a soft grain, shy and sincere, speaking plainly and a little hesitantly, as in a candid interview at home. Warm, vulnerable, quietly funny. Careful, clear diction from years of drama lessons. Capable of a feathery, breathy, playful tone. Perfect studio audio quality.",
+   "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby."
+  },
+  {
+   "type": "design",
+   "name": "mmM1",
+   "lang": "en",
+   "model": "eleven_ttv_v3",
+   "seed": 1956,
+   "description": "A 1950s Hollywood film star in her late twenties, American, General American accent from Los Angeles. Her famous screen voice: soft, breathy and airy, light and slightly high, almost a murmur, slow and deliberate, with every consonant carefully and delicately shaped and the ends of phrases dissolving into breath. Girlish, playful, tender and a little shy; never loud, never harsh. Underneath is a plainer, lower, warm natural voice. Perfect studio audio quality.",
+   "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby."
+  },
+  {
+   "type": "design",
+   "name": "mmM2",
+   "lang": "en",
+   "model": "eleven_ttv_v3",
+   "seed": 1962,
+   "description": "An American actress of twenty-nine with a General American accent, the golden age of Hollywood. A breathy, velvety, feather-soft voice in a medium-high register, slow and musical, with careful over-enunciated diction and a smile in it. Witty, coy and warm, with a fragile sincerity underneath. In private her voice drops lower and plainer. Clean, close microphone. Perfect studio audio quality.",
+   "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby."
   }
  ]
 }
