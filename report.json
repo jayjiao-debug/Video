@@ -1,0 +1,1820 @@
+{
+  "id": "monroe-sound-01",
+  "clips": [
+    {
+      "name": "amb_street",
+      "type": "sfx",
+      "text": "Busy New York City street in the 1950s by day, heard from the pavement: a steady rumble of old car engines rolling past, one distant car horn, many footsteps of passers-by, a low indistinct murmur of people. Even continuous ambience, no music, no clear words, no sirens.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "amb_street.mp3",
+      "bytes": 193767,
+      "seconds": 8.0,
+      "tags": [
+        [
+          "Speech",
+          0.468
+        ],
+        [
+          "Clip-clop",
+          0.15
+        ],
+        [
+          "Run",
+          0.142
+        ],
+        [
+          "Vehicle",
+          0.094
+        ],
+        [
+          "Outside, urban or manmade",
+          0.079
+        ],
+        [
+          "Horse",
+          0.062
+        ],
+        [
+          "Animal",
+          0.062
+        ],
+        [
+          "Walk, footsteps",
+          0.048
+        ]
+      ]
+    },
+    {
+      "name": "amb_scrum",
+      "type": "sfx",
+      "text": "A frantic pack of 1950s press photographers and excited fans mobbing a movie star on a city street: many men shouting over each other, women squealing, bodies jostling, a continuous loud excited hubbub that never lets up. No music, no clear words.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "amb_scrum.mp3",
+      "bytes": 193767,
+      "seconds": 8.0,
+      "tags": [
+        [
+          "Speech",
+          0.577
+        ],
+        [
+          "Animal",
+          0.18
+        ],
+        [
+          "Crowd",
+          0.128
+        ],
+        [
+          "Run",
+          0.112
+        ],
+        [
+          "Outside, urban or manmade",
+          0.076
+        ],
+        [
+          "Clip-clop",
+          0.069
+        ],
+        [
+          "Inside, public space",
+          0.056
+        ],
+        [
+          "Domestic animals, pets",
+          0.047
+        ]
+      ]
+    },
+    {
+      "name": "sfx_bulbs",
+      "type": "sfx",
+      "text": "Vintage 1950s press camera flashbulbs firing one at a time, with a second of silence between each: a sharp glassy pop with a tiny fizz, four separate pops. Close and dry. No music, no voice.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "sfx_bulbs.mp3",
+      "bytes": 145492,
+      "seconds": 6.0,
+      "tags": [
+        [
+          "Plop",
+          0.11
+        ],
+        [
+          "Arrow",
+          0.087
+        ],
+        [
+          "Sound effect",
+          0.031
+        ],
+        [
+          "Drip",
+          0.02
+        ],
+        [
+          "Whoosh, swoosh, swish",
+          0.02
+        ],
+        [
+          "Whack, thwack",
+          0.019
+        ],
+        [
+          "Ping",
+          0.019
+        ],
+        [
+          "Squish",
+          0.01
+        ]
+      ]
+    },
+    {
+      "name": "sfx_brake",
+      "type": "sfx",
+      "text": "An old 1950s taxi cab brakes hard to a sudden stop on a city street: one short squeal of tyres and a creak of the chassis. No crash, no horn, no music, no voice.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "sfx_brake.mp3",
+      "bytes": 73394,
+      "seconds": 3.0,
+      "tags": [
+        [
+          "Sound effect",
+          0.083
+        ],
+        [
+          "Scissors",
+          0.074
+        ],
+        [
+          "Speech",
+          0.059
+        ],
+        [
+          "Mouse",
+          0.059
+        ],
+        [
+          "Biting",
+          0.042
+        ],
+        [
+          "Crunch",
+          0.017
+        ],
+        [
+          "Single-lens reflex camera",
+          0.016
+        ],
+        [
+          "Chewing, mastication",
+          0.015
+        ]
+      ]
+    },
+    {
+      "name": "sfx_heels",
+      "type": "sfx",
+      "text": "A woman walking briskly in low heeled shoes on a concrete city pavement, steady even footsteps, close microphone, dry. No music, no voice, no traffic.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "sfx_heels.mp3",
+      "bytes": 145492,
+      "seconds": 6.0,
+      "tags": [
+        [
+          "Sound effect",
+          0.155
+        ],
+        [
+          "Chewing, mastication",
+          0.066
+        ],
+        [
+          "Clapping",
+          0.049
+        ],
+        [
+          "Biting",
+          0.044
+        ],
+        [
+          "Chop",
+          0.039
+        ],
+        [
+          "Crackle",
+          0.038
+        ],
+        [
+          "Crack",
+          0.024
+        ],
+        [
+          "Inside, small room",
+          0.02
+        ]
+      ]
+    },
+    {
+      "name": "sfx_gasp",
+      "type": "sfx",
+      "text": "A crowd on a city street gasps all at once in surprise, then bursts into excited chatter and a few delighted squeals. No music, no clear words.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": 0,
+      "file": "sfx_gasp.mp3",
+      "bytes": 97845,
+      "seconds": 4.0,
+      "tags": [
+        [
+          "Roar",
+          0.226
+        ],
+        [
+          "Speech",
+          0.138
+        ],
+        [
+          "Gasp",
+          0.086
+        ],
+        [
+          "Snort",
+          0.071
+        ],
+        [
+          "Sound effect",
+          0.06
+        ],
+        [
+          "Animal",
+          0.046
+        ],
+        [
+          "Groan",
+          0.024
+        ],
+        [
+          "Vehicle",
+          0.019
+        ]
+      ]
+    },
+    {
+      "name": "sfx_bump",
+      "type": "sfx",
+      "text": "Two people in heavy wool coats bump shoulders hard while walking: a dull cloth thud and a rustle of fabric. Twice, with a second of silence between. No voice, no music.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_bump.mp3",
+      "bytes": 73394,
+      "seconds": 3.0,
+      "tags": [
+        [
+          "Walk, footsteps",
+          0.037
+        ],
+        [
+          "Crackle",
+          0.033
+        ],
+        [
+          "Sound effect",
+          0.03
+        ],
+        [
+          "Flap",
+          0.025
+        ],
+        [
+          "Breaking",
+          0.023
+        ],
+        [
+          "Biting",
+          0.017
+        ],
+        [
+          "Door",
+          0.016
+        ],
+        [
+          "Rustle",
+          0.015
+        ]
+      ]
+    },
+    {
+      "name": "amb_subway",
+      "type": "sfx",
+      "text": "Heard from the top of a New York subway entrance staircase: a train arriving in the station below, its deep rumble swelling up the stairwell with a rush of air and a faint squeal of steel wheels. No music, no voice.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "amb_subway.mp3",
+      "bytes": 145492,
+      "seconds": 6.0,
+      "tags": [
+        [
+          "Snort",
+          0.517
+        ],
+        [
+          "Gasp",
+          0.159
+        ],
+        [
+          "Train",
+          0.064
+        ],
+        [
+          "Sliding door",
+          0.055
+        ],
+        [
+          "Vehicle",
+          0.052
+        ],
+        [
+          "Railroad car, train wagon",
+          0.04
+        ],
+        [
+          "Rail transport",
+          0.035
+        ],
+        [
+          "Sigh",
+          0.034
+        ]
+      ]
+    },
+    {
+      "name": "sfx_marquee",
+      "type": "sfx",
+      "text": "A row of old theatre marquee light bulbs switching on one after another in quick succession: about twelve small electric clicks and glassy tinks, evenly spaced and quickening, then a soft electric hum. No music, no voice.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_marquee.mp3",
+      "bytes": 121669,
+      "seconds": 5.0,
+      "tags": [
+        [
+          "Cash register",
+          0.351
+        ],
+        [
+          "Door",
+          0.165
+        ],
+        [
+          "Sliding door",
+          0.075
+        ],
+        [
+          "Drawer open or close",
+          0.015
+        ],
+        [
+          "Creak",
+          0.011
+        ],
+        [
+          "Speech",
+          0.009
+        ],
+        [
+          "Slam",
+          0.007
+        ],
+        [
+          "Mechanisms",
+          0.007
+        ]
+      ]
+    },
+    {
+      "name": "sfx_sticks",
+      "type": "sfx",
+      "text": "A jazz drummer counts in the band by clicking two wooden drumsticks together: four even clicks, a second of silence, then four more even clicks. Dry studio, close microphone. No drums, no music, no voice.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_sticks.mp3",
+      "bytes": 145492,
+      "seconds": 6.0,
+      "tags": [
+        [
+          "Speech",
+          0.406
+        ],
+        [
+          "Tick",
+          0.068
+        ],
+        [
+          "Scissors",
+          0.06
+        ],
+        [
+          "Tick-tock",
+          0.048
+        ],
+        [
+          "Bell",
+          0.029
+        ],
+        [
+          "Sound effect",
+          0.019
+        ],
+        [
+          "Ping",
+          0.017
+        ],
+        [
+          "Inside, small room",
+          0.014
+        ]
+      ]
+    },
+    {
+      "name": "sfx_piano",
+      "type": "sfx",
+      "text": "A single soft note struck once on a grand piano near middle C and left to ring and fade on the sustain pedal. Then, after it fades, one more single note a little higher, left to ring. Warm, close, intimate, dry room. No melody, no chords.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_piano.mp3",
+      "bytes": 145492,
+      "seconds": 6.0,
+      "tags": [
+        [
+          "Music",
+          0.189
+        ],
+        [
+          "Musical instrument",
+          0.084
+        ],
+        [
+          "Chirp tone",
+          0.063
+        ],
+        [
+          "Plucked string instrument",
+          0.049
+        ],
+        [
+          "Singing bowl",
+          0.046
+        ],
+        [
+          "Tuning fork",
+          0.044
+        ],
+        [
+          "Guitar",
+          0.042
+        ],
+        [
+          "Gong",
+          0.027
+        ]
+      ]
+    },
+    {
+      "name": "sfx_stab",
+      "type": "sfx",
+      "text": "A 1950s big band brass section, trumpets, trombones and saxophones, plays one single explosive staccato chord together with a cymbal crash, then lets it ring out in the hall. One hit only. Hollywood showbiz.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_stab.mp3",
+      "bytes": 73394,
+      "seconds": 3.0,
+      "tags": [
+        [
+          "Music",
+          0.674
+        ],
+        [
+          "Television",
+          0.658
+        ],
+        [
+          "Vehicle horn, car horn, honking",
+          0.045
+        ],
+        [
+          "Musical instrument",
+          0.036
+        ],
+        [
+          "Orchestra",
+          0.03
+        ],
+        [
+          "Sound effect",
+          0.028
+        ],
+        [
+          "Theme music",
+          0.024
+        ],
+        [
+          "Soundtrack music",
+          0.023
+        ]
+      ]
+    },
+    {
+      "name": "sfx_inhale",
+      "type": "sfx",
+      "text": "A young woman takes one slow deep breath in through parted lips, close to the microphone, intimate and soft, then silence. No words, no voice, no music.",
+      "model": "eleven_text_to_sound_v3",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "sfx_inhale.mp3",
+      "bytes": 73394,
+      "seconds": 3.0,
+      "tags": [
+        [
+          "Snort",
+          0.341
+        ],
+        [
+          "Sigh",
+          0.312
+        ],
+        [
+          "Breathing",
+          0.098
+        ],
+        [
+          "Gasp",
+          0.076
+        ],
+        [
+          "Sound effect",
+          0.048
+        ],
+        [
+          "Whoosh, swoosh, swish",
+          0.045
+        ],
+        [
+          "Speech",
+          0.02
+        ],
+        [
+          "Male speech, man speaking",
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "mus_gold",
+      "type": "music",
+      "text": "",
+      "model": "music_v2_5",
+      "status": 200,
+      "sfx": true,
+      "credits": null,
+      "file": "mus_gold.mp3",
+      "bytes": 456812,
+      "seconds": 19.03,
+      "tags": [
+        [
+          "Music",
+          0.707
+        ],
+        [
+          "Swing music",
+          0.341
+        ],
+        [
+          "Ska",
+          0.063
+        ],
+        [
+          "Drum",
+          0.024
+        ],
+        [
+          "Soundtrack music",
+          0.024
+        ],
+        [
+          "Musical instrument",
+          0.022
+        ],
+        [
+          "Percussion",
+          0.019
+        ],
+        [
+          "Bass drum",
+          0.019
+        ]
+      ]
+    }
+  ],
+  "plan": {
+    "tier": "creator",
+    "character_count": 164949,
+    "character_limit": 178898,
+    "status": "active",
+    "next_character_count_reset_unix": 1797012816,
+    "voice_slots_used": 27,
+    "voice_limit": 30
+  },
+  "usage_other": {
+    "character_count": 164949,
+    "character_limit": 178898,
+    "max_character_limit_extension": 0,
+    "max_credit_limit_extension": 0,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false,
+    "next_character_count_reset_unix": 1797012816,
+    "voice_limit": 30,
+    "voice_add_edit_counter": 18,
+    "professional_voice_limit": 1,
+    "can_extend_voice_limit": false,
+    "has_used_starter_coupon_on_account": true,
+    "has_used_creator_coupon_on_account": true
+  },
+  "models": [
+    "eleven_v4",
+    "eleven_v4_turbo",
+    "eleven_v3",
+    "eleven_v3_conversational",
+    "eleven_multilingual_v2",
+    "eleven_flash_v2_5",
+    "eleven_turbo_v2_5",
+    "eleven_turbo_v2",
+    "eleven_flash_v2",
+    "eleven_english_sts_v2",
+    "eleven_multilingual_sts_v2"
+  ],
+  "model": "eleven_v4",
+  "own_voices": [
+    {
+      "id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "L18RfXeggCdu5PiDdZD3",
+      "name": "Jigong Nainai N3 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "aoSGtfEoY6HHH0nA3hpJ",
+      "name": "Jigong Fushang R5 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "3qCP2BsvZG3N7SPg4v5D",
+      "name": "Jigong M1 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "bSrrElSWbnv1PDMh7kIQ",
+      "name": "Daiyu parrot D2 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "Dx0qIfXI6Yba6DkPrXr7",
+      "name": "Daiyu H3 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "P17wIj8JhZk1Zk4vH3o5",
+      "name": "ylF_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "lOaAOuOgE0gSPGHgl974",
+      "name": "ylF_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "NdkAsixv0SqMSGUMap2J",
+      "name": "ylF_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "StbyZLQATUVCJeVeOLtt",
+      "name": "ylE_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "ON2t5HyvnuegEN0DjDtJ",
+      "name": "ylE_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "4eNGXy34JoL2ewMMOMZ6",
+      "name": "ylE_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "esgh7FHnhAelWRImhtg7",
+      "name": "ylD_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "nSnySRnLH978MKmabaV9",
+      "name": "ylD_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "DfQAByKdbkW91PYjvgAC",
+      "name": "ylD_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "AnbfF9pFyGfb566Yo1Vq",
+      "name": "ylC_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "IJA5ZcnYtwIUVxfM3m4O",
+      "name": "ylC_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "qjgaMbq342FlaYoYmjFS",
+      "name": "ylC_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "4QUqjB17GOX3qwXM0wMN",
+      "name": "ylB_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "5NOAtUtfU5vGpoknnAXC",
+      "name": "ylB_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "dyljlQQWdlGizgQCcPqp",
+      "name": "ylB_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "BrsVpAvvyoAvhRToh69h",
+      "name": "yuelao ylA_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "kjsP29zwCBBDHioGRy4Q",
+      "name": "yuelao ylA_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "bctWDlOBHyWjIDa9TrhW",
+      "name": "yuelao ylA_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "q98Kxgzc0nMDSWQrcpa8",
+      "name": "Juno Frankenstein Creature",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "ljGjaiU0wAV9gLkUfavZ",
+      "name": "LuXun K1 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "jbWlBCyxlOi9ReBhwDUd",
+      "name": "client01-narrator",
+      "labels": {
+        "use_case": "narration",
+        "language": "zh"
+      },
+      "category": "cloned"
+    },
+    {
+      "id": "tOuLUAIdXShmWH7PEUrU",
+      "name": "zh-Julia - Young, Smooth and Neutral",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "confident",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "M0TrFmFeBJS9H4xzdk8Z",
+      "name": "zh-Steven Gor - Low, Calm and Soothing",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ZJsn5HnrE3eUbep2ia8D",
+      "name": "zh-Qiao Feng - Warm, Clear & Friendly",
+      "labels": {
+        "age": "young",
+        "use_case": "entertainment_tv",
+        "gender": "male",
+        "descriptive": "casual",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "54Cze5LrTSyLgbO6Fhlc",
+      "name": "zh-Caty - Droll, Wry and Dry",
+      "labels": {
+        "age": "young",
+        "use_case": "characters_animation",
+        "gender": "female",
+        "descriptive": "sassy",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "lt7GBaCoAHWbT7JSZ5Xs",
+      "name": "zh-Xinghe Jiang - Magnetic Conversationa",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "TPIitICAZ8CqlGZ81AKm",
+      "name": "zh-Elen Kuragina – Golden & Dangerous",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "characters_animation",
+        "gender": "female",
+        "descriptive": "excited",
+        "language": "ru",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "1qEiC6qsybMkmnNdVMbK",
+      "name": "hi-Monika Sogam - Calm and Natural",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "professional",
+        "language": "hi",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "u0TsaWvt0v8migutHM3M",
+      "name": "ar-Ghizlane - Smooth, Distinctive and Ca",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "language": "ar",
+        "accent": "modern standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ko0CPqOV7GGUcPkJMPej",
+      "name": "it-Vera - Calm, Influential and Balanced",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "confident",
+        "language": "it",
+        "accent": "milanese"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "iw7467blzNLEVe32avRC",
+      "name": "pt-Alcione - Soft, Energetic and Tender",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "pt",
+        "accent": "brazilian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "qHkrJuifPpn95wK3rm2A",
+      "name": "es-Andrea - Polite, Cheerful and Calm",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "es",
+        "accent": "latin american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "JYyJjNPfmNJdaby8LdZs",
+      "name": "es-Marlene - Melodic, Pleasant and Brigh",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "cute",
+        "language": "es",
+        "accent": "mexican"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "CaJslL1xziwefCeTNzHv",
+      "name": "es-Cristina Campos - Friendly and Soft",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "es",
+        "accent": "latin american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "2rigMbVWLdqtBSCahJFX",
+      "name": "es-Tatiana Martin - Wise-speaking, calm",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "es",
+        "accent": "latin american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "KYiVPerWcenyBTIvWbfY",
+      "name": "hi-Sia - Friendly, Helpful and Reassurin",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "pleasant",
+        "language": "hi",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "OtEfb2LVzIE45wdYe54M",
+      "name": "hi-Zara - Soft, Professional and Gentle",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "classy",
+        "language": "hi",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "XTa3iQyMA6f1qrI4F6kZ",
+      "name": "ar-Sara - Soft, Expressive, and Warm",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "ar",
+        "accent": "modern standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "gfKKsLN1k0oYYN9n2dXX",
+      "name": "it-Violetta - Ringing, Bright and Joyful",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "professional",
+        "language": "it",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "33B4UnXyTNbgLmdEDh5P",
+      "name": "pt-Keren - Sweet, Vibrant and Rhythmic",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "excited",
+        "language": "pt",
+        "accent": "brazilian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "5vkxOzoz40FrElmLP4P7",
+      "name": "es-Gaby - Friendly, Expressive and Vibra",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "es",
+        "accent": "peruvian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "9Godp7dNohUvXk6qp0gS",
+      "name": "es-Regina - Contact Center",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "es",
+        "accent": "mexican"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "kPzsL2i3teMYv0FxEYQ6",
+      "name": "en-Brittney - Social Media Voice - Fun, ",
+      "labels": {
+        "age": "young",
+        "use_case": "social_media",
+        "gender": "female",
+        "descriptive": "upbeat",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "vZZLclMx4wouUtKBRfZn",
+      "name": "zh-Jin - Clear, Warm and Casual",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "casual",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "PaZ8laODC1yRxHTPYJFh",
+      "name": "el-Christos - Casual, Calm and Serious",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "confident",
+        "language": "el",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "QpnXVbX7RkmUGDwpJh5v",
+      "name": "el-Talos",
+      "labels": {
+        "age": "old",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "el",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "n0vzWypeCK1NlWPVwhOc",
+      "name": "el-Theos - Narrational, Assertive and Wa",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "professional",
+        "language": "el",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "2OcnG4mH3jIMtWz3vKus",
+      "name": "zh-Wolf Spencer - Rough and Deep",
+      "labels": {
+        "age": "old",
+        "use_case": "characters_animation",
+        "gender": "male",
+        "descriptive": "professional",
+        "language": "de",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "APSIkVZudNbPAwyPoeVO",
+      "name": "zh-Sage - Soothing & Gentle",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "Iqi0ix5WGtiSXX9VDZB4",
+      "name": "zh-Helen Sun - Smooth, Clear and Mature",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "informative_educational",
+        "gender": "female",
+        "descriptive": "formal",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hkfHEbBvdQFNX4uWHqRF",
+      "name": "zh-Stacy - Young, Sweet and Cute",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "pleasant",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "SF9uvIlY93SJRMdV5jeP",
+      "name": "en-Andrew Griffin - Football Commentator",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "OYTbf65OHHFELVut7v2H",
+      "name": "en-Hope - Natural, Clear and Calm",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "crisp",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "U5UjeJMsOvyhYhXfZdvZ",
+      "name": "en-Adam - Classic Scottish Storyteller",
+      "labels": {
+        "age": "old",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "crisp",
+        "language": "en",
+        "accent": "scottish"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "keLVje3aBMuRpxuu0bqO",
+      "name": "en-Crofty - Energetic Radio Host",
+      "labels": {
+        "use_case": "advertisement",
+        "gender": "male",
+        "descriptive": "professional",
+        "language": "en",
+        "accent": "scottish"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "yj30vwTGJxSHezdAGsv9",
+      "name": "en-Jessa - Easygoing and Effortless",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "h1i3CVVBUuF6s46cxUGG",
+      "name": "en-Andy Lin - Gentle and Friendly Narrat",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "gentle",
+        "language": "en",
+        "accent": "chinese"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ZthjuvLPty3kTMaNKVKb",
+      "name": "en-Peter",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "confident",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "W71zT1VwIFFx3mMGH2uZ",
+      "name": "it-MarcoTrox - Warm, Balanced and Polish",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "intense",
+        "language": "it",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "gUbIduqGzBP438teh4ZA",
+      "name": "en-Lewis - Friendly, Calm, and Full",
+      "labels": {
+        "age": "young",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "en",
+        "accent": "scottish"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "MFZUKuGQUsGJPQjTS4wC",
+      "name": "en-Jon - Warm & Grounded Storyteller",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hZTuv9Zqrq4yHYrEmF1r",
+      "name": "zh-Adam Li -  Deep, Steady and Calm",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "deep",
+        "language": "zh",
+        "accent": "singapore mandarin"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "YxbjaPemDJV2xlfvkiIG",
+      "name": "zh-Yun - Elegant, Sweet and Gentle",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "zh",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "NxUQ5SgevJvRsX9HsM0O",
+      "name": "en-Wenchang - Chinese accent",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "informative_educational",
+        "gender": "male",
+        "descriptive": "chill",
+        "language": "en",
+        "accent": "chinese"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6OzrBCQf8cjERkYgzSg8",
+      "name": "en-Young Jamal",
+      "labels": {
+        "age": "young",
+        "use_case": "social_media",
+        "gender": "male",
+        "descriptive": "chill",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "iLVmqjzCGGvqtMCk6vVQ",
+      "name": "en-Antonio - Lively, Engaging and Energe",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "en",
+        "accent": "italian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "y6p0SvBlfEe2MH4XN7BP",
+      "name": "en-Hugh - Rhythmic and Engaging Storytel",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "casual",
+        "language": "en",
+        "accent": "scottish"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "NOpBlnGInO9m6vDvFkFC",
+      "name": "en-Spuds Oxley - Grandpa ",
+      "labels": {
+        "age": "old",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "gentle",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6vTyAgAT8PncODBcLjRf",
+      "name": "fr-Claire - Warm, Pretty and Charming",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "casual",
+        "language": "fr",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "aQROLel5sQbj1vuIVi6B",
+      "name": "fr-Nicolas - Narrator",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "professional",
+        "language": "fr",
+        "accent": "parisian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "v3V1d2rk6528UrLKRuy8",
+      "name": "de-Susi - Effortless and Confident",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "de",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "FTNCalFNG5bRnkkaP5Ug",
+      "name": "de-Otto - Casual and Normal",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "de",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ymDCYd8puC7gYjxIamPt",
+      "name": "ru-Marina - Soft, Clear and Warm",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "descriptive": "calm",
+        "language": "ru",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "3EuKHIEZbSzrHGNmdYsx",
+      "name": "ru-Nikolay - Confident, Clear and Engagi",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "social_media",
+        "gender": "male",
+        "descriptive": "confident",
+        "language": "ru",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "n1PvBOwxb8X6m7tahp2h",
+      "name": "Michael C. Vincent - Suspenseful Storyteller",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "serious",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6FiCmD8eY5VyjOdG5Zjk",
+      "name": "Adam - Deep English Story Voice",
+      "labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "gender": "male",
+        "descriptive": "calm",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "UgBBYS2sOqTuMpoF3BR0",
+      "name": "Mark - Natural Conversations",
+      "labels": {
+        "age": "young",
+        "use_case": "conversational",
+        "gender": "male",
+        "descriptive": "casual",
+        "language": "en",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "RABOvaPec1ymXz02oDQi",
+      "name": "Anika - Sweet, Lively and Warm",
+      "labels": {
+        "age": "young",
+        "use_case": "social_media",
+        "gender": "female",
+        "descriptive": "upbeat",
+        "language": "hi",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hpp4J3VqNfWAUOO0d1Us",
+      "name": "Bella - Professional, Bright, Warm",
+      "labels": {
+        "accent": "american",
+        "use_case": "informative_educational",
+        "descriptive": "professional",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "CwhRBWXzGAHq8TQ4Fs17",
+      "name": "Roger - Laid-Back, Casual, Resonant",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "classy",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah - Mature, Reassuring, Confident",
+      "labels": {
+        "accent": "american",
+        "use_case": "entertainment_tv",
+        "descriptive": "professional",
+        "gender": "female",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "FGY2WhTYpPnrIDTdsKH5",
+      "name": "Laura - Enthusiast, Quirky Attitude",
+      "labels": {
+        "accent": "american",
+        "use_case": "social_media",
+        "descriptive": "sassy",
+        "gender": "female",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "IKne3meq5aSn9XLyUdCD",
+      "name": "Charlie - Deep, Confident, Energetic",
+      "labels": {
+        "accent": "australian",
+        "use_case": "conversational",
+        "descriptive": "hyped",
+        "gender": "male",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "JBFqnCBsd6RMkjVDRZzb",
+      "name": "George - Warm, Captivating Storyteller",
+      "labels": {
+        "accent": "british",
+        "use_case": "narrative_story",
+        "descriptive": "mature",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "N2lVS1w4EtoT3dr4eOWO",
+      "name": "Callum - Husky Trickster",
+      "labels": {
+        "accent": "american",
+        "use_case": "characters_animation",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "SAz9YHcvj6GT2YYXdXww",
+      "name": "River - Relaxed, Neutral, Informative",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "calm",
+        "gender": "neutral",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "SOYHLrjzK2X1ezoPC6cr",
+      "name": "Harry - Fierce Warrior",
+      "labels": {
+        "accent": "american",
+        "use_case": "characters_animation",
+        "descriptive": "rough",
+        "gender": "male",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "name": "Liam - Energetic, Social Media Creator",
+      "labels": {
+        "accent": "american",
+        "use_case": "social_media",
+        "descriptive": "confident",
+        "gender": "male",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "Xb7hH8MSUJpSbSDYk0k2",
+      "name": "Alice - Clear, Engaging Educator",
+      "labels": {
+        "accent": "british",
+        "use_case": "informative_educational",
+        "descriptive": "professional",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "XrExE9yKIg1WjnnlVkGX",
+      "name": "Matilda - Knowledgable, Professional",
+      "labels": {
+        "accent": "american",
+        "use_case": "informative_educational",
+        "descriptive": "upbeat",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "bIHbv24MWmeRgasZH58o",
+      "name": "Will - Relaxed Optimist",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "chill",
+        "gender": "male",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "cgSgspJ2msm6clMCkdW9",
+      "name": "Jessica - Playful, Bright, Warm",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "cute",
+        "gender": "female",
+        "age": "young",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "cjVigY5qzO86Huf0OWal",
+      "name": "Eric - Smooth, Trustworthy",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "classy",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "iP95p4xoKVk53GoZ742B",
+      "name": "Chris - Charming, Down-to-Earth",
+      "labels": {
+        "accent": "american",
+        "use_case": "conversational",
+        "descriptive": "casual",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "en"
+      },
+      "category": "premade"
+    }
+  ],
+  "plan_after": {
+    "character_count": 165334,
+    "character_limit": 178898,
+    "next_character_count_reset_unix": 1797012816
+  },
+  "usage_other_after": {
+    "character_count": 165334,
+    "character_limit": 178898,
+    "max_character_limit_extension": 0,
+    "max_credit_limit_extension": 0,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false,
+    "next_character_count_reset_unix": 1797012816,
+    "voice_limit": 30,
+    "voice_add_edit_counter": 18,
+    "professional_voice_limit": 1,
+    "can_extend_voice_limit": false,
+    "has_used_starter_coupon_on_account": true,
+    "has_used_creator_coupon_on_account": true
+  }
+}

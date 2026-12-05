@@ -1,0 +1,682 @@
+plan: {'tier': 'creator', 'character_count': 164949, 'character_limit': 178898, 'status': 'active', 'next_character_count_reset_unix': 1797012816, 'voice_slots_used': 27, 'voice_limit': 30}
+models: ['eleven_v4', 'eleven_v4_turbo', 'eleven_v3', 'eleven_v3_conversational', 'eleven_multilingual_v2', 'eleven_flash_v2_5', 'eleven_turbo_v2_5', 'eleven_turbo_v2', 'eleven_flash_v2', 'eleven_english_sts_v2', 'eleven_multilingual_sts_v2']
+model: eleven_v4
+{"name": "amb_street", "type": "sfx", "text": "Busy New York City street in the 1950s by day, heard from the pavement: a steady rumble of old car engines rolling past, one distant car horn, many footsteps of passers-by, a low indistinct murmur of people. Even continuous ambience, no music, no clear words, no sirens.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "amb_street.mp3", "bytes": 193767}
+{"name": "amb_scrum", "type": "sfx", "text": "A frantic pack of 1950s press photographers and excited fans mobbing a movie star on a city street: many men shouting over each other, women squealing, bodies jostling, a continuous loud excited hubbub that never lets up. No music, no clear words.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "amb_scrum.mp3", "bytes": 193767}
+{"name": "sfx_bulbs", "type": "sfx", "text": "Vintage 1950s press camera flashbulbs firing one at a time, with a second of silence between each: a sharp glassy pop with a tiny fizz, four separate pops. Close and dry. No music, no voice.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "sfx_bulbs.mp3", "bytes": 145492}
+{"name": "sfx_brake", "type": "sfx", "text": "An old 1950s taxi cab brakes hard to a sudden stop on a city street: one short squeal of tyres and a creak of the chassis. No crash, no horn, no music, no voice.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "sfx_brake.mp3", "bytes": 73394}
+{"name": "sfx_heels", "type": "sfx", "text": "A woman walking briskly in low heeled shoes on a concrete city pavement, steady even footsteps, close microphone, dry. No music, no voice, no traffic.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "sfx_heels.mp3", "bytes": 145492}
+{"name": "sfx_gasp", "type": "sfx", "text": "A crowd on a city street gasps all at once in surprise, then bursts into excited chatter and a few delighted squeals. No music, no clear words.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": 0, "file": "sfx_gasp.mp3", "bytes": 97845}
+{"name": "sfx_bump", "type": "sfx", "text": "Two people in heavy wool coats bump shoulders hard while walking: a dull cloth thud and a rustle of fabric. Twice, with a second of silence between. No voice, no music.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_bump.mp3", "bytes": 73394}
+{"name": "amb_subway", "type": "sfx", "text": "Heard from the top of a New York subway entrance staircase: a train arriving in the station below, its deep rumble swelling up the stairwell with a rush of air and a faint squeal of steel wheels. No music, no voice.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "amb_subway.mp3", "bytes": 145492}
+{"name": "sfx_marquee", "type": "sfx", "text": "A row of old theatre marquee light bulbs switching on one after another in quick succession: about twelve small electric clicks and glassy tinks, evenly spaced and quickening, then a soft electric hum. No music, no voice.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_marquee.mp3", "bytes": 121669}
+{"name": "sfx_sticks", "type": "sfx", "text": "A jazz drummer counts in the band by clicking two wooden drumsticks together: four even clicks, a second of silence, then four more even clicks. Dry studio, close microphone. No drums, no music, no voice.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_sticks.mp3", "bytes": 145492}
+{"name": "sfx_piano", "type": "sfx", "text": "A single soft note struck once on a grand piano near middle C and left to ring and fade on the sustain pedal. Then, after it fades, one more single note a little higher, left to ring. Warm, close, intimate, dry room. No melody, no chords.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_piano.mp3", "bytes": 145492}
+{"name": "sfx_stab", "type": "sfx", "text": "A 1950s big band brass section, trumpets, trombones and saxophones, plays one single explosive staccato chord together with a cymbal crash, then lets it ring out in the hall. One hit only. Hollywood showbiz.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_stab.mp3", "bytes": 73394}
+{"name": "sfx_inhale", "type": "sfx", "text": "A young woman takes one slow deep breath in through parted lips, close to the microphone, intimate and soft, then silence. No words, no voice, no music.", "model": "eleven_text_to_sound_v3", "status": 200, "sfx": true, "credits": null, "file": "sfx_inhale.mp3", "bytes": 73394}
+{"name": "mus_gold", "type": "music", "text": "", "model": "music_v2_5", "status": 200, "sfx": true, "credits": null, "file": "mus_gold.mp3", "bytes": 456812}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 11429.23it/s]
+amb_street [['Speech', 0.468], ['Clip-clop', 0.15], ['Run', 0.142], ['Vehicle', 0.094], ['Outside, urban or manmade', 0.079], ['Horse', 0.062], ['Animal', 0.062], ['Walk, footsteps', 0.048]]
+amb_scrum [['Speech', 0.577], ['Animal', 0.18], ['Crowd', 0.128], ['Run', 0.112], ['Outside, urban or manmade', 0.076], ['Clip-clop', 0.069], ['Inside, public space', 0.056], ['Domestic animals, pets', 0.047]]
+sfx_bulbs [['Plop', 0.11], ['Arrow', 0.087], ['Sound effect', 0.031], ['Drip', 0.02], ['Whoosh, swoosh, swish', 0.02], ['Whack, thwack', 0.019], ['Ping', 0.019], ['Squish', 0.01]]
+sfx_brake [['Sound effect', 0.083], ['Scissors', 0.074], ['Speech', 0.059], ['Mouse', 0.059], ['Biting', 0.042], ['Crunch', 0.017], ['Single-lens reflex camera', 0.016], ['Chewing, mastication', 0.015]]
+sfx_heels [['Sound effect', 0.155], ['Chewing, mastication', 0.066], ['Clapping', 0.049], ['Biting', 0.044], ['Chop', 0.039], ['Crackle', 0.038], ['Crack', 0.024], ['Inside, small room', 0.02]]
+sfx_gasp [['Roar', 0.226], ['Speech', 0.138], ['Gasp', 0.086], ['Snort', 0.071], ['Sound effect', 0.06], ['Animal', 0.046], ['Groan', 0.024], ['Vehicle', 0.019]]
+sfx_bump [['Walk, footsteps', 0.037], ['Crackle', 0.033], ['Sound effect', 0.03], ['Flap', 0.025], ['Breaking', 0.023], ['Biting', 0.017], ['Door', 0.016], ['Rustle', 0.015]]
+amb_subway [['Snort', 0.517], ['Gasp', 0.159], ['Train', 0.064], ['Sliding door', 0.055], ['Vehicle', 0.052], ['Railroad car, train wagon', 0.04], ['Rail transport', 0.035], ['Sigh', 0.034]]
+sfx_marquee [['Cash register', 0.351], ['Door', 0.165], ['Sliding door', 0.075], ['Drawer open or close', 0.015], ['Creak', 0.011], ['Speech', 0.009], ['Slam', 0.007], ['Mechanisms', 0.007]]
+sfx_sticks [['Speech', 0.406], ['Tick', 0.068], ['Scissors', 0.06], ['Tick-tock', 0.048], ['Bell', 0.029], ['Sound effect', 0.019], ['Ping', 0.017], ['Inside, small room', 0.014]]
+sfx_piano [['Music', 0.189], ['Musical instrument', 0.084], ['Chirp tone', 0.063], ['Plucked string instrument', 0.049], ['Singing bowl', 0.046], ['Tuning fork', 0.044], ['Guitar', 0.042], ['Gong', 0.027]]
+sfx_stab [['Music', 0.674], ['Television', 0.658], ['Vehicle horn, car horn, honking', 0.045], ['Musical instrument', 0.036], ['Orchestra', 0.03], ['Sound effect', 0.028], ['Theme music', 0.024], ['Soundtrack music', 0.023]]
+sfx_inhale [['Snort', 0.341], ['Sigh', 0.312], ['Breathing', 0.098], ['Gasp', 0.076], ['Sound effect', 0.048], ['Whoosh, swoosh, swish', 0.045], ['Speech', 0.02], ['Male speech, man speaking', 0.012]]
+mus_gold [['Music', 0.707], ['Swing music', 0.341], ['Ska', 0.063], ['Drum', 0.024], ['Soundtrack music', 0.024], ['Musical instrument', 0.022], ['Percussion', 0.019], ['Bass drum', 0.019]]
+[
+ {
+  "name": "amb_street",
+  "type": "sfx",
+  "text": "Busy New York City street in the 1950s by day, heard from the pavement: a steady rumble of old car engines rolling past, one distant car horn, many footsteps of passers-by, a low indistinct murmur of people. Even continuous ambience, no music, no clear words, no sirens.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "amb_street.mp3",
+  "bytes": 193767,
+  "seconds": 8.0,
+  "tags": [
+   [
+    "Speech",
+    0.468
+   ],
+   [
+    "Clip-clop",
+    0.15
+   ],
+   [
+    "Run",
+    0.142
+   ],
+   [
+    "Vehicle",
+    0.094
+   ],
+   [
+    "Outside, urban or manmade",
+    0.079
+   ],
+   [
+    "Horse",
+    0.062
+   ],
+   [
+    "Animal",
+    0.062
+   ],
+   [
+    "Walk, footsteps",
+    0.048
+   ]
+  ]
+ },
+ {
+  "name": "amb_scrum",
+  "type": "sfx",
+  "text": "A frantic pack of 1950s press photographers and excited fans mobbing a movie star on a city street: many men shouting over each other, women squealing, bodies jostling, a continuous loud excited hubbub that never lets up. No music, no clear words.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "amb_scrum.mp3",
+  "bytes": 193767,
+  "seconds": 8.0,
+  "tags": [
+   [
+    "Speech",
+    0.577
+   ],
+   [
+    "Animal",
+    0.18
+   ],
+   [
+    "Crowd",
+    0.128
+   ],
+   [
+    "Run",
+    0.112
+   ],
+   [
+    "Outside, urban or manmade",
+    0.076
+   ],
+   [
+    "Clip-clop",
+    0.069
+   ],
+   [
+    "Inside, public space",
+    0.056
+   ],
+   [
+    "Domestic animals, pets",
+    0.047
+   ]
+  ]
+ },
+ {
+  "name": "sfx_bulbs",
+  "type": "sfx",
+  "text": "Vintage 1950s press camera flashbulbs firing one at a time, with a second of silence between each: a sharp glassy pop with a tiny fizz, four separate pops. Close and dry. No music, no voice.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "sfx_bulbs.mp3",
+  "bytes": 145492,
+  "seconds": 6.0,
+  "tags": [
+   [
+    "Plop",
+    0.11
+   ],
+   [
+    "Arrow",
+    0.087
+   ],
+   [
+    "Sound effect",
+    0.031
+   ],
+   [
+    "Drip",
+    0.02
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.02
+   ],
+   [
+    "Whack, thwack",
+    0.019
+   ],
+   [
+    "Ping",
+    0.019
+   ],
+   [
+    "Squish",
+    0.01
+   ]
+  ]
+ },
+ {
+  "name": "sfx_brake",
+  "type": "sfx",
+  "text": "An old 1950s taxi cab brakes hard to a sudden stop on a city street: one short squeal of tyres and a creak of the chassis. No crash, no horn, no music, no voice.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "sfx_brake.mp3",
+  "bytes": 73394,
+  "seconds": 3.0,
+  "tags": [
+   [
+    "Sound effect",
+    0.083
+   ],
+   [
+    "Scissors",
+    0.074
+   ],
+   [
+    "Speech",
+    0.059
+   ],
+   [
+    "Mouse",
+    0.059
+   ],
+   [
+    "Biting",
+    0.042
+   ],
+   [
+    "Crunch",
+    0.017
+   ],
+   [
+    "Single-lens reflex camera",
+    0.016
+   ],
+   [
+    "Chewing, mastication",
+    0.015
+   ]
+  ]
+ },
+ {
+  "name": "sfx_heels",
+  "type": "sfx",
+  "text": "A woman walking briskly in low heeled shoes on a concrete city pavement, steady even footsteps, close microphone, dry. No music, no voice, no traffic.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "sfx_heels.mp3",
+  "bytes": 145492,
+  "seconds": 6.0,
+  "tags": [
+   [
+    "Sound effect",
+    0.155
+   ],
+   [
+    "Chewing, mastication",
+    0.066
+   ],
+   [
+    "Clapping",
+    0.049
+   ],
+   [
+    "Biting",
+    0.044
+   ],
+   [
+    "Chop",
+    0.039
+   ],
+   [
+    "Crackle",
+    0.038
+   ],
+   [
+    "Crack",
+    0.024
+   ],
+   [
+    "Inside, small room",
+    0.02
+   ]
+  ]
+ },
+ {
+  "name": "sfx_gasp",
+  "type": "sfx",
+  "text": "A crowd on a city street gasps all at once in surprise, then bursts into excited chatter and a few delighted squeals. No music, no clear words.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": 0,
+  "file": "sfx_gasp.mp3",
+  "bytes": 97845,
+  "seconds": 4.0,
+  "tags": [
+   [
+    "Roar",
+    0.226
+   ],
+   [
+    "Speech",
+    0.138
+   ],
+   [
+    "Gasp",
+    0.086
+   ],
+   [
+    "Snort",
+    0.071
+   ],
+   [
+    "Sound effect",
+    0.06
+   ],
+   [
+    "Animal",
+    0.046
+   ],
+   [
+    "Groan",
+    0.024
+   ],
+   [
+    "Vehicle",
+    0.019
+   ]
+  ]
+ },
+ {
+  "name": "sfx_bump",
+  "type": "sfx",
+  "text": "Two people in heavy wool coats bump shoulders hard while walking: a dull cloth thud and a rustle of fabric. Twice, with a second of silence between. No voice, no music.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_bump.mp3",
+  "bytes": 73394,
+  "seconds": 3.0,
+  "tags": [
+   [
+    "Walk, footsteps",
+    0.037
+   ],
+   [
+    "Crackle",
+    0.033
+   ],
+   [
+    "Sound effect",
+    0.03
+   ],
+   [
+    "Flap",
+    0.025
+   ],
+   [
+    "Breaking",
+    0.023
+   ],
+   [
+    "Biting",
+    0.017
+   ],
+   [
+    "Door",
+    0.016
+   ],
+   [
+    "Rustle",
+    0.015
+   ]
+  ]
+ },
+ {
+  "name": "amb_subway",
+  "type": "sfx",
+  "text": "Heard from the top of a New York subway entrance staircase: a train arriving in the station below, its deep rumble swelling up the stairwell with a rush of air and a faint squeal of steel wheels. No music, no voice.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "amb_subway.mp3",
+  "bytes": 145492,
+  "seconds": 6.0,
+  "tags": [
+   [
+    "Snort",
+    0.517
+   ],
+   [
+    "Gasp",
+    0.159
+   ],
+   [
+    "Train",
+    0.064
+   ],
+   [
+    "Sliding door",
+    0.055
+   ],
+   [
+    "Vehicle",
+    0.052
+   ],
+   [
+    "Railroad car, train wagon",
+    0.04
+   ],
+   [
+    "Rail transport",
+    0.035
+   ],
+   [
+    "Sigh",
+    0.034
+   ]
+  ]
+ },
+ {
+  "name": "sfx_marquee",
+  "type": "sfx",
+  "text": "A row of old theatre marquee light bulbs switching on one after another in quick succession: about twelve small electric clicks and glassy tinks, evenly spaced and quickening, then a soft electric hum. No music, no voice.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_marquee.mp3",
+  "bytes": 121669,
+  "seconds": 5.0,
+  "tags": [
+   [
+    "Cash register",
+    0.351
+   ],
+   [
+    "Door",
+    0.165
+   ],
+   [
+    "Sliding door",
+    0.075
+   ],
+   [
+    "Drawer open or close",
+    0.015
+   ],
+   [
+    "Creak",
+    0.011
+   ],
+   [
+    "Speech",
+    0.009
+   ],
+   [
+    "Slam",
+    0.007
+   ],
+   [
+    "Mechanisms",
+    0.007
+   ]
+  ]
+ },
+ {
+  "name": "sfx_sticks",
+  "type": "sfx",
+  "text": "A jazz drummer counts in the band by clicking two wooden drumsticks together: four even clicks, a second of silence, then four more even clicks. Dry studio, close microphone. No drums, no music, no voice.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_sticks.mp3",
+  "bytes": 145492,
+  "seconds": 6.0,
+  "tags": [
+   [
+    "Speech",
+    0.406
+   ],
+   [
+    "Tick",
+    0.068
+   ],
+   [
+    "Scissors",
+    0.06
+   ],
+   [
+    "Tick-tock",
+    0.048
+   ],
+   [
+    "Bell",
+    0.029
+   ],
+   [
+    "Sound effect",
+    0.019
+   ],
+   [
+    "Ping",
+    0.017
+   ],
+   [
+    "Inside, small room",
+    0.014
+   ]
+  ]
+ },
+ {
+  "name": "sfx_piano",
+  "type": "sfx",
+  "text": "A single soft note struck once on a grand piano near middle C and left to ring and fade on the sustain pedal. Then, after it fades, one more single note a little higher, left to ring. Warm, close, intimate, dry room. No melody, no chords.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_piano.mp3",
+  "bytes": 145492,
+  "seconds": 6.0,
+  "tags": [
+   [
+    "Music",
+    0.189
+   ],
+   [
+    "Musical instrument",
+    0.084
+   ],
+   [
+    "Chirp tone",
+    0.063
+   ],
+   [
+    "Plucked string instrument",
+    0.049
+   ],
+   [
+    "Singing bowl",
+    0.046
+   ],
+   [
+    "Tuning fork",
+    0.044
+   ],
+   [
+    "Guitar",
+    0.042
+   ],
+   [
+    "Gong",
+    0.027
+   ]
+  ]
+ },
+ {
+  "name": "sfx_stab",
+  "type": "sfx",
+  "text": "A 1950s big band brass section, trumpets, trombones and saxophones, plays one single explosive staccato chord together with a cymbal crash, then lets it ring out in the hall. One hit only. Hollywood showbiz.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_stab.mp3",
+  "bytes": 73394,
+  "seconds": 3.0,
+  "tags": [
+   [
+    "Music",
+    0.674
+   ],
+   [
+    "Television",
+    0.658
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.045
+   ],
+   [
+    "Musical instrument",
+    0.036
+   ],
+   [
+    "Orchestra",
+    0.03
+   ],
+   [
+    "Sound effect",
+    0.028
+   ],
+   [
+    "Theme music",
+    0.024
+   ],
+   [
+    "Soundtrack music",
+    0.023
+   ]
+  ]
+ },
+ {
+  "name": "sfx_inhale",
+  "type": "sfx",
+  "text": "A young woman takes one slow deep breath in through parted lips, close to the microphone, intimate and soft, then silence. No words, no voice, no music.",
+  "model": "eleven_text_to_sound_v3",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "sfx_inhale.mp3",
+  "bytes": 73394,
+  "seconds": 3.0,
+  "tags": [
+   [
+    "Snort",
+    0.341
+   ],
+   [
+    "Sigh",
+    0.312
+   ],
+   [
+    "Breathing",
+    0.098
+   ],
+   [
+    "Gasp",
+    0.076
+   ],
+   [
+    "Sound effect",
+    0.048
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.045
+   ],
+   [
+    "Speech",
+    0.02
+   ],
+   [
+    "Male speech, man speaking",
+    0.012
+   ]
+  ]
+ },
+ {
+  "name": "mus_gold",
+  "type": "music",
+  "text": "",
+  "model": "music_v2_5",
+  "status": 200,
+  "sfx": true,
+  "credits": null,
+  "file": "mus_gold.mp3",
+  "bytes": 456812,
+  "seconds": 19.03,
+  "tags": [
+   [
+    "Music",
+    0.707
+   ],
+   [
+    "Swing music",
+    0.341
+   ],
+   [
+    "Ska",
+    0.063
+   ],
+   [
+    "Drum",
+    0.024
+   ],
+   [
+    "Soundtrack music",
+    0.024
+   ],
+   [
+    "Musical instrument",
+    0.022
+   ],
+   [
+    "Percussion",
+    0.019
+   ],
+   [
+    "Bass drum",
+    0.019
+   ]
+  ]
+ }
+]
+vault sealed (rsa) 14 files for 3 keys
