@@ -66,6 +66,31 @@ export const endOf = (id: string) => line(id).to;
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+/** GETTING UP FROM A STEP, AND DOWN ONTO IT. The rig cannot rise from a seat with its feet on the ground: a seat that
+ *  rises under it leaves the legs hanging in the air, and a coat becomes a ragged bell over them (scene E's second
+ *  stills). So for the first `r0` of the move she leans forward where she sits, and then it is the STANDING figure that
+ *  comes up: from `low` (low over her feet: sunk, the films' way of kneeling; a point where the step she sat on hides
+ *  her legs, and her coat's hem is just above the step her feet are on) to `stand`. r = 0 sitting .. 1 on her feet,
+ *  linear in time (run it backwards to sit down). Gives: sit (the rig sits on its seat this frame), at (the standing
+ *  figure's feet), lean (degrees forward, for RigState.lean.pitch). */
+export const getUp = (r: number, low: THREE.Vector3, stand: THREE.Vector3, o: { r0?: number; lean?: number } = {}) => {
+  const r0 = o.r0 ?? 0.28, L = o.lean ?? 14, k = clamp01(r);
+  if (k < r0) return { sit: true, at: stand.clone(), lean: L * smooth(k / r0) };
+  const e = smooth((k - r0) / (1 - r0));
+  return { sit: false, at: low.clone().lerp(stand, e), lean: L * (1 - e) };
+};
+/** HANDS THAT GO SOMEWHERE AND COME BACK: [where, how far there 0..1, by way of] per hand, from where the pose itself
+ *  has the hand. Straight there on a small arc out in front of her; or, with a `via`, to that point first (a hand that
+ *  goes straight from her belt to her face passes her own shoulder, and the arm folds up double beside it: a wing). Call
+ *  it after the figure was put once WITHOUT hands and the world was updated (the rig's own hands are read), then put
+ *  the figure again with the hands it gives. */
+export type Reach = [THREE.Vector3, number, THREE.Vector3?];
+export const reachHands = (rig: { handWorld(i: 0 | 1): THREE.Vector3 }, facing: number, right: Reach | null, left: Reach | null): [THREE.Vector3 | null, THREE.Vector3 | null] => {
+  const fwd = new THREE.Vector3(Math.sin(facing), 0, Math.cos(facing));
+  const way = (b: THREE.Vector3, [to, k, via]: Reach) =>
+    via ? (k < 0.5 ? b.lerp(via, k * 2) : via.clone().lerp(to, k * 2 - 1)) : b.lerp(to, k).addScaledVector(fwd, 0.11 * Math.sin(Math.PI * clamp01(k)));
+  return [right ? way(rig.handWorld(0).clone(), right) : null, left ? way(rig.handWorld(1).clone(), left) : null];
+};
 /** 0..1 up over n frames from `on`, down over m frames to `off` */
 export const win = (f: number, on: number, off: number, n = 8, m = n) => Math.min(smooth((f - on) / n), 1 - smooth((f - (off - m)) / m));
 /** an impulse at `on` that dies over n frames (1 on the first frame) */

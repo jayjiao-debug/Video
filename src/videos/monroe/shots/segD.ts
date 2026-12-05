@@ -33,6 +33,7 @@ import { PLAIN, GOLDEN, BLOOM, mixGrade } from "../look";
 import { setDef } from "../places";
 import type { RigMouth, RigPose, RigState } from "../../group/kit/rig3d";
 import type { Fig } from "../sets/kit";
+import { setSeat } from "../../../kit/acc/garb";
 import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, fig, face, talk, smooth, mix, hit, win, who, shotCam, VERBS, type ShotKey } from "./common";
 
 const S = seg("D");
@@ -121,7 +122,7 @@ const herFace = (f: number): RigState["expr"] =>
 
 export const SEG: Segment = {
   id: "D", from: S.from, to: S.to,
-  enter() {}, exit() {},
+  enter(w) { setSeat(w.actor(who("herCoatNJ")), null); }, exit(w) { setSeat(w.actor(who("herCoatNJ")), null); },
   pose(w, f) {
     const t = f / FPS, front = f >= FRONT;
     const H = her(f), fc = H.facing, sat = H.up < 0.999;
@@ -215,6 +216,8 @@ export const SEG: Segment = {
     if (f > e02 && f < STUCK + 8) st.mouth = "half";                                                        // "Gi—": her mouth stays on it
     if (talks) st.mouth = say(f);                                                                           // the scene: we don't need the words
     const rig = put(w, "herCoatNJ", st);
+    // her coat lies on the chair's seat and hangs from her knees (garb.ts setSeat), instead of standing in the chair
+    setSeat(rig, sat ? { top: SEAT, front: 0.2 } : null, fc);
     w.update();
 
     // ------------------------------------------------------------------------------------------ her case, her glass

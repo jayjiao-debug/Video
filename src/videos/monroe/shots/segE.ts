@@ -33,7 +33,7 @@ import { BE } from "./beatsE";
 import { PLAIN, GOLDEN, BLOOM } from "../look";
 import type { RigPose, RigState } from "../../group/kit/rig3d";
 import { setSeat } from "../../../kit/acc/garb";
-import { V, v3, at, ky, walkAlong, lerpA, wrapA, yawTo, accent, heads, headPop, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, hit, win, who, shotCam, shake, type ShotKey } from "./common";
+import { V, v3, at, ky, walkAlong, lerpA, wrapA, yawTo, accent, heads, headPop, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, hit, win, who, shotCam, shake, getUp, reachHands, type Reach, type ShotKey } from "./common";
 import { whip, whipSmear } from "../cam";
 
 const S = seg("E");
@@ -72,11 +72,10 @@ const L_WEST = lenOf(WEST);
 /** how far along her way west she is (m) */
 const dHer = (f: number) => Math.max(0, Math.min(L_WEST, (V_WALK * (f - GOES)) / FPS));
 
-/** GETTING UP. The rig cannot rise from a seat with its feet on the ground (a seat that rises under it leaves the legs
- *  hanging in the air, and her coat a ragged bell over them: the second stills). So she leans forward on the step for
- *  the first RISE0 of the move, and then it is the standing figure that comes up: from low over her feet (the films'
- *  way of kneeling: sunk; the steps hide her legs, her coat's hem is just above the step) to her full height. */
-const RISE0 = 0.28, LOW = CH(0.15, -1.0, STEP2 - 0.22), LEAN = 14;
+/** GETTING UP (common.ts getUp): she leans forward on the step, and then the standing figure comes up from LOW: low
+ *  over her feet, just behind the riser of the step she sat on (it hides her legs), her coat's hem just above the step
+ *  her feet are on. */
+const LOW = CH(0.15, -1.0, STEP2 - 0.22);
 type Her = {
   at: THREE.Vector3; facing: number; pose: RigPose; moving: boolean;
   /** 0 on the step .. 1 on her feet (what the lens goes up by); the rig sits; her lean forward (deg) */
@@ -85,10 +84,8 @@ type Her = {
 const her = (f: number): Her => {
   const t = f / FPS, hold = { kind: "hold", t } as RigPose;
   if (f < DOWN) {
-    const r = clamp01((f - STAND) / (STOOD - STAND)), up = smooth(r), facing = lerpA(F_SIT, F_STAND, up);
-    if (r < RISE0) return { at: STANDP.clone(), facing, pose: hold, moving: false, up, sit: true, lean: LEAN * smooth(r / RISE0) };
-    const e = smooth((r - RISE0) / (1 - RISE0));
-    return { at: LOW.clone().lerp(STANDP, e), facing, pose: hold, moving: false, up, sit: false, lean: LEAN * (1 - e) };
+    const r = clamp01((f - STAND) / (STOOD - STAND)), up = smooth(r), G = getUp(r, LOW, STANDP);
+    return { at: G.at, facing: lerpA(F_SIT, F_STAND, up), pose: hold, moving: false, up, sit: G.sit, lean: G.lean };
   }
   if (f < GOES) {
     const leg = walkAlong([STANDP, FOOTP], V_DOWN, (f - DOWN) / FPS, { endFacing: F_FOOT }), p = leg.at; p.y = stoopY(p.z);
@@ -246,19 +243,25 @@ export const SEG: Segment = {
     if (sat) st.seat = { top: TOP, floor: STEP2, front: 0.165 };
     if (H.lean > 0.01) st.lean = { pitch: H.lean };
     // WHAT HER HANDS DO: [where, how far there 0..1] per hand, from where the pose has them (clasped in front of her)
-    let right: [THREE.Vector3, number] | null = null, left: [THREE.Vector3, number] | null = null, inFront: [boolean, boolean] = [false, false];
+    let right: Reach | null = null, left: Reach | null = null, inFront: [boolean, boolean] = [false, false];
     if (!gold) {
       // the back of her hand across her eyes: once, and again
       for (const [on, a, b] of [[WIPE, -0.1, 0.07], [WIPE2, 0.08, -0.09]] as [number, number, number][]) {
         const k = win(f, on, on + 14, 5, 5);
         if (k > 0.01) { right = [rel(pe, fc, mix(a, b, smooth((f - on - 5) / 5)), 1.075, 0.2), k]; inFront = [k > 0.3, false]; }
       }
-      // on her feet: both palms down her cheeks
-      const fw = win(f, FACEWIPE, FACEWIPED, 6, 8);
-      if (fw > 0.01) { const dn = smooth((f - FACEWIPE - 5) / 10); right = [rel(p, fc, mix(-0.15, -0.13, dn), mix(1.09, 0.96, dn), mix(0.13, 0.15, dn)), fw]; left = [rel(p, fc, mix(0.15, 0.13, dn), mix(1.09, 0.96, dn), mix(0.13, 0.15, dn)), fw]; inFront = [fw > 0.3, fw > 0.3]; }
+      // on her feet: both palms down her cheeks (her hands come up together in front of her, by way of her chin, and
+      // go down the same way)
+      const fw = win(f, FACEWIPE, FACEWIPED, 7, 8);
+      if (fw > 0.01) {
+        const dn = smooth((f - FACEWIPE - 6) / 9);
+        right = [rel(p, fc, mix(-0.15, -0.13, dn), mix(1.09, 0.96, dn), mix(0.13, 0.15, dn)), fw, rel(p, fc, -0.05, 0.79, 0.23)];
+        left = [rel(p, fc, mix(0.15, 0.13, dn), mix(1.09, 0.96, dn), mix(0.13, 0.15, dn)), fw, rel(p, fc, 0.05, 0.79, 0.23)];
+        inFront = [fw > 0.55, fw > 0.55];
+      }
       // "That's a front page.": her hand starts for the knot of the scarf; 「不用。」: it stops in mid-air; and comes down
       const reach = smooth((f - REACH) / (HALT - REACH)) * (1 - smooth((f - LOWER) / (LOWERED - LOWER)));
-      if (reach > 0.01) { right = [rel(p, fc, -0.23, 0.82, 0.21), reach]; inFront = [reach > 0.3, false]; }       // (beside her jaw, a hand's width short of the scarf: lower, it read as a hand on her hip)
+      if (reach > 0.01) { right = [rel(p, fc, -0.055, 0.8, 0.22), reach]; inFront = [reach > 0.3, false]; }       // (where her hand went in the opening, just short of the knot: lower it read as a hand on her hip, out to the side as pointing)
       // this time she means it: the knot; and the scarf comes off with the flash
       if (f >= UNTIE) {
         const knot = ky(f, [[UNTIE, 0], [UNTIE + 10, 1]]), pull = smooth((f - (GOLD - 9)) / 8);
@@ -318,13 +321,9 @@ export const SEG: Segment = {
     // her coat lies on the step she sits on (and hangs from her knees), instead of standing in it like a column
     if (!gold) setSeat(rig, sat ? STEP3 : null, 0);
     if (right || left) {
-      // from where the pose itself has her hands (solved once without, then with), on an arc out in front of her: a
-      // hand that goes straight from her belt to her face passes her own shoulder, and the arm folds up double
+      // from where the pose itself has her hands (solved once without, then with: common.ts reachHands)
       w.update();
-      const fwd = V(Math.sin(fc), 0, Math.cos(fc));
-      const way = (b: THREE.Vector3, [to, k]: [THREE.Vector3, number]) => b.lerp(to, k).addScaledVector(fwd, 0.11 * Math.sin(Math.PI * k));
-      const b0 = rig.handWorld(0).clone(), b1 = rig.handWorld(1).clone();
-      st.hands = [right ? way(b0, right) : null, left ? way(b1, left) : null];
+      st.hands = reachHands(rig, fc, right, left);
       if (inFront[0] || inFront[1]) st.armFront = [inFront[0] || undefined, inFront[1] || undefined];
       put(w, figName, st);
     }

@@ -161,7 +161,7 @@ export const IntroCard: React.FC<{ f: number; from: number; to: number; zh: stri
 export const HushTag: React.FC<{ f: number; k: number }> = ({ f, k }) => {
   const c = k > 0.01 ? CAP.capOn(f) : null;
   if (!c || c.who !== "ji") return null;
-  const B = CAP.capLayout(c.zh, CAP.enShown(c)).box, px = 30, w = textW("悄悄说", px, 5) + 36, h = 50, cx = 540, y1 = Math.min(B.y0 - 12, 1372);
+  const B = CAP.capLayout(c.zh, CAP.enShown(c)).box, px = 34, w = textW("悄悄说", px, 5) + 40, h = 56, cx = 540, y1 = Math.min(B.y0 - 12, 1372);
   const sc = 0.6 + 0.4 * easeOutBack(clamp01(k * 1.4), 2.2);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -226,15 +226,15 @@ export const SelfNote: React.FC<{ f: number; from: number; to: number; word: str
   const L = life(f, from, to, 4, 6);
   if (!L || !head) return null;
   const t = L.t, out = easeIn(L.leave), px = 70, w = textW(word, px, 6);
-  const rx = head.r * 1.34, ry = head.r * 1.3;
-  // the word: under the ring, to its right, inside the phone-safe frame
-  const wy = head.y + ry + px * 0.62, wx = Math.min(head.x + rx * 0.5, (wy > 1000 ? 890 : 970) - w / 2 - 8);
+  const rx = head.r * 1.22, ry = head.r * 1.2, cx = Math.max(68 + rx, Math.min(1012 - rx, head.x));      // the ring stays inside what a phone shows (x 58 to 1024)
+  // the word: under the ring, to its right, inside the phone-safe frame (x to 970; to 890 for anything below y 1000)
+  const wy = head.y + ry + px * 0.62, wx = Math.min(cx + rx * 0.5, (wy + px * 0.55 > 1000 ? 890 : 970) - w / 2 - 8);
   const s = slap(t, 9, 1.7);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} opacity={1 - out}>
       <defs>{roughFilter("mm-note-rough", { fx: 0.08, fy: 0.08, scale: 3.4, seed: 4 })}</defs>
       <g filter="url(#mm-note-rough)">
-        <Ring cx={head.x} cy={head.y - head.r * 0.04} rx={rx} ry={ry} k={easeOut(part(t, 0, 10))} w={10} />
+        <Ring cx={cx} cy={head.y - head.r * 0.04} rx={rx} ry={ry} k={easeOut(part(t, 0, 10))} w={10} />
         {s > 0 ? (
           <g transform={`translate(${wx.toFixed(1)},${wy.toFixed(1)}) rotate(-7) scale(${s.toFixed(3)})`}>
             <text x={0} y={0} fontFamily={FONT_STACK} fontWeight={700} fontSize={px} letterSpacing={6} textAnchor="middle" dominantBaseline="central" fill={C.accent} stroke={C.paper} strokeWidth={10} strokeLinejoin="round" style={{ paintOrder: "stroke fill" } as React.CSSProperties}>{word}</text>

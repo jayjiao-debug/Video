@@ -26,7 +26,8 @@ import { BC } from "./beatsC";
 import { nudge } from "../cam";
 import { PLAIN, BLOOM } from "../look";
 import type { RigPose, RigState } from "../../group/kit/rig3d";
-import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, shotCam, who, type ShotKey } from "./common";
+import { setSeat } from "../../../kit/acc/garb";
+import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, shotCam, who, getUp, type ShotKey } from "./common";
 
 const S = seg("C");
 const CH = (x: number, z: number, y = 0) => at("church", x, y, z);
@@ -55,6 +56,13 @@ const WALK_CH = [CH(0.45, 0.9), CH(0.1, -0.3), CH(0.0, -1.75)];
  *  sits on the third */
 const SHEET = STR(-0.28, 0.42), F_SHEET = -0.8, FOOT = STR(-0.08, 0.1), STEP1 = STR(-0.08, -0.42, lvl(1)), F_SIT = 0.1;
 const SEAT_Y = 0.62, SEAT_Z = -0.6, TOPSTEP = STR(-0.02, -3.12), DOORWAY = STR(0.12, -3.85);
+/** the step she sits on, for the rig (its top under her hips), and for her coat (garb.ts setSeat: its top, and its front
+ *  edge, the riser at z -0.5): the coat lies over her lap and hangs from her knees, instead of standing in the step
+ *  like a column (she did not read as sitting) */
+const SEAT_TOP = STR(-0.08, SEAT_Z, SEAT_Y), BENCH = { top: STR(-0.08, SEAT_Z, 0.619), front: 0.1 };
+/** getting up and down (common.ts getUp): the standing figure, low over her feet, just behind that riser */
+const LOW_UP = STR(-0.08, -0.54, lvl(1) - 0.22);
+const COATS = ["herCoatShades", "herShadesRight", "herCoatNJ"];
 /** her head when she sits (for the lens) */
 const HEAD_SAT = STR(-0.08, SEAT_Z - 0.02, SEAT_Y + 0.57);
 /** the pencil on the sheet: along her line, an unsteady hand */
@@ -107,7 +115,7 @@ const herFace = (f: number): RigState["expr"] =>
 
 export const SEG: Segment = {
   id: "C", from: S.from, to: S.to,
-  enter() {}, exit() {},
+  enter(w) { for (const n of COATS) setSeat(w.actor(who(n)), null); }, exit(w) { for (const n of COATS) setSeat(w.actor(who(n)), null); },
   pose(w, f) {
     const t = f / FPS;
     const fx: Fx = { grain: 0, white: 0, dark: Math.min(smooth((f - RUSH - 2) / (DARK - RUSH - 2)), 1 - smooth((f - INSIDE - 1) / 7)) };
@@ -136,10 +144,9 @@ export const SEG: Segment = {
 
     // ------------------------------------------------------------------------------------------ her
     const figName = f < OFF ? "herCoatShades" : f < POCKET ? "herShadesRight" : "herCoatNJ";
-    const hipY = w.actor(who(figName)).dim.hipY;
     const st: Partial<RigState> = { blink: lid(t, 0), gaze: 0, expr: herFace(f) };
-    /** how far she is up from the step (0 = sitting, 1 = standing on the second step) */
-    const up = f < SITS ? 1 : f < STAND ? 1 - smooth((f - SITS - 4) / 12) : smooth((f - STAND) / (STOOD - STAND));
+    /** how far she is up from the step (0 = sitting, 1 = standing on the second step), in time */
+    const up = f < SITS + 4 ? 1 : f < STAND ? 1 - clamp01((f - SITS - 4) / 12) : clamp01((f - STAND) / (STOOD - STAND));
     let p: THREE.Vector3, fc: number, sat = false;
     if (f < CLIMB) { p = SHEET.clone(); fc = F_SHEET; st.pose = { kind: "hold", t } as RigPose; st.gaze = -1; st.lookDown = 4; }
     else if (f < SITS) {
@@ -147,13 +154,11 @@ export const SEG: Segment = {
       p = leg.at; p.y = stairY(p.z); fc = leg.facing; st.pose = leg.pose;
     } else if (f < GOUP) {
       fc = f < STAND ? lerpA(Math.PI, F_SIT, smooth((f - SITS) / 8)) : F_SIT;
-      p = STEP1.clone();
-      if (up > 0.999) st.pose = { kind: "hold", t } as RigPose;
-      else {
-        sat = true;
-        st.seat = { top: STR(-0.08, SEAT_Z + 0.18 * up, mix(SEAT_Y, lvl(1) + hipY - 0.028, up)), floor: lvl(1) };
-        st.pose = { kind: "hold", t } as RigPose;
-      }
+      // down onto the step, and up from it: she leans; the standing figure goes down behind the riser / comes up from it
+      const G = getUp(up, LOW_UP, STEP1);
+      p = G.at; st.pose = { kind: "hold", t } as RigPose;
+      if (G.lean > 0.01) st.lean = { pitch: G.lean };
+      if (G.sit) { sat = true; st.seat = { top: SEAT_TOP, floor: lvl(1), front: 0.125 }; }
     } else {
       const leg = walkAlong([STEP1, TOPSTEP, DOORWAY], 1.1, (f - GOUP - 6) / FPS, { startFacing: Math.PI });
       p = leg.at; p.y = stairY(p.z); fc = f < GOUP + 6 ? lerpA(F_SIT, Math.PI, smooth((f - GOUP) / 6)) : leg.facing; st.pose = leg.pose;
@@ -203,7 +208,7 @@ export const SEG: Segment = {
     if (f >= UPLOOK - 2 && f < DOWNLOOK + 4) st.gaze = 1;
     if ((f >= e12 + 2 && f < e12 + 9) || (f >= KNUCK + 5 && f < LIFT - 2)) st.blink = 1;                 // a long blink, before she gets up; her eyes shut while it won't come                                                       // a long blink, before she gets up
     Object.assign(st, talk("mm", f, 0));
-    put(w, figName, st);
+    setSeat(put(w, figName, st), sat ? BENCH : null, fc);
 
     w.update();
     return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "C stairs" };
