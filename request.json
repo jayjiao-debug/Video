@@ -1,97 +1,327 @@
 {
- "id": "monroe-sound-02",
+ "id": "thanks-demo-01",
  "own_branch": true,
- "seal_rsa": [
-  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuDhg1afKCF6T6HwFAE0z\n9uDkcoUIXVG4+zQj8BtYaJqHRgf7tfcNLszCJXRh8MdYT8VbGUe7XxLEqQaGNEuV\n5UhNHbULnAfpteeo//LHPbDzB4cAdPKZNRyAa0QKasSL01Sd8S1799O/7+yQCPAL\nm00J86PUDGxj4aMGAM6AsldQX7MGccD8LG+mvjP1qr0nsv4h9sqeXXs7oXkpqmwP\nV1WhxWvoq0ANHgqL3P9GajJIgq8V9AdegShyqCZk4sxTM1HKPWLEiyeOJbJkGsAb\n2VucY0QcEDLa848Y22CZgb4irdSuRe93G9CgMoR6J8rjzNxrFj+Wd4D7T63/s0Db\nyU1MuVZzreGxtmLNjer3SZl9gjnGD8zmKyPIe/9OZzQHISXjC9HqkGxDmSVXcaYQ\nlXLQ2pgEvK3RdXHeQGW/d+Tjs9aEI/W46gcoF2hFkLmbjUIwK/HvfoxCMWyo4oUH\naJLZqRkkzmOaJ69MGB3ijROG8GlDXlrYK06pn0SC+i4FAgMBAAE=\n-----END PUBLIC KEY-----\n",
-  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyyJ4RiV1JyIskDMCUU9w\nHcklLAuqe1X6cjlnunTgDkkc++0mUIAoOSR8XwYb+phkJhlqd1HxomySx5pnbwy1\n7To6Qh73wfGDkease72aGt3SlAoOfqR1NRjzGZ4RMFEmhxvZnStBPQPnTqzvXCTY\nSEDjmMqCQu6T54Otf2RrYzPKtaQAH69qRLpGmqueXQJ/34ubZVVE4rj0fr5A5WZZ\neJnfjRzspZuI9fArLDvRd+WYzQkcaxGWnXpsIdTnKwN8U+i6G+rm9Q4mgHWb2zRL\nn4Qoqm7gS4DOVzzFuVdYQp0mbPeorQR6FqPb7l8I3f4f6745CAI6CSYi3ydi/fR4\n0iBoucOFrDvJkn4BsEfNt4MNoW+7+LJ0vzjrJYmj30dhokj0DLLYBuXGC3vyzPVI\nECNAJSqB0G1XbuRXJleYcrU+UrZRmNP2+DqHCNBJ96a5qlKaSbSowGp/U5cn/PiS\n+4LsXnsx6Stmmek7orunNKaSJn2/GbU5cWTGV7mGMXOdAgMBAAE=\n-----END PUBLIC KEY-----\n",
-  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7ipGvGr+/aVGw4GnMFmf\niAmdTASNCEssxvAJ2UfgXzspQxVbt86U00WY1nd6Muttme/vlC3N7tTSqAwsU9Nw\nFliccK2bpA3uvIlOiCLL9g2VX2jJTZamYSd5xY0xh3l9zM+AkMRlWvjjOWv4kFIf\noBwBx7ugTO60F5nh96niAaflogGBCVDaLTgD8lzmJw7eukR3uIH+D+fNoiI6sfo5\nBMeh0L7OINd2udi1r4Hm7S318MP/2fc9z7wXYnxEVARUHiE27JuLEld/XSLq8s7k\nqSOu/DUCd5m276BpUyvcjXZ4D70wvImPyoeTs+EJBc3vkeoR+itnyG3BQR+kSNTW\nTsOUxuimB8OOzUnOjsl7pVRqYx1bXUMwAB//BhQE2sSOB/7oWynR2HNHRfzl0iL/\nLScSFG90+RtA9xrYDOnd085tLWwzUhOfpG5pN5UV1EB5fVSOVSSV5AyR+qOlu+mq\nybrh7nKhSLksk66toaYkZICZTgDu6XJpPXm37UoXEUH9AgMBAAE=\n-----END PUBLIC KEY-----\n"
+ "model_prefs": [
+  "eleven_v4"
  ],
- "tag": true,
- "sfx_model": "eleven_text_to_sound_v3",
  "items": [
   {
-   "type": "sfx",
-   "name": "amb_train",
-   "duration": 8,
-   "format": "mp3_44100_192",
-   "text": "Inside a rattling 1950s New York City subway car in motion, heard by a standing passenger: a steady low rumble of the wheels, a rhythmic clatter over the rail joints, the creak and squeak of the old car swaying. Even continuous ambience from the first moment to the last. No announcements, no voices, no music."
+   "type": "dialogue",
+   "name": "ty_A",
+   "lang": "zh",
+   "seed": 4242,
+   "lines": [
+    {
+     "text": "[flat, dry, deadpan] 这话我没有说过。",
+     "voice": {
+      "voice_id": "ljGjaiU0wAV9gLkUfavZ",
+      "name": "LuXun K1 (film)"
+     }
+    },
+    {
+     "text": "[whispers] 嘘——",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[softly, a little mysterious] 今天，不采访你们。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[offended, imperious] 不拍朕，拍谁？",
+     "voice": {
+      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
+      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
+      "name": "Haoran"
+     }
+    },
+    {
+     "text": "[warm, gentle] 你的一天，有1440分钟。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, sincere] 其中有几分钟，是留给我们的。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "sfx",
-   "name": "sfx_traindoors",
-   "duration": 3,
-   "format": "mp3_44100_192",
-   "text": "The sliding doors of an old 1950s subway car slam shut: a heavy metal rumble along the track and one loud clunk as the doors meet, then nothing. Close and dry. No chime, no voices, no music."
+   "type": "dialogue",
+   "name": "ty_B",
+   "lang": "zh",
+   "seed": 4242,
+   "lines": [
+    {
+     "text": "[curious, playful] 你们最好奇什么？",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[teasing, a small laugh] ……保密。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[curious] 你们还发现了什么？",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[caught out, laughing softly] 被你们发现了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, curious] 你们想看我采访谁？",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[proud, happy] 采访过了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[happy] 也采访过了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[amused, touched] 第七次了。我都看到了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[softer, a little sad] 可我就一个人，真的拍不过来。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[sincere, quiet] 对不起。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[gentle, determined] 你们点的人，我一个一个慢慢拍。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "sfx",
-   "name": "sfx_trainstop",
-   "duration": 3,
-   "format": "mp3_44100_192",
-   "text": "An old 1950s subway train brakes hard into a station: it starts at once with a long piercing squeal of steel brakes, the rumble slows and dies, and it ends with a short hiss of air. No voices, no announcements, no music."
+   "type": "dialogue",
+   "name": "ty_C",
+   "lang": "zh",
+   "seed": 4242,
+   "lines": [
+    {
+     "text": "[quiet, tender] 他们每一位，我只陪了一天。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[tender, grateful] 一路陪着我的，是你们。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, a little excited] 我们快到10万了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[amused, fond] 你们老说要给我买电池。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, shy] 这次换我，送你们一份小礼物。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[cool, raising an eyebrow, a little sardonic] 是单送我一人的，还是别人都有呢？",
+     "voice": {
+      "voice_id": "APSIkVZudNbPAwyPoeVO",
+      "name": "zh-Sage"
+     }
+    },
+    {
+     "text": "[caught, hesitant] ……还真不是人人都有。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[apologetic] 一共只做了150个。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[sincere, apologetic] 没法每个人都送到，又要说对不起了。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, inviting] 如果你一直在评论区陪着我们，",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm] 想要一个的话，私信我就好。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[warm, reassuring] 国内包邮，你一分钱都不用花。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
   },
   {
-   "type": "sfx",
-   "name": "sfx_paper",
-   "duration": 2,
-   "format": "mp3_44100_192",
-   "text": "A man snaps a big broadsheet newspaper open with one sharp flick of his wrists: a loud crisp crack of paper, then a short rustle as he settles it. Close and dry. No voice, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_door",
-   "duration": 3,
-   "format": "mp3_44100_192",
-   "text": "A heavy old wooden church door swings shut with a deep boom that echoes up a bare stairwell, and its iron latch clacks. Then silence. No voice, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_chairs",
-   "duration": 4,
-   "format": "mp3_44100_192",
-   "text": "Heard from the floor below, through a wooden ceiling: several folding chairs being scraped and dragged across bare floorboards upstairs, and the muffled murmur of a room full of people. Dull, distant, overhead. No clear words, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_creak",
-   "duration": 2,
-   "format": "mp3_44100_192",
-   "text": "In a silent room a wooden folding chair creaks once as somebody shifts their weight on it. One short dry creak, close, then silence. No voice, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "amb_hall",
-   "duration": 6,
-   "format": "mp3_44100_192",
-   "text": "A bare rehearsal hall packed with about fifty people sitting very still and watching in tense silence: the faint rustle of clothes, one small cough, a chair ticking, quiet breathing, a radiator hissing softly. A hushed, even room tone. Nobody speaks, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_claps",
-   "duration": 4,
-   "format": "mp3_44100_192",
-   "text": "In a quiet wooden hall one person claps their hands once, firmly. Two seconds of silence. Then one single clap again. Only those two separate claps, close, with a little echo of the room. No voices, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_applause",
-   "duration": 7,
-   "format": "mp3_44100_192",
-   "text": "About fifty people in a bare wooden rehearsal hall break into warm applause: a few scattered claps first, swelling quickly into strong, steady applause that keeps going to the end. Indoors, close. No cheering, no whistling, no voices, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "sfx_run",
-   "duration": 4,
-   "format": "mp3_44100_192",
-   "text": "A pack of men in leather shoes running fast along a city pavement at night, coming closer: many hurried hard footsteps, coats flapping, heavy press cameras rattling on their straps. No voices, no shouting, no music."
-  },
-  {
-   "type": "sfx",
-   "name": "amb_night",
-   "duration": 6,
-   "format": "mp3_44100_192",
-   "text": "A quiet New York side street late on a winter night in the 1950s: a very soft far-away hum of the city, a faint cold wind, one distant car passing blocks away. Sparse, calm, almost silent, even from start to end. No voices, no horns, no sirens, no music."
+   "type": "dialogue",
+   "name": "ty_D",
+   "lang": "zh",
+   "seed": 4242,
+   "lines": [
+    {
+     "text": "[whispers, playful] 还有一个小秘密。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[softly] 罗密欧和朱丽叶，有十对会拆开寄。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[softly, romantic] 分别寄给两个陌生人，编号一模一样。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[dreamy, tender] 如果你收到14号罗密欧，在某个地方，就有一个人拿着14号朱丽叶。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[quiet, fading] 最后这点电，留给这句话。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[tender, heartfelt] 谢谢你。10万那天见。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    },
+    {
+     "text": "[proud, booming] 拍好看——",
+     "voice": {
+      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
+      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
+      "name": "Haoran"
+     }
+    }
+   ]
   }
  ]
 }
