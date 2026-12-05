@@ -1107,6 +1107,7 @@
    "id": "E18",
    "scene": "E",
    "who": "mm",
+   "gain_db": -1.6,
    "zh": "自己查。",
    "en": "Look it up.",
    "screens": [
@@ -1122,6 +1123,7 @@
    "id": "E19",
    "scene": "E",
    "who": "p3",
+   "gain_db": 9.0,
    "zh": "奥……尼……怎么拼？",
    "en": "O… apostrophe… how d'you spell that?",
    "screens": [
