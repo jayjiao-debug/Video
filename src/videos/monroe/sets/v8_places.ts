@@ -405,12 +405,12 @@ export const p5Hall = (k: K): SetDef => {
   // a radiator on the right wall
   k.box(0.18, 0.6, 1.0, "#c9c2b4", [3.82, 0.35, 1.0], undefined, { r: 0.04 });
   // THE PLAYING AREA: the door flat, the table, two chairs, the bottle and glasses, the suitcase, the work light
-  doorFlat(child(k, [-0.7, 0, -4.55]), { w: 2.4, h: 2.3, open: has(k, "film") ? 1.45 : 0 });   // (the film: the door stands open; she walks in through it)
+  doorFlat(child(k, [-0.7, 0, -4.55]), { w: 2.4, h: 2.3, open: has(k, "film") ? 2.6 : 0 });   // (the film: the door stands wide open, swung back toward the flat; she walks in through it with her case)
   const tb = child(k, [0.35, 0, -3.55]);
   tb.box(0.9, 0.04, 0.6, "#6a4a32", [0, 0.62, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.bar([sx * 0.4, 0, sz * 0.25], [sx * 0.4, 0.62, sz * 0.25], 0.018, "#4e3626");
-  whiskey(child(k, [0.45, 0.64, -3.6])); glass(child(k, [0.18, 0.64, -3.45]), 0.35); glass(child(k, [0.6, 0.64, -3.38]), 0);
+  whiskey(child(k, [0.45, 0.64, -3.6])); if (!has(k, "film")) glass(child(k, [0.18, 0.64, -3.45]), 0.35); glass(child(k, [0.6, 0.64, -3.38]), 0);   // (the film: her glass is its own prop: she drinks from it)
   // (pass 2: the right-hand chair moved behind the table for Maureen; it stood at the right end, out of the play frame)
-  foldingChair(child(k, [-0.02, 0, -3.98], -0.25)); foldingChair(child(k, [-0.42, 0, -3.66], Math.PI / 2 + 0.25)); // (and the left one 17 cm out, clear of her knees; was -0.25, -3.55)
+  foldingChair(child(k, [has(k, "film") ? 0.3 : -0.02, 0, -3.98], -0.25)); foldingChair(child(k, [-0.42, 0, -3.66], Math.PI / 2 + 0.25)); // (and the left one 17 cm out, clear of her knees; was -0.25, -3.55) (the film: her partner sits 32 cm further along the table: she sits down too, and two heads need the room)
   if (!has(k, "film")) suitcase(child(k, [-0.95, 0, -3.15], 0.3));   // (the film: she carries it in: its own prop)
   workLight(child(k, [1.3, 0, -4.2], -0.55), { h: 2.15 });
   // THE CHAIRS packed to the walls: seven rows of eleven, an aisle on the right
