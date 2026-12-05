@@ -1,0 +1,4076 @@
+plan: {'tier': 'creator', 'character_count': 162412, 'character_limit': 178898, 'status': 'active', 'next_character_count_reset_unix': 1797012816, 'voice_slots_used': 26, 'voice_limit': 30}
+models: ['eleven_v4', 'eleven_v4_turbo', 'eleven_v3', 'eleven_v3_conversational', 'eleven_multilingual_v2', 'eleven_flash_v2_5', 'eleven_turbo_v2_5', 'eleven_turbo_v2', 'eleven_flash_v2', 'eleven_english_sts_v2', 'eleven_multilingual_sts_v2']
+model: eleven_v4
+{"name": "lib_us_young", "status": 200, "n": 30}
+{"name": "lib_breathy", "status": 200, "n": 30}
+{"name": "lib_vintage", "status": 200, "n": 6}
+{"name": "lib_soft", "status": 200, "n": 20}
+{"name": "mmN1", "type": "design", "status": 200, "model": "eleven_ttv_v3", "endpoint": "design", "credits": 0, "description": "A 29-year-old American woman, born and raised in Los Angeles, with a General American accent of the 1950s. This is her private, off-camera voice: soft-spoken, warm and a little low, slightly husky, plain and unhurried, with a quiet wry humour and small thoughtful pauses. Gentle and intelligent, a touch tired, never theatrical. She can lift it into a light, breathy, playful murmur when she chooses. Clear natural diction. Perfect studio audio quality.", "seed": 1926, "previews": 3}
+{"name": "mmN1_1", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "ulhc2d5UzglZ0No511Ll", "duration": 28.370791666666666, "language": "en", "file": "mmN1_1.mp3"}
+{"name": "mmN1_2", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "HKCP2qIw0PWA6Tgb5aEx", "duration": 22.989583333333332, "language": "en", "file": "mmN1_2.mp3"}
+{"name": "mmN1_3", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "CV5Pxmm1LWA7CI1ZmOuL", "duration": 22.049166666666668, "language": "en", "file": "mmN1_3.mp3"}
+{"name": "mmN2", "type": "design", "status": 200, "model": "eleven_ttv_v3", "endpoint": "design", "credits": 676, "description": "A young American woman in her late twenties from Southern California, General American accent, mid twentieth century. A light, gentle, medium-pitched voice with a soft grain, shy and sincere, speaking plainly and a little hesitantly, as in a candid interview at home. Warm, vulnerable, quietly funny. Careful, clear diction from years of drama lessons. Capable of a feathery, breathy, playful tone. Perfect studio audio quality.", "seed": 1955, "previews": 3}
+{"name": "mmN2_1", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "GoJasLy1tQ1FdJX413qe", "duration": 24.609166666666667, "language": "en", "file": "mmN2_1.mp3"}
+{"name": "mmN2_2", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "JLRhL8Xso8MrpF8DaLzk", "duration": 23.87775, "language": "en", "file": "mmN2_2.mp3"}
+{"name": "mmN2_3", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "VjrZLhroa8lwSy7hLSMw", "duration": 23.407541666666667, "language": "en", "file": "mmN2_3.mp3"}
+design failed with design eleven_ttv_v3 403 {"detail":{"type":"authorization_error","code":"forbidden","message":"Sorry, this prompt potentially doesn't follow our safety guidelines and therefore has been blocked.","status":"blocked_generation","request_id":"b6625abd90ad42fc654756ec27ec79d9"}}
+{"name": "mmM1", "type": "design", "status": 403, "model": "eleven_ttv_v3", "endpoint": "design", "credits": 0, "description": "A 1950s Hollywood film star in her late twenties, American, General American accent from Los Angeles. Her famous screen voice: soft, breathy and airy, light and slightly high, almost a murmur, slow and deliberate, with every consonant carefully and delicately shaped and the ends of phrases dissolving into breath. Girlish, playful, tender and a little shy; never loud, never harsh. Underneath is a plainer, lower, warm natural voice. Perfect studio audio quality.", "seed": 1956, "error": "{\"detail\":{\"type\":\"authorization_error\",\"code\":\"forbidden\",\"message\":\"Sorry, this prompt potentially doesn't follow our safety guidelines and therefore has been blocked.\",\"status\":\"blocked_generation\",\"request_id\":\"b6625abd90ad42fc654756ec27ec79d9\"}}"}
+{"name": "mmM2", "type": "design", "status": 200, "model": "eleven_ttv_v3", "endpoint": "design", "credits": 0, "description": "An American actress of twenty-nine with a General American accent, the golden age of Hollywood. A breathy, velvety, feather-soft voice in a medium-high register, slow and musical, with careful over-enunciated diction and a smile in it. Witty, coy and warm, with a fragile sincerity underneath. In private her voice drops lower and plainer. Clean, close microphone. Perfect studio audio quality.", "seed": 1962, "previews": 3}
+{"name": "mmM2_1", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "9aYyf0hb2UgnRIgF1m69", "duration": 29.076083333333333, "language": "en", "file": "mmM2_1.mp3"}
+{"name": "mmM2_2", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "4eqe9MMnOZ2rpFS2Sooy", "duration": 27.090791666666668, "language": "en", "file": "mmM2_2.mp3"}
+{"name": "mmM2_3", "type": "design_preview", "lang": "en", "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.", "generated_voice_id": "CJNxZ7ve8LN2YybjBj7W", "duration": 22.832833333333333, "language": "en", "file": "mmM2_3.mp3"}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[
+ {
+  "name": "lib_us_young",
+  "type": "voices",
+  "status": 200,
+  "query": {
+   "page_size": 30,
+   "language": "en",
+   "sort": "usage_character_count_1y",
+   "accent": "american",
+   "gender": "female",
+   "age": "young"
+  },
+  "voices": [
+   {
+    "name": "Brittney - Social Media Voice - Fun, Youthful & Informative",
+    "voice_id": "kPzsL2i3teMYv0FxEYQ6",
+    "public_owner_id": "e70117aeedd1f2d59cffcc96e42961819238d6ce7ec83e34fad935c7db9e95ec",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "upbeat",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "A young, vibrant female voice that is perfect for celebrity news, hot topics, and fun conversation. Great for YouTube channels, informative videos, how-to's, and more! ",
+    "usage_character_count_1y": 17151683844,
+    "cloned_by_count": 1126143,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/kPzsL2i3teMYv0FxEYQ6/4sLh92VdgT3Hppimhb4W.mp3"
+   },
+   {
+    "name": "Hope - upbeat and clear",
+    "voice_id": "tnSpp4vdxKPjI9w0GnoV",
+    "public_owner_id": "7d272ea0221fbc9ce382a3eaf4d7f907179558360d93b351ec7d344d30023cf9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "upbeat",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "",
+    "usage_character_count_1y": 11137063323,
+    "cloned_by_count": 1557155,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/tnSpp4vdxKPjI9w0GnoV/LiIyxRT1qFJ1QJPr8sWl.mp3"
+   },
+   {
+    "name": "Hope - Natural, Clear and Calm",
+    "voice_id": "OYTbf65OHHFELVut7v2H",
+    "public_owner_id": "7d272ea0221fbc9ce382a3eaf4d7f907179558360d93b351ec7d344d30023cf9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "crisp",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "",
+    "usage_character_count_1y": 8787314511,
+    "cloned_by_count": 234056,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/sD92HnMHS9WZLXKNTKxmnC8XmJ32/voices/OYTbf65OHHFELVut7v2H/kTLS0DfvlR1QTyjUzOiT.mp3"
+   },
+   {
+    "name": "Zara - The Warm, Real-World Conversationalist",
+    "voice_id": "jqcCZkN6Knx8BJ5TBdYR",
+    "public_owner_id": "14bf0419ccdd0281b4481d9e67e9ad96d1106953d3d66c7ba70a77cfb0245e40",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "Zara is a female voice, 20s–30s, blends warmth, clarity, and confident expression. Ideal for creators and brands who want their content to feel real, relatable, and human.\n\nTrained across multiple formats including storytelling, ads, social media, tutorials, and casual dialogue, Zara adapts seamlessly to your tone.\n\nWhether guiding, selling, or narrating, Zara builds trust, relatability, and connection from the very first word.\n\nFriendly, grounded, expressive - ready to elevate your content.",
+    "usage_character_count_1y": 8199082032,
+    "cloned_by_count": 359082,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/XKwEw9ihVRMYSZkGwKydUfpES0B3/voices/jqcCZkN6Knx8BJ5TBdYR/JKHbp9CMKBoqcDFfzWIf.mp3"
+   },
+   {
+    "name": "Hope - Bubbly, Gossipy and Girly",
+    "voice_id": "uYXf8XasLslADfZ2MB4u",
+    "public_owner_id": "7d272ea0221fbc9ce382a3eaf4d7f907179558360d93b351ec7d344d30023cf9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A voice that sounds like a genuine conversation — natural mmms, ahhs, chuckles, and pauses make her perfectly imperfect, like chatting with a close friend or thoughtful AI therapist. Perfect for any AI assistant, best friend, therapist, audiobook or podcast!",
+    "usage_character_count_1y": 6183382042,
+    "cloned_by_count": 287815,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/uYXf8XasLslADfZ2MB4u/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoic0Q5MkhuTUhTOVdaTFhLTlRLeG1uQzhYbUozMiIsImZpbGVuYW1lIjoiTTBVVGZORmlnSW5oejhMTWI0REEubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Chrissy - Animated, Rapid and Inviting",
+    "voice_id": "3eIAPRQVsX0VrSFmqoTf",
+    "public_owner_id": "aa545b3a942287d16ba6f9ec6219f3d1a5bf6f61ac98e21401472096563414c5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "pleasant",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Friendly, American, millenial female. Great for voiceovers, social content, or audiobooks.",
+    "usage_character_count_1y": 3980308892,
+    "cloned_by_count": 4764,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/3eIAPRQVsX0VrSFmqoTf/em41xTIZX3aGtXWtYkJ9.mp3"
+   },
+   {
+    "name": "Jessa - Easygoing and Effortless",
+    "voice_id": "yj30vwTGJxSHezdAGsv9",
+    "public_owner_id": "f995f689648bc413c1b7fb9ec8524f634e4d32f5030ee172ef6d847ba9dc5ee9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A natural, effortless, and relatable female voice with a casual, off-the-cuff style that feels genuinely real.",
+    "usage_character_count_1y": 3915915508,
+    "cloned_by_count": 463241,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/yj30vwTGJxSHezdAGsv9/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiNWhkTFRwRURiamVnNFVLMXZsOUR2bEFiSjRJMiIsImZpbGVuYW1lIjoidngzdFNRMUlrb1F5TjRycjZvbGgubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Siren - Natural realistic conversational voice",
+    "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+    "public_owner_id": "ed3ea42f4eb1cfab34c8560d6ee55ef69a190a638cc33094a90d7d3f5ef77cda",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "chill",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "This voice is perfect for podcasts, videos, social media, commercials...really ANYTHING where you need a hyper-realistic voice that sounds so chill and natural, no one would guess it's not a human.",
+    "usage_character_count_1y": 3825481970,
+    "cloned_by_count": 374652,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/cbfaa74d559547979fa92c07eae49b0f/voices/eXpIbVcVbLo8ZJQDlDnl/nvbKCMRoZnwNqgIhVjJE.mp3"
+   },
+   {
+    "name": "Jessica - Playful, Bright, Warm",
+    "voice_id": "r1KmysJdVYZjJCm4mL3b",
+    "public_owner_id": "d5a057fa67bd4518fbf13eb08503860c528f1b11bb306922220aa0c561744e90",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "upbeat",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "The old Jessica default voice you know and love! Playful, Bright, Warm, youthful, and conversational. Perfect for your project. Voiced by real voice actor Lorin Zackular.",
+    "usage_character_count_1y": 3813581834,
+    "cloned_by_count": 2576292,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/3f9696c671d04ff682b1d6019d5b62fe/voices/r1KmysJdVYZjJCm4mL3b/65478cae-a15a-4f7d-88a4-14cbc8745b2b.mp3"
+   },
+   {
+    "name": "Ivanna - Young, Versatile and Casual",
+    "voice_id": "yM93hbw8Qtvdma2wCnJG",
+    "public_owner_id": "76fb06688ef565775843b4efa41dd61de204a6cf28aa7ba86536140378d39188",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A dynamic and versatile voice, perfect for bringing your projects to life. With a youthful, fresh tone and a natural delivery, this voice captivates audiences effortlessly. Featuring a clear and neutral US English accent, it’s ideal for podcasts, narrations, e-learning, and more.",
+    "usage_character_count_1y": 3726404854,
+    "cloned_by_count": 102223,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/yM93hbw8Qtvdma2wCnJG/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiUGJLcTJpUjRPSWVoZXJBV2kyeEQzRUxLbGZlMiIsImZpbGVuYW1lIjoib01UbEJITUlPdURMd2NtN0kxdkoubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Cindy - casual narrator",
+    "voice_id": "vCHG6sKIqAbXWNNm5vpY",
+    "public_owner_id": "4989e475bffcca847fccb0ffdd45796b3f8612e23ad78051e6e206317ddb451c",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Natural, unfiltered feminine voice, mid-30s, South Florida native",
+    "usage_character_count_1y": 3339418894,
+    "cloned_by_count": 4786,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/Qae9t2058ERclThfdUOrfukGEfW2/voices/vCHG6sKIqAbXWNNm5vpY/0b41e9cd-ede3-4b1c-b6ef-e73008b82860.mp3"
+   },
+   {
+    "name": "Nichalia Schwartz - Bright and Friendly",
+    "voice_id": "XfNU2rGpBa01ckF309OY",
+    "public_owner_id": "2f06b94223212b276650562b935af0b0c3d45abc717f3fd23fa458016cf4130b",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "informative_educational",
+    "category": "high_quality",
+    "description": "Friendly, intelligent, engaging 20s-30s female American. Ideal for audiobooks, long-form narration, eLearning / e-learning, YouTube channel narration, educational material, explainers, podcasts, and corporate training videos. My natural, conversational tone includes natural speech patterns and breathing, perfect for projects requiring a clear, articulate, and warm voice that can captivate and maintain the audience's attention",
+    "usage_character_count_1y": 3273734652,
+    "cloned_by_count": 310169,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/XfNU2rGpBa01ckF309OY/kuFJZI5s8GbgYm5f0hMo.mp3"
+   },
+   {
+    "name": "Alexandra - Conversational and Natural",
+    "voice_id": "kdmDKE6EkgrWrrykO9Qt",
+    "public_owner_id": "f995f689648bc413c1b7fb9ec8524f634e4d32f5030ee172ef6d847ba9dc5ee9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "Youthful and authentic, with a conversational tone that's relatable and down-to-earth. ",
+    "usage_character_count_1y": 2957978615,
+    "cloned_by_count": 317821,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1df4b21393b74964b03d3690a173eb80/voices/kdmDKE6EkgrWrrykO9Qt/yJT6XwhJHSWv3Pb05OIk.mp3"
+   },
+   {
+    "name": "Arabella - Mysterious and Emotive",
+    "voice_id": "Z3R5wn05IrDiVCyEkUrK",
+    "public_owner_id": "9214c228369d78a4201c47897c5f0ae5a0a131cde4f51532060a37ea5d7ebd1a",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "gentle",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A young, mature female narrator with a mysterious and emotive tone, perfect for fantasy, romance, urban fantasy, and wellness.",
+    "usage_character_count_1y": 2944780326,
+    "cloned_by_count": 1088134,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/Z3R5wn05IrDiVCyEkUrK/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2N2FkYWRiN2QyYTk0ZjZlYWQ2NGU5NWY0NWJlMjI1NCIsImZpbGVuYW1lIjoiQ0JZS2FmbzVvbkllNTIzNHJBR1MubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Sami Real - Confident and Conversational",
+    "voice_id": "O4cGUVdAocn0z4EpQ9yF",
+    "public_owner_id": "24a8ea802babc19585d2579449c37c20271e7b72088a2b91809fad90e68c759e",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "sassy",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Young professional American female.",
+    "usage_character_count_1y": 2378778052,
+    "cloned_by_count": 11642,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/O4cGUVdAocn0z4EpQ9yF/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoidVVnRjBIV2NrN1BIYlpIY2YwS2lsWWZSZ3ZrMSIsImZpbGVuYW1lIjoiOTM3ZmU5YmMtY2Y4My00NmFkLTkxODAtMjQ3ZWRhM2Q1NzViLm1wMyIsInRpbWVzdGFtcCI6MTc5NjQ2MTIwMDAwMDAwMH0%3D"
+   },
+   {
+    "name": "Hope - Clear, Relatable and Charismatic",
+    "voice_id": "zGjIP4SZlMnY9m93k97r",
+    "public_owner_id": "7d272ea0221fbc9ce382a3eaf4d7f907179558360d93b351ec7d344d30023cf9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A clear, relatable, and conversational voice—easy to understand with crisp, natural delivery. Perfect for podcasts, YouTube, corporate, and educational content. Engaging, dynamic, and real!",
+    "usage_character_count_1y": 2146575789,
+    "cloned_by_count": 191148,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/sD92HnMHS9WZLXKNTKxmnC8XmJ32/voices/zGjIP4SZlMnY9m93k97r/Who63aXv5rpUn6OHVgHv.mp3"
+   },
+   {
+    "name": "Anya",
+    "voice_id": "d3MFdIuCfbAIwiu7jC4a",
+    "public_owner_id": "1511ed826fab60470163163bf836e7104cc47cbf79490939b56cef4c79caef8f",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "A warm, cute, articulate young woman with vocal fry and a clear and engaging tone. She is fun, approachable, intelligent, playful, confident, cute, and relatable. Perfect for explainer videos, eLearning, product demos, tutorials, training modules, documentaries, podcasts, commercials, YouTube, TikTok, and Instagram reels.",
+    "usage_character_count_1y": 1946696740,
+    "cloned_by_count": 47954,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4430550a3eb64c68ba173948661a3b15/voices/d3MFdIuCfbAIwiu7jC4a/0B41hjwD7LUAkQdwtJk4.mp3"
+   },
+   {
+    "name": "Elise - Warm, Natural and Engaging",
+    "voice_id": "EST9Ui6982FZPSi7gCHi",
+    "public_owner_id": "300b35287e8acc21dd12bd610b831e19b47dc75e8b8c15c2bca80cdcb776ef2d",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "pleasant",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "An easy, conversational tone suited to narrations, explainers, podcasts, and editorial content that needs clarity, warmth, and a human touch.",
+    "usage_character_count_1y": 1702738725,
+    "cloned_by_count": 331220,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/EST9Ui6982FZPSi7gCHi/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiOHJiR0R2QXhZc2hnZUtXZEk0T0U2UEhPdFFUMiIsImZpbGVuYW1lIjoiaWlTa3NSRnpuelZ5cDYwdVlGT1oubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Hope - Professional, Clear and Natural",
+    "voice_id": "WZlYpi1yf6zJhNWXih74",
+    "public_owner_id": "7d272ea0221fbc9ce382a3eaf4d7f907179558360d93b351ec7d344d30023cf9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "informative_educational",
+    "category": "high_quality",
+    "description": "A calm, confident, and authoritative voice with clear enunciation—ideal for corporate trainings, tutorials, and IVRs.",
+    "usage_character_count_1y": 1571642679,
+    "cloned_by_count": 123881,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/sD92HnMHS9WZLXKNTKxmnC8XmJ32/voices/WZlYpi1yf6zJhNWXih74/s3SNMV6LwXSMvoHFgP48.mp3"
+   },
+   {
+    "name": "Callie - Playful, Inviting and Friendly",
+    "voice_id": "7YaUDeaStRuoYg3FKsmU",
+    "public_owner_id": "1511ed826fab60470163163bf836e7104cc47cbf79490939b56cef4c79caef8f",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "cute",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "Friendly, approachable, optimistic, and sweet! Slight dry tone! Callie can be used for anything!",
+    "usage_character_count_1y": 1451889985,
+    "cloned_by_count": 47424,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4430550a3eb64c68ba173948661a3b15/voices/7YaUDeaStRuoYg3FKsmU/Q1P5AtU8XIR15XqBsxKN.mp3"
+   },
+   {
+    "name": "Lily Wolff - Expressive and Kind",
+    "voice_id": "qBDvhofpxp92JgXJxDjB",
+    "public_owner_id": "794bcf57e4038c3cff68fbfe4f2bdb281f6e6eb2294072eff865b9d3112a1953",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "pleasant",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A calm, expressive, conversational, and engaging young woman's voice that is perfect for all platforms, particularly: audiobooks, social media, podcasts, meditations, self-help guides, or for playing the sweet girl next door! ",
+    "usage_character_count_1y": 1235780138,
+    "cloned_by_count": 204503,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/72bdb9c08cad4d3da50eb849856f35d4/voices/qBDvhofpxp92JgXJxDjB/zCF3eM3r5CLzM3esEn8v.mp3"
+   },
+   {
+    "name": "Miranda - Sweet, Bubbly and Feminine",
+    "voice_id": "PoHUWWWMHFrA8z7Q88pu",
+    "public_owner_id": "afe74f90c04ae627fa4cd227d106b7050b6bead505f93e712d338fcf180f13e3",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "cute",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A sweet and bubbly young woman's voice. Perfect for bright and fun commercials or projects.",
+    "usage_character_count_1y": 1088435748,
+    "cloned_by_count": 86210,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/ZXqeDajThsaYR96DSywtY94M8Dy1/voices/PoHUWWWMHFrA8z7Q88pu/403a094a-c4e4-431f-b96a-7c63ae76508d.mp3"
+   },
+   {
+    "name": "Allison - Energetic, Clear and Bubbly",
+    "voice_id": "xctasy8XvGp2cVO9HL9k",
+    "public_owner_id": "938efb29fb9ae8e6b4ac49cebc66e30d58eda3e02ac1910d4f1c03e0a30132c5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "upbeat",
+    "use_case": "entertainment_tv",
+    "category": "high_quality",
+    "description": "Fun millennial female voice. Perfect for news, commercials, audiobooks, and relatable characters.",
+    "usage_character_count_1y": 1071413061,
+    "cloned_by_count": 229744,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/xctasy8XvGp2cVO9HL9k/lsPc4Rdz6UBSdl9vu10A.mp3"
+   },
+   {
+    "name": "Vanessa - Beach Girl",
+    "voice_id": "8DzKSPdgEQPaK5vKG0Rs",
+    "public_owner_id": "08504f2f7adf4206260a2166458936bacc9385957f11cb0d69e6879efdec2349",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "cute",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "A cute voice perfect for social media. ",
+    "usage_character_count_1y": 980589967,
+    "cloned_by_count": 169913,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/pJj966DxwEg3jXdcUkoTbMzkPsL2/voices/8DzKSPdgEQPaK5vKG0Rs/AeRt8yvbNanY84fSNvRc.mp3"
+   },
+   {
+    "name": "Liz - Educational and Expressive",
+    "voice_id": "wvk9Caj0nEx4l3I9LaR6",
+    "public_owner_id": "4df5f43b9a373714dff6f1bc48bd31f552f1e882f7cb139151b0dd71a220fea7",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Young American female with an Educational & excited Voice. ",
+    "usage_character_count_1y": 960666215,
+    "cloned_by_count": 6312,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/wvk9Caj0nEx4l3I9LaR6/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJhMWQ5ODk3NjRmNDc0YTcyOWJhMWExODIyZWQyY2Q4NCIsImZpbGVuYW1lIjoiYmNxV2dYTlg1Uk1lTUpJUHVhZmcubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Liz - Customer Service Assistant",
+    "voice_id": "uMM5TEnpKKgD758knVJO",
+    "public_owner_id": "869cc4dfd60585f144c01171dda7e734de29f9d1809afef61b7315a1fead7ac5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "professional",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "A warm, reassuring customer service assistant with over a decade of experience helping people feel heard, supported, and confident in every interaction. Known for a calm, friendly tone, thoughtful listening, and clear guidance, they create comfortable, trustworthy conversations while efficiently resolving billing, account, and service needs with care and professionalism.",
+    "usage_character_count_1y": 886888187,
+    "cloned_by_count": 6473,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/af050efbdab9479ca29e5d48c00bd675/voices/uMM5TEnpKKgD758knVJO/TWTsoNyGdIsaj1ihqlmX.mp3"
+   },
+   {
+    "name": "Brielle - Podcast girl extremely natural",
+    "voice_id": "6u6JbqKdaQy89ENzLSju",
+    "public_owner_id": "fe639c9a5594c8a388f3ddfe83cefb1944619a3e40301a9811219658c6ad399d",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "chill",
+    "use_case": "social_media",
+    "category": "high_quality",
+    "description": "Looking for a gen Z voice for social media, that is completely natural and real sounding? Nothing that is gonna have people saying \"that sounds like AI\" but is instead un-clockable?? Give Brielle a chance and you will not be disappointed.",
+    "usage_character_count_1y": 881888707,
+    "cloned_by_count": 156791,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/UtY8SzQcynWj6pnllKYZlJLRAaI3/voices/6u6JbqKdaQy89ENzLSju/3xgkujlukdHHhcsdsQsY.mp3"
+   },
+   {
+    "name": "Eve - Authentic, Energetic and Happy",
+    "voice_id": "BZgkqPqms7Kj9ulSkVzn",
+    "public_owner_id": "cab0f4a4d83ff44919f93c5d01052405fa3c50c414d1ecab061b67b0bd8d536a",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "upbeat",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "Great for V3, conversation, energetic, happy",
+    "usage_character_count_1y": 873896088,
+    "cloned_by_count": 208348,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2fb5f7f22a174a62b41adac3b2c17856/voices/BZgkqPqms7Kj9ulSkVzn/XVC95XX3UKyM8DIfXORa.mp3"
+   },
+   {
+    "name": "Veda Sky - Natural, Mindful and Caring",
+    "voice_id": "XcXEQzuLXRU9RcfWzEJt",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "crisp",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A smooth, engaging voice designed for natural, human-like conversations.\r\n\r\nVeda Sky’s conversational tone brings a personal touch to every interaction, making her ideal for virtual assistants, chatbots, and interactive platforms. Whether it’s answering questions, offering recommendations, or simply chatting, her voice feels effortless and real. Perfect for e-learning, customer support, and voice-activated devices, Veda Sky ensures every conversation flows naturally and feels comfortable.",
+    "usage_character_count_1y": 870639304,
+    "cloned_by_count": 79512,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/XcXEQzuLXRU9RcfWzEJt/nc3yiwrfwrNGi01JgyXu.mp3"
+   },
+   {
+    "name": "Ivy - Spirited, Lively, Daring",
+    "voice_id": "i4CzbCVWoqvD0P1QJCUL",
+    "public_owner_id": "db90e9d28d86510262ed2a7235586923c68c9c8ae2e533739754741e8965a616",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "Picture the radiant smile of a lovely girl, her eyes alive with the secrets of a thousand adventures.\nLet her confident voice be your guide, where every turn reveals a new treasure waiting to be discovered.\nIn the realm of her storytelling, happiness reigns supreme, and the joy of discovery knows no bounds.\nEvery word is a sparkling gem and every moment a cherished memory.",
+    "usage_character_count_1y": 804242351,
+    "cloned_by_count": 188657,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/i4CzbCVWoqvD0P1QJCUL/sn1oBYRT4QiAmOMgLkoi.mp3"
+   }
+  ]
+ },
+ {
+  "name": "lib_breathy",
+  "type": "voices",
+  "status": 200,
+  "query": {
+   "page_size": 30,
+   "language": "en",
+   "sort": "usage_character_count_1y",
+   "gender": "female",
+   "search": "breathy"
+  },
+  "voices": [
+   {
+    "name": "Empress - Smoky, Breathy, and Neutral",
+    "voice_id": "MHPwHxLx0nmGIb5Jnbly",
+    "public_owner_id": "1d0dd652d18ed32384750738d142308160a41f4c9c8b4e353ab54afcfd8f416f",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "old",
+    "descriptive": "deep",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Strong, Confident, 60-year-old Black Woman.",
+    "usage_character_count_1y": 35221293,
+    "cloned_by_count": 13600,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/MHPwHxLx0nmGIb5Jnbly/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiSERMMlh3NUdxVGF0OGZLMk1sRWVKTmJxalE0MyIsImZpbGVuYW1lIjoiZWQ0ZWE5MTctZTkzNS00NzM2LWJmNTQtMjY0YTg3NmVjMjM1Lm1wMyIsInRpbWVzdGFtcCI6MTc5NjQ2MTIwMDAwMDAwMH0%3D"
+   },
+   {
+    "name": "Crystal - Breathy, Sultry and Seductive",
+    "voice_id": "gllMMawbYGTja23oQ3Vu",
+    "public_owner_id": "1a87f11651be8127a21de480e5afc6deaab62117ad01a7341e78e725f4e89e67",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "cute",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "A pleasant sultry female voice used for audiobooks and robots, feel free to use this for all your Audio experiences. Recorded using real actual female for maximum authentic feel.",
+    "usage_character_count_1y": 32154766,
+    "cloned_by_count": 10683,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/gllMMawbYGTja23oQ3Vu/dAwvAa4Tp9or2OzMhA8Y.mp3"
+   },
+   {
+    "name": "Parshmason - Monotone and Breathy",
+    "voice_id": "2WzaAO6YhNukAkErHINV",
+    "public_owner_id": "043623fd6c6d2b51a8da5c41948b596d76005aed4ab0e3fb19e45e4db351a943",
+    "accent": "hindi",
+    "language": "en",
+    "gender": "female",
+    "age": "",
+    "descriptive": "casual",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "An old female gremlin from the underground.",
+    "usage_character_count_1y": 26406295,
+    "cloned_by_count": 1539,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/UdCpQ35ncVb7Cm1RDLW4Whfh9v02/voices/2WzaAO6YhNukAkErHINV/gfCxGwSVru1bfxk3ivvO.mp3"
+   },
+   {
+    "name": "Karla - Youthful, Soft, and Breathy",
+    "voice_id": "0TfZ4rvne3QI7UjDxVkM",
+    "public_owner_id": "706d9b7ea28ba8312f3adf599e7415ec2f550c051059cd26d348d5e61916c9b5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "excited",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Young, soft-spoken American woman with a slightly breathy voice. Great for storytelling, narration, and children's content!",
+    "usage_character_count_1y": 22025287,
+    "cloned_by_count": 15507,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/kay32SW2D5aVTtFgig9mKvsHW2h1/voices/0TfZ4rvne3QI7UjDxVkM/zqUpcF5NLplNMvpHer8T.mp3"
+   },
+   {
+    "name": "Lily - Warm, Relaxing, and Breathy",
+    "voice_id": "L1QogKoobNwLy4IaMsyA",
+    "public_owner_id": "5ce4dfa6d0deed922666eceb389d267624d74f3d6e1fe9e82501ddbc3e208986",
+    "accent": "chinese",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A quiet, mellow woman in her 20s with a tranquil, smooth voice. Her tone is delicate, slightly sweet, and airy with a touch of raspiness. Perfect for feminine voiceovers, ASMR, where a serene and charming quality is key.",
+    "usage_character_count_1y": 16768409,
+    "cloned_by_count": 5685,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/1Ow06Ji9WqN6lQ43nWEXtrmLHTw1/voices/L1QogKoobNwLy4IaMsyA/4e6be545-1a32-4304-9484-efb60b2bb7e1.mp3"
+   },
+   {
+    "name": "Sydney - Sultry, Breathy and Reassuring",
+    "voice_id": "JDPatEvlpEV4gU041hTM",
+    "public_owner_id": "929391613c398e947bb220fb41d979047751cefe4df2ac88ae0691ec04ccce8c",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "soft",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "Sydney is a young adult female voice with an American accent. Her sultry, and raspy tone is affectionate and romantic, ideal for narrating young adult romance novels or creating intimate audio messages. She also sounds like a girlfriend casually chatting on the phone. Sydney's voice is encouraging and motivating, making her perfect for ASMR, bedtime stories, and affirmations.",
+    "usage_character_count_1y": 13552103,
+    "cloned_by_count": 4180,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/1OyFVG41A4VxpjESQpCiJFRjRaA3/voices/JDPatEvlpEV4gU041hTM/ZEnw6L5qW8zOVsrpTDwT.mp3"
+   },
+   {
+    "name": "Clara - Meditative, Whispery and Breathy",
+    "voice_id": "R8MYc5Q5y0TurlOQoX88",
+    "public_owner_id": "750b98d2d9dbfb92efa2703e43127046fefb4e406695d724759bbdae1d59d4f4",
+    "accent": "british",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "whispery",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A calm, feminine, whisper-close voice perfectly engineered for tranquility. Ideal for ASMR, meditation guides, sleep stories, and intimate storytelling. Let Clara's soft, breathy, soothing tones create an immediate sense of personal comfort and gentle focus.",
+    "usage_character_count_1y": 4248060,
+    "cloned_by_count": 5141,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/e369385df2f245a1b0ea28a84bfe6b49/voices/R8MYc5Q5y0TurlOQoX88/6AlFsHZ8pXZeKIptMSUF.mp3"
+   },
+   {
+    "name": "Kymmiee Lately - Breathy and Serious",
+    "voice_id": "ZQWorBy9u2ZvWSH7feXq",
+    "public_owner_id": "9bcf004c86a20e0fe1bfaaf570bc7af3e249d53a58ae239ce0cfe9fe0d32d421",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "excited",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Upbeat Female. Perfect for Narration, Voice-overs, ASMR, Meditation & conversation.",
+    "usage_character_count_1y": 565036,
+    "cloned_by_count": 574,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/ZQWorBy9u2ZvWSH7feXq/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiMXZwNk5HTlU0b2JXSmVPTmdjRFlSY0dOSUE4MyIsImZpbGVuYW1lIjoiNTBjYzViMTItNjBkMy00NmJjLWJmZmUtNGRmNjc0YmNlOGM2Lm1wMyIsInRpbWVzdGFtcCI6MTc5NjQ2MTIwMDAwMDAwMH0%3D"
+   },
+   {
+    "name": "Serafina - Sensual Temptress",
+    "voice_id": "4tRn1lSkEn13EVTuqb0g",
+    "public_owner_id": "a52bc6faf27b50b893c37bf338e047b404e0163f2f9ae136e597fe8f1afaa0fd",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "mature",
+    "use_case": "characters_animation",
+    "category": "high_quality",
+    "description": "A deep, smooth American woman's voice that is rich, velvety, and irresistibly captivating, the delivery effortlessly blends warmth with a subtle edge of mystery. From breathy whispers that evoke intimacy to smooth, flowing tones that exude confidence, this voice captures the essence of seduction and charm. Perfect for a villain, seductress, succubus, siren, mommy, or femme fatale. Use for any entertainment content such as video games, animation, audiobook narrations, or audio dramas.",
+    "usage_character_count_1y": 554311778,
+    "cloned_by_count": 186624,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/4tRn1lSkEn13EVTuqb0g/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoidFg1ZnhCQjYyMlFVcjNmZTdjbHA5cEdWeGgzMyIsImZpbGVuYW1lIjoiYmNwSzJXanNrQVJTVDVodUtvMGwubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Relaxing Rachel - Calm & Soothing",
+    "voice_id": "ROMJ9yK1NAMuu1ggrjDW",
+    "public_owner_id": "7547529d0e9ef8f1105376299ba9eca4ac66b19ab58c802c704e96bd1b87ff3e",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "relaxed",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "Female | 20's-30's | Relaxing & Soft. An intimate, calming, reflective, and emotive voice that wraps listeners in peaceful stillness. Ideal for ASMR, guided meditations, sleep stories, reflective podcasts, yoga, and mindfulness apps—instilling a hush of clarity that lingers long after the final breath. Run it on V3 for the most immersive, skin-tingling ASMR session.",
+    "usage_character_count_1y": 166822548,
+    "cloned_by_count": 82945,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/m9nWZUPTkORtCIM1nI82HMwkNbr2/voices/ROMJ9yK1NAMuu1ggrjDW/TlWk9Vn1rzULFEJ5Nyjx.mp3"
+   },
+   {
+    "name": "Luna - Late Night Sweetheart",
+    "voice_id": "6j8uSqQkZH2WrWDVIiRB",
+    "public_owner_id": "a5796f27eece6423cb3320da07463d46aca66520892267b0e136cdc27f7e8700",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "soft",
+    "use_case": "characters_animation",
+    "category": "professional",
+    "description": "Sultry, whispery voice for audio and romance novels. Seductive yet sweet tone delivers affectionate, inviting girlfriend experiences with airy, friendly warmth. Perfect for seductive storytelling, intimate conversations, and bedtime stories. Gentle, comforting presence creates deeply personal connections through soft delivery. Breathy, close narration and warm, tranquil feel for immersive ASMR and romantic content.",
+    "usage_character_count_1y": 46056591,
+    "cloned_by_count": 10488,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/7geQkDeuy2aS1bPpYMr1vc5pDy23/voices/6j8uSqQkZH2WrWDVIiRB/Hxmv3ggvnbjDEEp8wrKs.mp3"
+   },
+   {
+    "name": "Dr. Lovejoy - Soft Whispering ASMR",
+    "voice_id": "RCQHZdatZm4oG3N6Nwme",
+    "public_owner_id": "ad12c9068ae245de3ce317d1a26860e0c8eb967d0cbffc42bd92200421561c20",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "whispery",
+    "use_case": "entertainment_tv",
+    "category": "professional",
+    "description": "Dr. Lovejoy famous erotic audio artist whisper ASMR, breathy and seductive.  ",
+    "usage_character_count_1y": 27789363,
+    "cloned_by_count": 25761,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/xQ3MZPIVOkPnO82CngnPVMI4YpS2/voices/RCQHZdatZm4oG3N6Nwme/bbff4aaa-9158-44f7-983d-ce76600e26ea.mp3"
+   },
+   {
+    "name": "Kim",
+    "voice_id": "wPwk32qB0SZaBqHkX0Qk",
+    "public_owner_id": "67611f43e0355fbf9c92f4ea9803a06fa8b6c43bd2fc6856ce5a9fe4a88480d5",
+    "accent": "british",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "classy",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A high-pitched, feminine voice with a soft mid-Atlantic accent which is British in origin, smoothed by years living in California. Crisp consonants with warm Californian vowel patterns. Neither fully British nor fully American, sitting in an unusual register that feels both familiar and distinctive. Naturally expressive with a wide emotional range, from intimate and breathy to clear and projected. Well-suited for narrative content, character work, audiobooks, and emotive reads.",
+    "usage_character_count_1y": 19785986,
+    "cloned_by_count": 2619,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/f724e82b79614332a725dcf406ebb128/voices/wPwk32qB0SZaBqHkX0Qk/66a88294-8886-4043-a002-42cfbbe313f6.mp3"
+   },
+   {
+    "name": "Carolyn - Warm Grounded Narrator",
+    "voice_id": "4rgssJ1pg3E9c0U78Iid",
+    "public_owner_id": "8f642f32479ea2fe46a7e2f0e364303c943d7a0d39cd18c6e3f90e7aa17994c5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "calm",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "Carolyn offers a warm, grounded American female voice with smooth resonance, clear natural articulation, and a calm, measured cadence. Her delivery is reassuring and conversational without sounding overly breathy, theatrical, or announcer-like.\nBest use cases: Guided meditation, mindfulness and wellness content, e-learning, instructional narration, audiobooks, and thoughtful long-form content.\nKey qualities: Warm, calm, grounded, clear, natural, steady, and subtly expressive.",
+    "usage_character_count_1y": 19765568,
+    "cloned_by_count": 4052,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/f41690ec02dd4fb5adb155eec3872d62/voices/4rgssJ1pg3E9c0U78Iid/Mi7Kz04qZU2be7Y3NZq4.mp3"
+   },
+   {
+    "name": "Alicia - ASMR Sensual Whisper",
+    "voice_id": "DZ7MjaeWSDB7ixyC0ETX",
+    "public_owner_id": "2e6dd0b4c6d91f072ec8932465b36c5a57ba28b0820af85eb2563bd1f7a0781b",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "whispery",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Soft, sensual, and intimate—crafted for guided meditations, romantic storytelling, affirmations, and confessional audio. With whispering, breathy textures, and gentle pacing, this voice clone captures the warmth, closeness, and emotional depth needed for relaxation, intimacy, and late-night listening. Ideal for ASMR creators, love letter audio, audio dramas, and couples-focused content.",
+    "usage_character_count_1y": 18300035,
+    "cloned_by_count": 13264,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/DZ7MjaeWSDB7ixyC0ETX/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiYjU2YTZlODc3OTU0OGUzYTQ4ZjBmYWVjMzMxNTBiYiIsImZpbGVuYW1lIjoiWnhqSnAzaGtRUXBrS0h4MVo4MU4ubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Anna - Soft, Husky and Whispery",
+    "voice_id": "6z4qitu552uH4K9c5vrj",
+    "public_owner_id": "14c7669bf80c1b201a243b46cbddcf0404b658d73019cc1cea9358963ec06ca3",
+    "accent": "chinese",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "relaxed",
+    "use_case": "entertainment_tv",
+    "category": "professional",
+    "description": "A soft-spoken female in her 20s, relaxing voice. Very soft and a bit cute. Breathy, husky, whispery. Great for female voices, gaming, e-girl, ASMR.",
+    "usage_character_count_1y": 14534225,
+    "cloned_by_count": 5155,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/nmGTXajQwNMMqgaUfYkvZ2ofYNA2/voices/6z4qitu552uH4K9c5vrj/wQj04TUMZelkg0H66pg2.mp3"
+   },
+   {
+    "name": "Ruth - Soothing Meditation Guide & ASMR",
+    "voice_id": "ZPrQ2I47gewiFOmXksok",
+    "public_owner_id": "2546f989714965ff860c0466800ca551f02af7a25250d07592d494ef1fa8e344",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "meditative",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "Ruth is a soft, slow, and soothing female voice, recorded for grounding and guided meditation. Her warm, close delivery helps listeners breathe, settle, and feel safe. Best use cases: guided meditation, grounding and breathwork exercises, sleep stories, mindfulness apps, relaxation audio, and gentle ASMR. \nKey qualities: soft-spoken, warm, slow-paced, intimate, and reassuring.",
+    "usage_character_count_1y": 13523224,
+    "cloned_by_count": 3839,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/a406896418f84cebba6603a069608149/voices/ZPrQ2I47gewiFOmXksok/RSKXRaWhzSCRW5J911hQ.mp3"
+   },
+   {
+    "name": "Linda - Children's Bedtime Storyteller",
+    "voice_id": "prqcFePeALHihEWRj5ll",
+    "public_owner_id": "6f3982e764b38790b7e40e94660a363e076edf9fc680cc28e29f2a0dd63e0d12",
+    "accent": "canadian",
+    "language": "en",
+    "gender": "female",
+    "age": "old",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Sounds like a calm, kind mom reading just for you. Soft, steady pacing with a warm, gentle tone, rounded consonants and quiet breaths between lines, so every sentence feels patient, safe and unhurried.",
+    "usage_character_count_1y": 13338761,
+    "cloned_by_count": 10174,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/xaGAZCxoa7U6HvN4drM47xGGIQS2/voices/prqcFePeALHihEWRj5ll/qrNr7XdsCdzq7mdHYpmG.mp3"
+   },
+   {
+    "name": "Gentle Gemma - Wellness Companion",
+    "voice_id": "xsfXCyY98Gbq4cV85MC1",
+    "public_owner_id": "d19044617bb5631db1950ed6714acb5a3112968cce7321a79a3c82b01900faba",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "whispery",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Breathy, intimate female voice perfect for ASMR, guided meditations, and sleep stories. Whispery, sensual tone creates immersive bedtime atmospheres and calm headspace. Ideal for relaxation content, affirmations, hypnosis, and wellness-focused audio. Soft, soothing delivery reduces stress with gentle, tranquil narration. Young adult female offering warm, comforting presence for midday resets and deeply personal listening. Close, pillow-talk style—like someone speaking softly right beside you.",
+    "usage_character_count_1y": 12394640,
+    "cloned_by_count": 4294,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/user_8101kfdjj47tfkxbxn6g1n86h615/voices/xsfXCyY98Gbq4cV85MC1/sZvZ3ZO6f7MsbETdjsKv.mp3"
+   },
+   {
+    "name": "Leigha - Warm Empathetic Calming Guide",
+    "voice_id": "RJTMVxggTDxBTBBzEShb",
+    "public_owner_id": "392eeb171bf697c82b014869b1d4d7762c6f8c9f571d71d6306c8090f6d0fbac",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Soft, breathy female voice with warm, empathetic warmth and steady, unhurried pacing. Feels like a kind, reassuring companion—ideal for meditation, guided relaxation, sleep stories, wellness coaching, and empathetic narration.",
+    "usage_character_count_1y": 11033540,
+    "cloned_by_count": 4280,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ea64882d1a6f4ae6b59003e59d49deda/voices/RJTMVxggTDxBTBBzEShb/H3LLAng0HmFWXGND6vwB.mp3"
+   },
+   {
+    "name": "Mira Whisper - ASMR & English whisper ",
+    "voice_id": "thNHFcPYszCz6ZPG6mUp",
+    "public_owner_id": "84f6eae4f228a44c4431e0294928bf3176263a1f14566eaac8b8f12c33ff5ce2",
+    "accent": "german",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "chill",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A gentle English whispering voice that feels close and personal. Soft, breathy, and calming, with a soothing rhythm that creates a sense of comfort and safety. Perfect for ASMR, relaxation content, guided meditation, ambient narration, or intimate storytelling.",
+    "usage_character_count_1y": 9818942,
+    "cloned_by_count": 14389,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/thNHFcPYszCz6ZPG6mUp/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIzYmVhYzZmNGE5OTI0NmM3YmEyM2ZhYzIwNzc1M2I5MiIsImZpbGVuYW1lIjoiTmZYSVpleXZPSGlsSUY3dUY0dUsubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Caitlin - Natural, Calm, and Clear",
+    "voice_id": "gbIVwa1mKKrYLq24ZVns",
+    "public_owner_id": "b72c7271f2be082ab975f02c6f7daf030790c81dbc8ca1a219c20948bbb406be",
+    "accent": "filipino",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A calm, clear female voice with a natural, human-like tone. Steady and grounded, with a gentle sense of presence—more like a thoughtful narrator than an overly soft or breathy voice. Speaks at a relaxed, even pace with natural pauses, making it easy to listen to for longer content. Ideal for storytelling, narration, educational content, and reflective or emotionally grounded videos.",
+    "usage_character_count_1y": 9782286,
+    "cloned_by_count": 1275,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/170b00fb9c58449b8d9d50e299d3033a/voices/gbIVwa1mKKrYLq24ZVns/8fa0dc38-dbfa-49d8-8203-1d16495322eb.mp3"
+   },
+   {
+    "name": "Ava - Soothing & Ethereal",
+    "voice_id": "KgpMz2JyZKU4VJVx35Pl",
+    "public_owner_id": "9691180bf91939b35961c290b463dbfa26f99dd9fbfadf32185c917d0e146b6b",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "casual",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A gentle, breathy, and deeply soothing female voice. Ava speaks with a soft, calming cadence that instantly relaxes the listener. Ideal for meditation apps, wellness content, and sleep stories. Her voice has a delicate texture that feels safe and comforting, creating a peaceful atmosphere for mental health or relaxation projects.",
+    "usage_character_count_1y": 8994922,
+    "cloned_by_count": 3621,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/user_0001kg306z9te12rda60ztzp58p9/voices/KgpMz2JyZKU4VJVx35Pl/Vm5CKaD1JVCgqkWZUEWr.mp3"
+   },
+   {
+    "name": "Viktoria - Calm, Intimate and Sultry",
+    "voice_id": "g4LbLXna3aySyQVdGvRW",
+    "public_owner_id": "68fd8b6577501274d6007d9c609d2cad9cafe08793b50403b41628830a43a1a8",
+    "accent": "canadian",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "This voice has a subtly breathy tone with a natural mid-range pitch. There’s a hint of an unplaceable North American accent — somewhere between Southern Ontario, California, and the Midwest. The delivery leans toward deadpan with a touch of intimacy, often coming across as quietly confident. Emotion is present, but restrained, with a calm, sultry undertone. It’s expressive in its subtlety, never loud, but always commanding attention in a low-key, magnetic way.",
+    "usage_character_count_1y": 8808735,
+    "cloned_by_count": 9145,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/g4LbLXna3aySyQVdGvRW/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiQzh2cXRhR09HblRJNFdxUjVYbG4wVUF3MTJsMiIsImZpbGVuYW1lIjoiY2ZINmFlQ0xMTDNzQ0U3dWRBcVUubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "AImee - Serene ASMR Whispering",
+    "voice_id": "GL7nHO5mDrxcHlJPJK5T",
+    "public_owner_id": "b4df6f67cc003f4121cb2753788be69dee1eebc1440cc5a4d699da316a1287be",
+    "accent": "british",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "social_media",
+    "category": "professional",
+    "description": "AImee ASMR (Whisper Edition) is the serene, whisper-only counterpart to the original AImee ASMR. Designed for ultimate relaxation, this voice clone delivers a pure, breathy whisper—perfect for guided meditations, sleep stories, and immersive ASMR experiences. Whether you're seeking a gentle lullaby for the mind or a soothing voice to ease your day, AImee ASMR (Whisper Edition) is here to bring tranquility in every syllable.  \r\n",
+    "usage_character_count_1y": 8302479,
+    "cloned_by_count": 16727,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/GL7nHO5mDrxcHlJPJK5T/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIxNTY4MmViNmMxYzI0ZmJiYWZiYWYyNjNkNTYwZGNmZiIsImZpbGVuYW1lIjoicUxNcVVkMEZhc1kxNnIyYjlnRkgubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Ivy - Mommy ASMR",
+    "voice_id": "KhpuFRhu6kfNvpalcYtz",
+    "public_owner_id": "034bd0e76b75634c5a82d412a778c6f2d2782aca223bc50dc3db52138bea162c",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "soft",
+    "use_case": "characters_animation",
+    "category": "professional",
+    "description": "American woman in her thirties with a low voice, recorded close to the mic so you can hear her breathe. She talks slowly, stays calm, and doesn't rush the ends of sentences. Good for ASMR, sleep audio, and characters who are caring and bossy at the same time.Best use cases: ASMR, sleep stories, companion characters, slow narration. Key qualities: Low pitch, soft delivery, slow pace, a little teasing.",
+    "usage_character_count_1y": 7566287,
+    "cloned_by_count": 3539,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/cdf9cb1ae6f640f98816320b1621661c/voices/KhpuFRhu6kfNvpalcYtz/wbGoXUeNHLL9SidwMTAu.mp3"
+   },
+   {
+    "name": "Rubi - Playful and Alluring Antagonist",
+    "voice_id": "tVAXY8ApYcHIFjTH8kL0",
+    "public_owner_id": "0aa6a7a87581f7c363c171dabfe9905d53908953e3df81211fdede7959062587",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "characters_animation",
+    "category": "professional",
+    "description": "A silky, feline-like American sultry voice that flows playfully. It drips with charm, every word laced with subtle amusement and quiet danger. Whether it’s a breathy whisper against your ear or a slow, deliberate taunt, this voice is pure enchantment with a dangerous edge. Ideal for a characters like villain, succubus, siren, mommy, witch, malefic queen or a demoness. Can be used for any entertainment content such as video games, animation & audiobook narrations.",
+    "usage_character_count_1y": 7090801,
+    "cloned_by_count": 4287,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/mfKDcDDwKua1tBEwlGMOidTQ0583/voices/tVAXY8ApYcHIFjTH8kL0/qHpMjSeHUqbOUD11vMz9.mp3"
+   },
+   {
+    "name": "Clara Louise - Clear, intimate, warm",
+    "voice_id": "Bk8cLrXXi9WCZ4GQU4Ah",
+    "public_owner_id": "02d7fbd5268235fa2626dec25048891fbae36117d84e089ab102243a2f480b80",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "professional",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Unprocessed, intimate clarity. High, clear voice with authentic warmth and conversational intimacy—raw, natural recording of a thoughtful indie vocalist. Minimal processing means maximum presence; every breath and subtle inflection comes through. Perfect for introspective narration, romance and character work where emotional authenticity reads louder than polish. Ideal for audiobook narration, intimate storytelling, and content where vulnerability and natural warmth matter.",
+    "usage_character_count_1y": 7047220,
+    "cloned_by_count": 2079,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ac9b490cfb024003b1e98a2c559c5184/voices/Bk8cLrXXi9WCZ4GQU4Ah/xGdkAiqobN9CULkLgjgX.mp3"
+   },
+   {
+    "name": "Simran -  Calming Wellness Coach",
+    "voice_id": "P0TQBmxaqqw6qfDmK2xb",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "accent": "indian",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "informative_educational",
+    "category": "high_quality",
+    "description": "Simran’s voice is soft, comforting, and emotionally grounding—ideal for meditations, affirmations, and sleep stories.\n\nShe brings warmth and calm that helps listeners unwind, breathe, and reset.\n\nSimran is the partner of Viraj, one of the most recognized voices on ElevenLabs with over a billion characters created. Coming from a strong voice-based support background, Simran now brings her soothing presence to Calm, Headspace, InnerHour, Aura, and YouTube wellness creators.",
+    "usage_character_count_1y": 6013421,
+    "cloned_by_count": 6481,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/P0TQBmxaqqw6qfDmK2xb/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiRXBTajJNdDZkaWg1TE5keFMyUFUubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Hailey - Whispery, Gentle, and  ASMR",
+    "voice_id": "9ZqbCbmQ3T12xvHaOrur",
+    "public_owner_id": "ef1a1c3c6fac62f79a7a39ae24e2b9ea31da20ecbd0929a004008615cb69425f",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "meditative",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Indulge in the soothing world of ASMR with this whispery female voice recording, designed to calm your mind and relax your body. This gentle, breathy, and intimate whisper voice delivers the perfect balance of comforting tones, soft-spoken warmth, and crisp ASMR triggers for sleep, meditation, or relaxation.\n\nPerfect for creators seeking:\n Sleep and relaxation content\n Guided meditations or affirmations\n Storytelling and whisper roleplay\nSocialmedia, or podcast ASMR videos",
+    "usage_character_count_1y": 5682827,
+    "cloned_by_count": 5578,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/K8h4UodOyHQo0nneLxgQEWqj3jn2/voices/9ZqbCbmQ3T12xvHaOrur/PlrcnWdt4Dq9d3Nsh6MT.mp3"
+   }
+  ]
+ },
+ {
+  "name": "lib_vintage",
+  "type": "voices",
+  "status": 200,
+  "query": {
+   "page_size": 20,
+   "language": "en",
+   "sort": "usage_character_count_1y",
+   "gender": "female",
+   "search": "vintage"
+  },
+  "voices": [
+   {
+    "name": "Dahlia - Vintage Romantic Hollywood Star",
+    "voice_id": "JaagUurP1dmW3WscoJ79",
+    "public_owner_id": "27b9a4bbefcfb01531c136517a84c46b7376b8d523b98fae9997f37a44aff9a5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "classy",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A sophisticated, vintage voice embodying the allure of classic Hollywood's most captivating leading ladies sharing the latest gossip. Romantic & expressive, with subtle theatrical flourishes; voice rises and falls with intention, never rushing. Old-world glamour meets knowing intrigue and composed elegance. ",
+    "usage_character_count_1y": 58465756,
+    "cloned_by_count": 42747,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/89d81636838d4bdebf508b03ccc5e823/voices/JaagUurP1dmW3WscoJ79/uJyNhElHBUV9sv5Owd2k.mp3"
+   },
+   {
+    "name": "Celeste - Vintage Hollywood Actress",
+    "voice_id": "MftN0gvsFPPOYnV3DU0Y",
+    "public_owner_id": "676836da794e5521fa0d8bea0f0eb62593e5a418cfc28e5cfbf56763ec40921c",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "classy",
+    "use_case": "entertainment_tv",
+    "category": "high_quality",
+    "description": "A sweet adult American woman with an old Hollywood (Transatlantic) accent. Good for dramatic audiobooks, radio/podcast dramas, newscasting, movies, animations, or video game character voiceovers that need a vintage touch to it.",
+    "usage_character_count_1y": 9658809,
+    "cloned_by_count": 6968,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/MftN0gvsFPPOYnV3DU0Y/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2NThlYzk0NTdmYjk0ZmU0OGM0OGE0Njc2NDJjODcxMSIsImZpbGVuYW1lIjoiMGw1TTJOSVFUellHNnNaT2duZWsubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Nan - Warm Vintage Storyteller",
+    "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+    "public_owner_id": "2f2bc5ce361c9af33856bea5bcbfbcd59879e3077d36bc88864c6c2d9b6673d9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "old",
+    "descriptive": "calm",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "A warm, expressive mature American senior-adult female voice with crisp diction and a natural, engaging storytelling cadence. Gentle, grandmotherly, and articulate, with subtle theatrical inflection and a comforting mid-register tone—ideal for classic fiction audiobooks, children's stories, cozy narration, and character-driven storytelling.",
+    "usage_character_count_1y": 4662234,
+    "cloned_by_count": 3356,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/8f7992a31fd94da7976009ab44e5ffa5/voices/jVMsZEw3hfmEAe9OUUtS/bf9fa2ad-a84d-4d9d-afc8-682b54627434.mp3"
+   },
+   {
+    "name": "Rosie - Smoky, Warm, and Subtle",
+    "voice_id": "V1sMnmZsNBJuEOA7aVqB",
+    "public_owner_id": "8b41e7c766fea7be4de3b8ceebfc391b72ab8339a639a64b8f7348ca90a2390e",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "soft",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Rose is a captivating female narrator with the rich, smoky resonance of a bygone era. Her tone is velvety and low, laced with a subtle mystery that draws listeners into the past. Whether she's recounting tales of lost love, unraveling noir mysteries, or delivering monologues that echo from an old radio, Rose embodies timeless elegance. Her voice is slow, sultry, and deliberate — the kind that belongs in a dimly lit jazz lounge or a vintage newsreel.",
+    "usage_character_count_1y": 28443357,
+    "cloned_by_count": 26186,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/Yt1v6yNON1PREl6tRfD7UirCqhk1/voices/V1sMnmZsNBJuEOA7aVqB/0ef74199-cbd8-4e2a-8b01-509f1f99fc73.mp3"
+   },
+   {
+    "name": "Dolly - Southern Hospitality",
+    "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+    "public_owner_id": "a2fe1b5dbe6549a2197b9fae653dd11d187709530e0c2bd15f94eb6ba4176050",
+    "accent": "us southern",
+    "language": "en",
+    "gender": "female",
+    "age": "old",
+    "descriptive": "wise",
+    "use_case": "characters_animation",
+    "category": "professional",
+    "description": "A warm, rich, and deeply comforting mature female voice featuring a genuine US Southern accent. Oozes vintage charm, folksy wisdom, and genuine hospitality, making it ideal for storytelling, character narration, or friendly guidance.",
+    "usage_character_count_1y": 2062564,
+    "cloned_by_count": 2004,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/0546fab08a1d402fa3309fa3c01f1e98/voices/nyQ6Ftl3gFwx4EgtQvN1/Md7x12ECD5WUOCs3Ge1O.mp3"
+   },
+   {
+    "name": "Olive - Cartoon & 2D / 3D Animation Pro",
+    "voice_id": "IJJySUEVLg9C7TLap4r6",
+    "public_owner_id": "ae5ba71a0c19577a9cb13d63f9d3ef066d3911ea2b05d661f313d586e48b4efa",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "cute",
+    "use_case": "characters_animation",
+    "category": "professional",
+    "description": "A quirky, high-pitched female character voice with vintage cartoon charm, playful energy, and exaggerated emotional expression. Perfect for 2D and 3D animation, cartoons, video games, comedy, children's stories, and memorable animated characters.",
+    "usage_character_count_1y": 988576,
+    "cloned_by_count": 735,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/89a6470016384209b5ad8688564675aa/voices/IJJySUEVLg9C7TLap4r6/PV4NdudkM3GPtD6KYkiD.mp3"
+   }
+  ]
+ },
+ {
+  "name": "lib_soft",
+  "type": "voices",
+  "status": 200,
+  "query": {
+   "page_size": 20,
+   "language": "en",
+   "sort": "usage_character_count_1y",
+   "accent": "american",
+   "gender": "female",
+   "search": "soft"
+  },
+  "voices": [
+   {
+    "name": "Lauren - Friendly, Comforting and Soft",
+    "voice_id": "DODLEQrClDo8wCz460ld",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "pleasant",
+    "use_case": "conversational",
+    "category": "high_quality",
+    "description": "A gentle, comforting voice with a natural warmth and familiarity.\n\nLauren B’s tone feels like a reassuring presence—perfect for use cases that need emotional connection, homely storytelling, or friendly guidance. Her delivery is smooth, approachable, and ideal for building trust.\n\nGreat fit for wellness apps, family podcasts, AI assistants, and educational content across platforms like Calm, Headspace, YouTube Kids, and Alexa/Google Assistant experiences.",
+    "usage_character_count_1y": 1428059137,
+    "cloned_by_count": 705917,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/DODLEQrClDo8wCz460ld/MauqrAicWZU5vhA44xSe.mp3"
+   },
+   {
+    "name": "Jessi - Friendly, Smooth, and Soft",
+    "voice_id": "09AoN6tYyW3VSTQqCo7C",
+    "public_owner_id": "6a20ca3247597c8cba0cc95300d78729718687a4aa1082a33901703cead6825c",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "pleasant",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A pleasant mid-20s American female voice. Confident and casual. Perfect for news, corporate videos, faceless videos, audio narration, and more.",
+    "usage_character_count_1y": 410173981,
+    "cloned_by_count": 42223,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/09AoN6tYyW3VSTQqCo7C/kcwjIEhj1vqIC05nQ8a3.mp3"
+   },
+   {
+    "name": "Samantha - Emotional, Soft and Intimate",
+    "voice_id": "uIZsnBL0YK1S5j69bAih",
+    "public_owner_id": "f995f689648bc413c1b7fb9ec8524f634e4d32f5030ee172ef6d847ba9dc5ee9",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "relaxed",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "A calm, thoughtful, voice with soft intimacy and emotional depth",
+    "usage_character_count_1y": 297012792,
+    "cloned_by_count": 245750,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/5hdLTpEDbjeg4UK1vl9DvlAbJ4I2/voices/uIZsnBL0YK1S5j69bAih/SbfzuKmI2eCEznvfivjJ.mp3"
+   },
+   {
+    "name": "Jenna - Warm, Soft, and Sultry",
+    "voice_id": "qFjcP4hHD9WIdODvuJOJ",
+    "public_owner_id": "fade96301e83fb3c9007dac62d3211638dc30e66627fb9a3fc3dafea91e1079d",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "husky",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "Sultry all-American emo female. Quintessential skater-scene-female voice.  Feminine, youthful voice suitable for podcasts, audiobooks, and voice acting.",
+    "usage_character_count_1y": 185542140,
+    "cloned_by_count": 44264,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ad791e112f3046fdb38bfd6c11942ec2/voices/qFjcP4hHD9WIdODvuJOJ/eac5aad7-080a-4625-bb48-2acd7939cd88.mp3"
+   },
+   {
+    "name": "Carla - Sweet, Soft and Meditative",
+    "voice_id": "l32B8XDoylOsZKiSdfhE",
+    "public_owner_id": "2e9d8ca2d385ff8e532e2bf41dd667a66e7e0a075f7f2cca4600fc23e0e13fdf",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "meditative",
+    "use_case": "entertainment_tv",
+    "category": "high_quality",
+    "description": "A naturally calming voice for meditation, affirmations, yoga, and relaxed narration/audiobook style, with a soothing rhythm. Also great for character voices with a calm or \"mystical\" personality.",
+    "usage_character_count_1y": 71146288,
+    "cloned_by_count": 55790,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/T8SPYoeKVja2zKcS382h5M2WnM73/voices/l32B8XDoylOsZKiSdfhE/dLLJ00me9iR4zeZo3ecS.mp3"
+   },
+   {
+    "name": "Valentyna - Soft, Soothing and Calm",
+    "voice_id": "eYO9Ven76ACQ8Me4zQK4",
+    "public_owner_id": "f46b9493deee6b94fb43a3f58b19bcd4a43322d667bf56f90a3fac04bdc1fdb3",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "gentle",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "A young American female. Lower pitch, slow pace, soothing and calm tone with good emotional expressions. It is well-suited for vocal uses where clarity, warmth, and emotional depth are valued like audiobook narration, documentaries, educational content.",
+    "usage_character_count_1y": 47454445,
+    "cloned_by_count": 22887,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/eYO9Ven76ACQ8Me4zQK4/QyxxV4snb2SDb5aVitua.mp3"
+   },
+   {
+    "name": "Lily - Soft, Cute and Sweet",
+    "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+    "public_owner_id": "e0104cc4f59b0b99393b9713368485d2bccab9acee43dfbd245cbee6d347d671",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "cute",
+    "use_case": "characters_animation",
+    "category": "high_quality",
+    "description": "A young female voice with a soft and cute tone. Perfect for animated characters and storytelling. Ideal for bringing warmth and sweetness to playful or gentle characters.",
+    "usage_character_count_1y": 41415101,
+    "cloned_by_count": 64457,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/6SVqUPpDW0XlVjBA6OvfE3lFzd42/voices/Pt5YrLNyu6d2s3s4CVMg/owiip0T6tmnhv4WIAR7z.mp3"
+   },
+   {
+    "name": "Chloe - Warm, Soft and Approachable",
+    "voice_id": "Ha9f2JUQ4LL1bw2ZcNjS",
+    "public_owner_id": "828ba446ffd654cbc14522ffe28328e186ab53f26606ac0376e2a4270f36ee36",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "sassy",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "An adult American woman with a casual, sassy tone for strong, confident narration.",
+    "usage_character_count_1y": 38727864,
+    "cloned_by_count": 2753,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/JTY9rr6YHNZzEoxk0cnPXO6QFBD3/voices/Ha9f2JUQ4LL1bw2ZcNjS/74e56e86-d031-45e2-94b2-083fcb422719.mp3"
+   },
+   {
+    "name": "Celeste - Soft, Smooth, Professional",
+    "voice_id": "wSRCyzJYBsTZLFcumuu8",
+    "public_owner_id": "2e9114a0c3de7b96f2891537f3629c8ee63fcd2ceaf4158ebc26d4f7ccd0fe67",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "neutral",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "A mature young woman/teen with a clear voice. Perfect for explanations and reading narration. ",
+    "usage_character_count_1y": 33669914,
+    "cloned_by_count": 11911,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/sYJvEEdlEOVoUcQlMFnqn3ZEZT43/voices/wSRCyzJYBsTZLFcumuu8/cDtJgxOketac3gsaVaJP.mp3"
+   },
+   {
+    "name": "Isabelle - Clear, Soft and Professional",
+    "voice_id": "vQ2xJ0HUjdmWkVVJK2eI",
+    "public_owner_id": "15e861dde165c54dcbd04125279b74fd13f93916f327e4925f72bf07804a5483",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "confident",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "Isabelle Zhang’s voice captures the vibrant clarity of a young, modern Asian American woman. Lightly textured with the softest trace of a bilingual upbringing, her tone feels effortlessly real — fluent, bright, and relatable, with with a tone of confidence that resonates with today’s 1.5-generation experience.",
+    "usage_character_count_1y": 32588017,
+    "cloned_by_count": 8950,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/NKAS6L0dWUgCNDiWogrCCfboOvw1/voices/vQ2xJ0HUjdmWkVVJK2eI/6c2dd53d-5a35-4d97-b6e0-d30093f47ec6.mp3"
+   },
+   {
+    "name": "Shannon - Soft American Woman",
+    "voice_id": "GP1bgf0sjoFuuHkyrg8E",
+    "public_owner_id": "f7dcd2989f856b0c9b6d8741dcc6b12cc8ad7f4dcfa8ac0e14ebd59ea74678f1",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "pleasant",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Soft and Neutral American Woman's Voice. Perfect for narration, audiobooks, documentary, corporate, meditation. Professional with a girl-next-door sound and vibe.",
+    "usage_character_count_1y": 30909744,
+    "cloned_by_count": 15169,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/aa141efb29b74dcdacb0ba53b525466c/voices/GP1bgf0sjoFuuHkyrg8E/LLASFvH5eOiyWrYZvGvU.mp3"
+   },
+   {
+    "name": "Dr. Lovejoy - Soft Whispering ASMR",
+    "voice_id": "RCQHZdatZm4oG3N6Nwme",
+    "public_owner_id": "ad12c9068ae245de3ce317d1a26860e0c8eb967d0cbffc42bd92200421561c20",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "whispery",
+    "use_case": "entertainment_tv",
+    "category": "professional",
+    "description": "Dr. Lovejoy famous erotic audio artist whisper ASMR, breathy and seductive.  ",
+    "usage_character_count_1y": 27789363,
+    "cloned_by_count": 25761,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/xQ3MZPIVOkPnO82CngnPVMI4YpS2/voices/RCQHZdatZm4oG3N6Nwme/bbff4aaa-9158-44f7-983d-ce76600e26ea.mp3"
+   },
+   {
+    "name": "Belle B - Soft, Romantic & Soothing Late Night storyteller",
+    "voice_id": "HECTtlQhQlGs92mhlNnU",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "high_quality",
+    "description": "Belle B brings a soft, intimate warmth that’s perfect for romantic storytelling, love letters, poetic narration, and calming late-night content.\n\nHer voice captures the essence of connection — soothing, emotionally rich, and quietly immersive.\n\nThis profile is ideal for bedtime tales, romantic narrations, and emotional reels, especially across formats like YouTube, Spotify, Audible, Calm, Instagram, and TikTok. Belle’s late-night texture invites comfort and vulnerability.",
+    "usage_character_count_1y": 23051713,
+    "cloned_by_count": 20500,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/HECTtlQhQlGs92mhlNnU/1Wnq8YZOXkJdF0SoogA7.mp3"
+   },
+   {
+    "name": "Mina – Gentle, Soft, and Serene Female Voice",
+    "voice_id": "VlQRLHkc5IdFj7o0atT1",
+    "public_owner_id": "7a12354aac2e1e89de29fb4a54fc3f226467bfeed0c58552186ee6d4f5080ee1",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "gentle",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Mina is a gentle mid-range female voice with a calm, steady presence and smooth delivery. Her tone blends softness with clarity, carried by measured pacing and composed articulation. Subtle warmth and restrained emotion create a balanced, intimate sound that feels polished yet natural. Consistent and adaptable, Misa works comfortably across conversational, narrative, and general voiceover projects while maintaining her serene, grounded tone.",
+    "usage_character_count_1y": 22515661,
+    "cloned_by_count": 14965,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/VlQRLHkc5IdFj7o0atT1/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2ZGZiYzU3NjcyMGY0MmFiYmNjZDE1ZGVhNTQwMmI5NiIsImZpbGVuYW1lIjoiVDBQU1JER1N0a3QwcFJPbzY5MmgubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Karla - Youthful, Soft, and Breathy",
+    "voice_id": "0TfZ4rvne3QI7UjDxVkM",
+    "public_owner_id": "706d9b7ea28ba8312f3adf599e7415ec2f550c051059cd26d348d5e61916c9b5",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "excited",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Young, soft-spoken American woman with a slightly breathy voice. Great for storytelling, narration, and children's content!",
+    "usage_character_count_1y": 22025287,
+    "cloned_by_count": 15507,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/kay32SW2D5aVTtFgig9mKvsHW2h1/voices/0TfZ4rvne3QI7UjDxVkM/zqUpcF5NLplNMvpHer8T.mp3"
+   },
+   {
+    "name": "Astor - Nasal and Soft-Spoken",
+    "voice_id": "dGZOPnBPB65AKnGqsIW8",
+    "public_owner_id": "f57114a9ca86a8024d8835f163a53433e58dcee88b7b8bfb9739d631ac963c0a",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Young woman, soft-spoken and throaty with nasal quality.",
+    "usage_character_count_1y": 21354696,
+    "cloned_by_count": 2196,
+    "preview_url": "https://api.us.elevenlabs.io/v1/voices/dGZOPnBPB65AKnGqsIW8/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiQWxlRW84UHNqZE1pOVQ1MGdQT1JBdExNZU1sMSIsImZpbGVuYW1lIjoiYjJyc2RFcjc3cE9KZlV6UWt6SlAubXAzIiwidGltZXN0YW1wIjoxNzk2NDYxMjAwMDAwMDAwfQ%3D%3D"
+   },
+   {
+    "name": "Paisley - Soft-spoken, and Earnest",
+    "voice_id": "n2rchuGxORaC6g9NUXBR",
+    "public_owner_id": "7dc0363743c27fb6d71e3177da675cceac436c0381023f85ab66d810a732f3ee",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "casual",
+    "use_case": "conversational",
+    "category": "professional",
+    "description": "Female, narrative and podcast usable soft-spoken, endearing, and gentle sounding. ",
+    "usage_character_count_1y": 21286208,
+    "cloned_by_count": 8401,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/63AFUQXwZbfKkhJJh6uxsDNt7562/voices/n2rchuGxORaC6g9NUXBR/hM21tMSk6k3wJTN2ntpw.mp3"
+   },
+   {
+    "name": "Alicia - ASMR Soft-Spoken",
+    "voice_id": "TDHOWxVtDS0zj6s4Jgg6",
+    "public_owner_id": "2e6dd0b4c6d91f072ec8932465b36c5a57ba28b0820af85eb2563bd1f7a0781b",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged",
+    "descriptive": "calm",
+    "use_case": "narrative_story",
+    "category": "professional",
+    "description": "Middle-aged Female with an American accent. A soothing, gentle yet powerful voice that combines calm authority with nurturing warmth. Perfect soft-spoken voice for affirmations, guided meditations, and bedtime stories that empower and inspire. The voice is meditative, sensual, and tranquil, ideal for ASMR content that uplifts while relaxing.",
+    "usage_character_count_1y": 19803858,
+    "cloned_by_count": 7377,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/bb56a6e8779548e3a48f0faec33150bb/voices/TDHOWxVtDS0zj6s4Jgg6/KmOM7ihU6K69uTrHB5M8.mp3"
+   },
+   {
+    "name": "Nicole - Warm, Soft and Balanced",
+    "voice_id": "i7vPmJ2yNcoEVAdpHcQa",
+    "public_owner_id": "6cf5f2944f8472c27297cf324d16513d9b77fc50e4ab747ab7164d757947df0d",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "calm",
+    "use_case": "informative_educational",
+    "category": "professional",
+    "description": "My warm and low voice compels your followers to listen to your content.",
+    "usage_character_count_1y": 16847816,
+    "cloned_by_count": 14588,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/hICuzlDEE0ULy7abq1TBdv1LQG82/voices/i7vPmJ2yNcoEVAdpHcQa/f83547ba-debb-4807-977c-e3f28709be53.mp3"
+   },
+   {
+    "name": "Ivy - Soft, Expressive and Warm",
+    "voice_id": "hVcZZGM9Eziug8b1rHSa",
+    "public_owner_id": "cf84f78ef4b5b853d47bc9b94e16aa2459da1cd4f7266b39dc6b907568e7b445",
+    "accent": "american",
+    "language": "en",
+    "gender": "female",
+    "age": "young",
+    "descriptive": "pleasant",
+    "use_case": "informative_educational",
+    "category": "high_quality",
+    "description": "This is the voice of velvety smoothness. Each word leaves behind a trail of subtle allure. The listener hears a hint of mischief that beckons you to join her on an adventure. But beneath that playful exterior is a depth of wisdom and experience that assures you she knows exactly what she's talking about. Her words carry the weight of authority tempered with a touch of sensuality. You can't help but be drawn to her, captivated by the magic of every syllable.",
+    "usage_character_count_1y": 16635369,
+    "cloned_by_count": 5025,
+    "preview_url": "https://storage.googleapis.com/eleven-public-prod/custom/voices/hVcZZGM9Eziug8b1rHSa/FkJlQwllEwZJ5C2L0PyS.mp3"
+   }
+  ]
+ },
+ {
+  "name": "mmN1",
+  "type": "design",
+  "status": 200,
+  "model": "eleven_ttv_v3",
+  "endpoint": "design",
+  "credits": 0,
+  "description": "A 29-year-old American woman, born and raised in Los Angeles, with a General American accent of the 1950s. This is her private, off-camera voice: soft-spoken, warm and a little low, slightly husky, plain and unhurried, with a quiet wry humour and small thoughtful pauses. Gentle and intelligent, a touch tired, never theatrical. She can lift it into a light, breathy, playful murmur when she chooses. Clear natural diction. Perfect studio audio quality.",
+  "seed": 1926,
+  "previews": 3
+ },
+ {
+  "name": "mmN1_1",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "ulhc2d5UzglZ0No511Ll",
+  "duration": 28.370791666666666,
+  "language": "en",
+  "file": "mmN1_1.mp3",
+  "words": [
+   [
+    "Three",
+    0.0,
+    0.24
+   ],
+   [
+    "blocks.",
+    0.24,
+    0.52
+   ],
+   [
+    "Are",
+    1.9,
+    2.4
+   ],
+   [
+    "you",
+    2.4,
+    2.5
+   ],
+   [
+    "a",
+    2.5,
+    2.64
+   ],
+   [
+    "photographer?",
+    2.64,
+    3.08
+   ],
+   [
+    "Do",
+    4.74,
+    5.0
+   ],
+   [
+    "you",
+    5.0,
+    5.1
+   ],
+   [
+    "want",
+    5.1,
+    5.24
+   ],
+   [
+    "to",
+    5.24,
+    5.34
+   ],
+   [
+    "see",
+    5.34,
+    5.52
+   ],
+   [
+    "her?",
+    5.52,
+    5.7
+   ],
+   [
+    "Well,",
+    7.16,
+    7.74
+   ],
+   [
+    "hello",
+    7.82,
+    8.12
+   ],
+   [
+    "there.",
+    8.12,
+    8.42
+   ],
+   [
+    "Were",
+    9.2,
+    9.4
+   ],
+   [
+    "you",
+    9.4,
+    9.54
+   ],
+   [
+    "looking",
+    9.54,
+    9.76
+   ],
+   [
+    "for",
+    9.76,
+    10.02
+   ],
+   [
+    "somebody?",
+    10.02,
+    10.38
+   ],
+   [
+    "I",
+    12.07,
+    12.38
+   ],
+   [
+    "made",
+    12.38,
+    12.58
+   ],
+   [
+    "her",
+    12.58,
+    12.76
+   ],
+   [
+    "because",
+    12.76,
+    13.02
+   ],
+   [
+    "nobody",
+    13.02,
+    13.48
+   ],
+   [
+    "wanted",
+    13.48,
+    13.88
+   ],
+   [
+    "Norma",
+    13.88,
+    14.22
+   ],
+   [
+    "Jean.",
+    14.22,
+    14.46
+   ],
+   [
+    "Now",
+    15.36,
+    15.76
+   ],
+   [
+    "the",
+    15.76,
+    15.96
+   ],
+   [
+    "whole",
+    15.96,
+    16.14
+   ],
+   [
+    "world",
+    16.14,
+    16.48
+   ],
+   [
+    "wants",
+    16.48,
+    16.82
+   ],
+   [
+    "her.",
+    16.82,
+    17.1
+   ],
+   [
+    "And",
+    17.86,
+    18.1
+   ],
+   [
+    "still,",
+    18.1,
+    18.5
+   ],
+   [
+    "nobody",
+    19.2,
+    19.6
+   ],
+   [
+    "wants",
+    19.6,
+    19.94
+   ],
+   [
+    "Norma",
+    19.94,
+    20.34
+   ],
+   [
+    "Jean.",
+    20.34,
+    20.66
+   ],
+   [
+    "Give",
+    21.94,
+    22.56
+   ],
+   [
+    "me",
+    22.56,
+    22.7
+   ],
+   [
+    "a",
+    22.7,
+    22.82
+   ],
+   [
+    "whiskey,",
+    22.82,
+    23.22
+   ],
+   [
+    "ginger",
+    24.12,
+    24.44
+   ],
+   [
+    "ale",
+    24.44,
+    24.72
+   ],
+   [
+    "on",
+    24.72,
+    24.88
+   ],
+   [
+    "the",
+    24.88,
+    25.0
+   ],
+   [
+    "side.",
+    25.0,
+    25.38
+   ],
+   [
+    "And",
+    26.42,
+    26.78
+   ],
+   [
+    "don't",
+    26.78,
+    26.98
+   ],
+   [
+    "be",
+    26.98,
+    27.1
+   ],
+   [
+    "stingy,",
+    27.1,
+    27.6
+   ],
+   [
+    "baby.",
+    27.66,
+    27.86
+   ]
+  ],
+  "heard": "Three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side. And don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.998,
+  "seconds": 28.37
+ },
+ {
+  "name": "mmN1_2",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "HKCP2qIw0PWA6Tgb5aEx",
+  "duration": 22.989583333333332,
+  "language": "en",
+  "file": "mmN1_2.mp3",
+  "words": [
+   [
+    "three",
+    0.0,
+    0.26
+   ],
+   [
+    "blocks.",
+    0.26,
+    0.58
+   ],
+   [
+    "Are",
+    1.2,
+    1.28
+   ],
+   [
+    "you",
+    1.28,
+    1.42
+   ],
+   [
+    "a",
+    1.42,
+    1.52
+   ],
+   [
+    "photographer?",
+    1.52,
+    1.92
+   ],
+   [
+    "Do",
+    3.02,
+    3.36
+   ],
+   [
+    "you",
+    3.36,
+    3.5
+   ],
+   [
+    "want",
+    3.5,
+    3.64
+   ],
+   [
+    "to",
+    3.64,
+    3.74
+   ],
+   [
+    "see",
+    3.74,
+    3.92
+   ],
+   [
+    "her?",
+    3.92,
+    4.12
+   ],
+   [
+    "Well,",
+    4.86,
+    5.22
+   ],
+   [
+    "hello",
+    5.28,
+    5.56
+   ],
+   [
+    "there.",
+    5.56,
+    5.88
+   ],
+   [
+    "Were",
+    6.48,
+    6.56
+   ],
+   [
+    "you",
+    6.56,
+    6.68
+   ],
+   [
+    "looking",
+    6.68,
+    6.92
+   ],
+   [
+    "for",
+    6.92,
+    7.16
+   ],
+   [
+    "somebody?",
+    7.16,
+    7.46
+   ],
+   [
+    "I",
+    8.48,
+    9.04
+   ],
+   [
+    "made",
+    9.04,
+    9.26
+   ],
+   [
+    "her",
+    9.26,
+    9.52
+   ],
+   [
+    "because",
+    9.52,
+    9.88
+   ],
+   [
+    "nobody",
+    9.88,
+    10.32
+   ],
+   [
+    "wanted",
+    10.32,
+    10.8
+   ],
+   [
+    "Norma",
+    10.8,
+    11.12
+   ],
+   [
+    "Jean.",
+    11.12,
+    11.36
+   ],
+   [
+    "Now",
+    12.08,
+    12.3
+   ],
+   [
+    "the",
+    12.3,
+    12.42
+   ],
+   [
+    "whole",
+    12.42,
+    12.66
+   ],
+   [
+    "world",
+    12.66,
+    13.02
+   ],
+   [
+    "wants",
+    13.02,
+    13.42
+   ],
+   [
+    "her.",
+    13.42,
+    13.68
+   ],
+   [
+    "And",
+    14.48,
+    14.6
+   ],
+   [
+    "still,",
+    14.6,
+    14.94
+   ],
+   [
+    "nobody",
+    15.32,
+    15.66
+   ],
+   [
+    "wants",
+    15.66,
+    16.06
+   ],
+   [
+    "Norma",
+    16.06,
+    16.5
+   ],
+   [
+    "Jean.",
+    16.5,
+    16.74
+   ],
+   [
+    "Give",
+    17.82,
+    18.38
+   ],
+   [
+    "me",
+    18.38,
+    18.54
+   ],
+   [
+    "a",
+    18.54,
+    18.64
+   ],
+   [
+    "whiskey,",
+    18.64,
+    18.98
+   ],
+   [
+    "ginger",
+    19.82,
+    20.02
+   ],
+   [
+    "ale",
+    20.02,
+    20.26
+   ],
+   [
+    "on",
+    20.26,
+    20.34
+   ],
+   [
+    "the",
+    20.34,
+    20.44
+   ],
+   [
+    "side,",
+    20.44,
+    20.86
+   ],
+   [
+    "and",
+    21.42,
+    21.76
+   ],
+   [
+    "don't",
+    21.76,
+    21.98
+   ],
+   [
+    "be",
+    21.98,
+    22.08
+   ],
+   [
+    "stingy,",
+    22.08,
+    22.52
+   ],
+   [
+    "baby.",
+    22.52,
+    22.74
+   ]
+  ],
+  "heard": "three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side, and don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.999,
+  "seconds": 22.99
+ },
+ {
+  "name": "mmN1_3",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "CV5Pxmm1LWA7CI1ZmOuL",
+  "duration": 22.049166666666668,
+  "language": "en",
+  "file": "mmN1_3.mp3",
+  "words": [
+   [
+    "three",
+    0.0,
+    0.24
+   ],
+   [
+    "blocks",
+    0.24,
+    0.6
+   ],
+   [
+    "are",
+    0.6,
+    1.34
+   ],
+   [
+    "you",
+    1.34,
+    1.46
+   ],
+   [
+    "a",
+    1.46,
+    1.56
+   ],
+   [
+    "photographer",
+    1.56,
+    2.06
+   ],
+   [
+    "do",
+    2.06,
+    4.6
+   ],
+   [
+    "you",
+    4.6,
+    4.7
+   ],
+   [
+    "want",
+    4.7,
+    4.82
+   ],
+   [
+    "to",
+    4.82,
+    4.9
+   ],
+   [
+    "see",
+    4.9,
+    5.08
+   ],
+   [
+    "her",
+    5.08,
+    5.24
+   ],
+   [
+    "well",
+    5.24,
+    5.96
+   ],
+   [
+    "hello",
+    5.96,
+    6.24
+   ],
+   [
+    "there",
+    6.24,
+    6.58
+   ],
+   [
+    "were",
+    6.58,
+    7.26
+   ],
+   [
+    "you",
+    7.26,
+    7.34
+   ],
+   [
+    "looking",
+    7.34,
+    7.56
+   ],
+   [
+    "for",
+    7.56,
+    7.8
+   ],
+   [
+    "somebody",
+    7.8,
+    8.12
+   ],
+   [
+    "i",
+    8.12,
+    9.0
+   ],
+   [
+    "made",
+    9.0,
+    9.18
+   ],
+   [
+    "her",
+    9.18,
+    9.36
+   ],
+   [
+    "because",
+    9.36,
+    9.62
+   ],
+   [
+    "nobody",
+    9.62,
+    9.96
+   ],
+   [
+    "wanted",
+    9.96,
+    10.42
+   ],
+   [
+    "norma",
+    10.42,
+    10.72
+   ],
+   [
+    "gene",
+    10.72,
+    10.96
+   ],
+   [
+    "now",
+    11.64,
+    11.92
+   ],
+   [
+    "the",
+    11.92,
+    12.08
+   ],
+   [
+    "whole",
+    12.08,
+    12.28
+   ],
+   [
+    "world",
+    12.28,
+    12.56
+   ],
+   [
+    "wants",
+    12.56,
+    12.9
+   ],
+   [
+    "her",
+    12.9,
+    13.16
+   ],
+   [
+    "and",
+    13.16,
+    13.86
+   ],
+   [
+    "still",
+    13.86,
+    14.22
+   ],
+   [
+    "nobody",
+    14.22,
+    15.06
+   ],
+   [
+    "wants",
+    15.06,
+    15.34
+   ],
+   [
+    "norma",
+    15.34,
+    15.7
+   ],
+   [
+    "gene",
+    15.7,
+    16.08
+   ],
+   [
+    "give",
+    16.7,
+    16.98
+   ],
+   [
+    "me",
+    16.98,
+    17.1
+   ],
+   [
+    "a",
+    17.1,
+    17.22
+   ],
+   [
+    "whiskey",
+    17.22,
+    17.54
+   ],
+   [
+    "ginger",
+    17.54,
+    18.6
+   ],
+   [
+    "ale",
+    18.6,
+    18.94
+   ],
+   [
+    "on",
+    18.94,
+    19.1
+   ],
+   [
+    "the",
+    19.1,
+    19.22
+   ],
+   [
+    "side",
+    19.22,
+    19.62
+   ],
+   [
+    "and",
+    20.14,
+    20.42
+   ],
+   [
+    "don't",
+    20.42,
+    20.7
+   ],
+   [
+    "be",
+    20.7,
+    20.8
+   ],
+   [
+    "stingy",
+    20.8,
+    21.22
+   ],
+   [
+    "baby",
+    21.22,
+    21.48
+   ]
+  ],
+  "heard": "three blocks are you a photographer do you want to see her well hello there were you looking for somebody i made her because nobody wanted norma gene now the whole world wants her and still nobody wants norma gene give me a whiskey ginger ale on the side and don't be stingy baby",
+  "heard_lang": "en",
+  "heard_lang_p": 0.996,
+  "seconds": 22.05
+ },
+ {
+  "name": "mmN2",
+  "type": "design",
+  "status": 200,
+  "model": "eleven_ttv_v3",
+  "endpoint": "design",
+  "credits": 676,
+  "description": "A young American woman in her late twenties from Southern California, General American accent, mid twentieth century. A light, gentle, medium-pitched voice with a soft grain, shy and sincere, speaking plainly and a little hesitantly, as in a candid interview at home. Warm, vulnerable, quietly funny. Careful, clear diction from years of drama lessons. Capable of a feathery, breathy, playful tone. Perfect studio audio quality.",
+  "seed": 1955,
+  "previews": 3
+ },
+ {
+  "name": "mmN2_1",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "GoJasLy1tQ1FdJX413qe",
+  "duration": 24.609166666666667,
+  "language": "en",
+  "file": "mmN2_1.mp3",
+  "words": [
+   [
+    "Three",
+    0.0,
+    0.24
+   ],
+   [
+    "blocks.",
+    0.24,
+    0.56
+   ],
+   [
+    "Are",
+    1.12,
+    1.26
+   ],
+   [
+    "you",
+    1.26,
+    1.4
+   ],
+   [
+    "a",
+    1.4,
+    1.5
+   ],
+   [
+    "photographer?",
+    1.5,
+    1.9
+   ],
+   [
+    "Do",
+    3.42,
+    3.94
+   ],
+   [
+    "you",
+    3.94,
+    4.06
+   ],
+   [
+    "want",
+    4.06,
+    4.18
+   ],
+   [
+    "to",
+    4.18,
+    4.28
+   ],
+   [
+    "see",
+    4.28,
+    4.48
+   ],
+   [
+    "her?",
+    4.48,
+    4.62
+   ],
+   [
+    "Well,",
+    5.96,
+    6.46
+   ],
+   [
+    "hello",
+    6.5,
+    6.72
+   ],
+   [
+    "there.",
+    6.72,
+    7.0
+   ],
+   [
+    "Were",
+    7.46,
+    7.54
+   ],
+   [
+    "you",
+    7.54,
+    7.66
+   ],
+   [
+    "looking",
+    7.66,
+    7.88
+   ],
+   [
+    "for",
+    7.88,
+    8.1
+   ],
+   [
+    "somebody?",
+    8.1,
+    8.4
+   ],
+   [
+    "I",
+    9.46,
+    10.02
+   ],
+   [
+    "made",
+    10.02,
+    10.2
+   ],
+   [
+    "her",
+    10.2,
+    10.4
+   ],
+   [
+    "because",
+    10.4,
+    10.68
+   ],
+   [
+    "nobody",
+    10.68,
+    11.06
+   ],
+   [
+    "wanted",
+    11.06,
+    11.46
+   ],
+   [
+    "Norma",
+    11.46,
+    11.78
+   ],
+   [
+    "Jean.",
+    11.78,
+    12.0
+   ],
+   [
+    "Now",
+    12.86,
+    13.1
+   ],
+   [
+    "the",
+    13.1,
+    13.22
+   ],
+   [
+    "whole",
+    13.22,
+    13.38
+   ],
+   [
+    "world",
+    13.38,
+    13.64
+   ],
+   [
+    "wants",
+    13.64,
+    14.0
+   ],
+   [
+    "her.",
+    14.0,
+    14.26
+   ],
+   [
+    "And",
+    15.1,
+    15.2
+   ],
+   [
+    "still,",
+    15.2,
+    15.52
+   ],
+   [
+    "nobody",
+    15.96,
+    16.3
+   ],
+   [
+    "wants",
+    16.3,
+    16.62
+   ],
+   [
+    "Norma",
+    16.62,
+    16.98
+   ],
+   [
+    "Jean.",
+    16.98,
+    17.3
+   ],
+   [
+    "Give",
+    18.5,
+    19.02
+   ],
+   [
+    "me",
+    19.02,
+    19.16
+   ],
+   [
+    "a",
+    19.16,
+    19.28
+   ],
+   [
+    "whiskey,",
+    19.28,
+    19.62
+   ],
+   [
+    "ginger",
+    20.6,
+    20.96
+   ],
+   [
+    "ale",
+    20.96,
+    21.24
+   ],
+   [
+    "on",
+    21.24,
+    21.38
+   ],
+   [
+    "the",
+    21.38,
+    21.48
+   ],
+   [
+    "side,",
+    21.48,
+    21.88
+   ],
+   [
+    "and",
+    22.76,
+    23.14
+   ],
+   [
+    "don't",
+    23.14,
+    23.38
+   ],
+   [
+    "be",
+    23.38,
+    23.5
+   ],
+   [
+    "stingy,",
+    23.5,
+    23.96
+   ],
+   [
+    "baby.",
+    23.98,
+    24.24
+   ]
+  ],
+  "heard": "Three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side, and don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.999,
+  "seconds": 24.61
+ },
+ {
+  "name": "mmN2_2",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "JLRhL8Xso8MrpF8DaLzk",
+  "duration": 23.87775,
+  "language": "en",
+  "file": "mmN2_2.mp3",
+  "words": [
+   [
+    "three",
+    0.0,
+    0.24
+   ],
+   [
+    "blocks",
+    0.24,
+    0.64
+   ],
+   [
+    "are",
+    0.64,
+    1.4
+   ],
+   [
+    "you",
+    1.4,
+    1.52
+   ],
+   [
+    "photographer",
+    1.52,
+    1.98
+   ],
+   [
+    "you",
+    1.98,
+    4.08
+   ],
+   [
+    "do",
+    4.08,
+    4.28
+   ],
+   [
+    "you",
+    4.28,
+    4.36
+   ],
+   [
+    "want",
+    4.36,
+    4.46
+   ],
+   [
+    "to",
+    4.46,
+    4.54
+   ],
+   [
+    "see",
+    4.54,
+    4.66
+   ],
+   [
+    "her",
+    4.66,
+    4.86
+   ],
+   [
+    "well",
+    4.86,
+    5.78
+   ],
+   [
+    "hello",
+    5.78,
+    6.16
+   ],
+   [
+    "there",
+    6.16,
+    6.56
+   ],
+   [
+    "were",
+    6.56,
+    7.16
+   ],
+   [
+    "you",
+    7.16,
+    7.28
+   ],
+   [
+    "looking",
+    7.28,
+    7.5
+   ],
+   [
+    "for",
+    7.5,
+    7.74
+   ],
+   [
+    "somebody",
+    7.74,
+    8.22
+   ],
+   [
+    "i",
+    8.22,
+    9.62
+   ],
+   [
+    "made",
+    9.62,
+    9.8
+   ],
+   [
+    "her",
+    9.8,
+    10.1
+   ],
+   [
+    "because",
+    10.1,
+    10.46
+   ],
+   [
+    "nobody",
+    10.46,
+    10.88
+   ],
+   [
+    "wanted",
+    10.88,
+    11.26
+   ],
+   [
+    "norma",
+    11.26,
+    11.62
+   ],
+   [
+    "gene",
+    11.62,
+    11.9
+   ],
+   [
+    "now",
+    11.9,
+    13.24
+   ],
+   [
+    "the",
+    13.24,
+    13.4
+   ],
+   [
+    "whole",
+    13.4,
+    13.56
+   ],
+   [
+    "world",
+    13.56,
+    13.82
+   ],
+   [
+    "wants",
+    13.82,
+    14.14
+   ],
+   [
+    "her",
+    14.14,
+    14.46
+   ],
+   [
+    "and",
+    14.46,
+    15.32
+   ],
+   [
+    "still",
+    15.32,
+    15.7
+   ],
+   [
+    "nobody",
+    16.24,
+    16.56
+   ],
+   [
+    "wants",
+    16.56,
+    16.92
+   ],
+   [
+    "norma",
+    16.92,
+    17.28
+   ],
+   [
+    "gene",
+    17.28,
+    17.68
+   ],
+   [
+    "give",
+    17.68,
+    18.7
+   ],
+   [
+    "me",
+    18.7,
+    18.84
+   ],
+   [
+    "a",
+    18.84,
+    18.96
+   ],
+   [
+    "whiskey",
+    18.96,
+    19.28
+   ],
+   [
+    "ginger",
+    19.28,
+    20.5
+   ],
+   [
+    "ale",
+    20.5,
+    20.8
+   ],
+   [
+    "on",
+    20.8,
+    20.94
+   ],
+   [
+    "the",
+    20.94,
+    21.02
+   ],
+   [
+    "side",
+    21.02,
+    21.44
+   ],
+   [
+    "and",
+    21.44,
+    22.6
+   ],
+   [
+    "don't",
+    22.6,
+    22.84
+   ],
+   [
+    "be",
+    22.84,
+    22.96
+   ],
+   [
+    "stingy",
+    22.96,
+    23.42
+   ],
+   [
+    "baby",
+    23.42,
+    23.66
+   ]
+  ],
+  "heard": "three blocks are you photographer you do you want to see her well hello there were you looking for somebody i made her because nobody wanted norma gene now the whole world wants her and still nobody wants norma gene give me a whiskey ginger ale on the side and don't be stingy baby",
+  "heard_lang": "en",
+  "heard_lang_p": 0.998,
+  "seconds": 23.88
+ },
+ {
+  "name": "mmN2_3",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "VjrZLhroa8lwSy7hLSMw",
+  "duration": 23.407541666666667,
+  "language": "en",
+  "file": "mmN2_3.mp3",
+  "words": [
+   [
+    "three",
+    0.0,
+    0.26
+   ],
+   [
+    "bucks",
+    0.26,
+    0.52
+   ],
+   [
+    "are",
+    0.52,
+    1.86
+   ],
+   [
+    "you",
+    1.86,
+    1.96
+   ],
+   [
+    "a",
+    1.96,
+    2.06
+   ],
+   [
+    "photographer",
+    2.06,
+    2.38
+   ],
+   [
+    "do",
+    2.38,
+    3.1
+   ],
+   [
+    "you",
+    3.1,
+    3.4
+   ],
+   [
+    "want",
+    3.4,
+    3.48
+   ],
+   [
+    "to",
+    3.48,
+    3.54
+   ],
+   [
+    "see",
+    3.54,
+    3.7
+   ],
+   [
+    "her",
+    3.7,
+    3.86
+   ],
+   [
+    "well",
+    3.86,
+    4.88
+   ],
+   [
+    "hello",
+    4.88,
+    5.18
+   ],
+   [
+    "there",
+    5.18,
+    5.46
+   ],
+   [
+    "were",
+    5.46,
+    5.94
+   ],
+   [
+    "you",
+    5.94,
+    6.04
+   ],
+   [
+    "looking",
+    6.04,
+    6.24
+   ],
+   [
+    "for",
+    6.24,
+    6.46
+   ],
+   [
+    "somebody",
+    6.46,
+    6.82
+   ],
+   [
+    "i",
+    6.82,
+    7.64
+   ],
+   [
+    "made",
+    7.64,
+    7.82
+   ],
+   [
+    "her",
+    7.82,
+    8.04
+   ],
+   [
+    "because",
+    8.04,
+    8.52
+   ],
+   [
+    "nobody",
+    8.52,
+    9.48
+   ],
+   [
+    "wanted",
+    9.48,
+    9.96
+   ],
+   [
+    "norma",
+    9.96,
+    10.24
+   ],
+   [
+    "gene",
+    10.24,
+    10.48
+   ],
+   [
+    "now",
+    10.48,
+    11.76
+   ],
+   [
+    "the",
+    11.76,
+    11.9
+   ],
+   [
+    "whole",
+    11.9,
+    12.06
+   ],
+   [
+    "world",
+    12.06,
+    12.26
+   ],
+   [
+    "wants",
+    12.26,
+    12.58
+   ],
+   [
+    "her",
+    12.58,
+    12.8
+   ],
+   [
+    "and",
+    12.8,
+    13.72
+   ],
+   [
+    "still",
+    13.72,
+    14.12
+   ],
+   [
+    "nobody",
+    14.8,
+    15.14
+   ],
+   [
+    "wants",
+    15.14,
+    15.54
+   ],
+   [
+    "norma",
+    15.54,
+    15.92
+   ],
+   [
+    "gene",
+    15.92,
+    16.22
+   ],
+   [
+    "give",
+    16.22,
+    17.72
+   ],
+   [
+    "me",
+    17.72,
+    17.86
+   ],
+   [
+    "a",
+    17.86,
+    17.98
+   ],
+   [
+    "whiskey",
+    17.98,
+    18.26
+   ],
+   [
+    "ginger",
+    18.26,
+    19.8
+   ],
+   [
+    "ale",
+    19.8,
+    20.1
+   ],
+   [
+    "on",
+    20.1,
+    20.22
+   ],
+   [
+    "the",
+    20.22,
+    20.3
+   ],
+   [
+    "side",
+    20.3,
+    20.64
+   ],
+   [
+    "and",
+    20.64,
+    22.02
+   ],
+   [
+    "don't",
+    22.02,
+    22.24
+   ],
+   [
+    "be",
+    22.24,
+    22.34
+   ],
+   [
+    "stingy",
+    22.34,
+    22.72
+   ],
+   [
+    "baby",
+    22.72,
+    22.96
+   ]
+  ],
+  "heard": "three bucks are you a photographer do you want to see her well hello there were you looking for somebody i made her because nobody wanted norma gene now the whole world wants her and still nobody wants norma gene give me a whiskey ginger ale on the side and don't be stingy baby",
+  "heard_lang": "en",
+  "heard_lang_p": 0.998,
+  "seconds": 23.41
+ },
+ {
+  "name": "mmM1",
+  "type": "design",
+  "status": 403,
+  "model": "eleven_ttv_v3",
+  "endpoint": "design",
+  "credits": 0,
+  "description": "A 1950s Hollywood film star in her late twenties, American, General American accent from Los Angeles. Her famous screen voice: soft, breathy and airy, light and slightly high, almost a murmur, slow and deliberate, with every consonant carefully and delicately shaped and the ends of phrases dissolving into breath. Girlish, playful, tender and a little shy; never loud, never harsh. Underneath is a plainer, lower, warm natural voice. Perfect studio audio quality.",
+  "seed": 1956,
+  "error": "{\"detail\":{\"type\":\"authorization_error\",\"code\":\"forbidden\",\"message\":\"Sorry, this prompt potentially doesn't follow our safety guidelines and therefore has been blocked.\",\"status\":\"blocked_generation\",\"request_id\":\"b6625abd90ad42fc654756ec27ec79d9\"}}"
+ },
+ {
+  "name": "mmM2",
+  "type": "design",
+  "status": 200,
+  "model": "eleven_ttv_v3",
+  "endpoint": "design",
+  "credits": 0,
+  "description": "An American actress of twenty-nine with a General American accent, the golden age of Hollywood. A breathy, velvety, feather-soft voice in a medium-high register, slow and musical, with careful over-enunciated diction and a smile in it. Witty, coy and warm, with a fragile sincerity underneath. In private her voice drops lower and plainer. Clean, close microphone. Perfect studio audio quality.",
+  "seed": 1962,
+  "previews": 3
+ },
+ {
+  "name": "mmM2_1",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "9aYyf0hb2UgnRIgF1m69",
+  "duration": 29.076083333333333,
+  "language": "en",
+  "file": "mmM2_1.mp3",
+  "words": [
+   [
+    "three",
+    0.0,
+    0.26
+   ],
+   [
+    "blocks.",
+    0.26,
+    0.62
+   ],
+   [
+    "Are",
+    1.3,
+    1.74
+   ],
+   [
+    "you",
+    1.74,
+    1.9
+   ],
+   [
+    "a",
+    1.9,
+    2.04
+   ],
+   [
+    "photographer?",
+    2.04,
+    2.48
+   ],
+   [
+    "Do",
+    4.32,
+    4.62
+   ],
+   [
+    "you",
+    4.62,
+    4.76
+   ],
+   [
+    "want",
+    4.76,
+    4.88
+   ],
+   [
+    "to",
+    4.88,
+    5.0
+   ],
+   [
+    "see",
+    5.0,
+    5.2
+   ],
+   [
+    "her?",
+    5.2,
+    5.4
+   ],
+   [
+    "Well,",
+    7.02,
+    7.34
+   ],
+   [
+    "hello",
+    7.42,
+    7.72
+   ],
+   [
+    "there.",
+    7.72,
+    8.06
+   ],
+   [
+    "Were",
+    9.22,
+    9.78
+   ],
+   [
+    "you",
+    9.78,
+    9.88
+   ],
+   [
+    "looking",
+    9.88,
+    10.12
+   ],
+   [
+    "for",
+    10.12,
+    10.34
+   ],
+   [
+    "somebody?",
+    10.34,
+    10.74
+   ],
+   [
+    "I",
+    11.94,
+    12.3
+   ],
+   [
+    "made",
+    12.3,
+    12.54
+   ],
+   [
+    "her",
+    12.54,
+    12.7
+   ],
+   [
+    "because",
+    12.7,
+    12.98
+   ],
+   [
+    "nobody",
+    12.98,
+    13.42
+   ],
+   [
+    "wanted",
+    13.42,
+    14.02
+   ],
+   [
+    "Norma",
+    14.02,
+    14.4
+   ],
+   [
+    "Jean.",
+    14.4,
+    14.66
+   ],
+   [
+    "Now",
+    15.7,
+    16.28
+   ],
+   [
+    "the",
+    16.28,
+    16.4
+   ],
+   [
+    "whole",
+    16.4,
+    16.6
+   ],
+   [
+    "world",
+    16.6,
+    16.88
+   ],
+   [
+    "wants",
+    16.88,
+    17.26
+   ],
+   [
+    "her.",
+    17.26,
+    17.56
+   ],
+   [
+    "And",
+    18.38,
+    18.62
+   ],
+   [
+    "still,",
+    18.62,
+    19.02
+   ],
+   [
+    "nobody",
+    19.72,
+    20.12
+   ],
+   [
+    "wants",
+    20.12,
+    20.54
+   ],
+   [
+    "Norma",
+    20.54,
+    21.04
+   ],
+   [
+    "Jean.",
+    21.04,
+    21.36
+   ],
+   [
+    "Give",
+    22.54,
+    22.86
+   ],
+   [
+    "me",
+    22.86,
+    23.0
+   ],
+   [
+    "a",
+    23.0,
+    23.12
+   ],
+   [
+    "whiskey,",
+    23.12,
+    23.5
+   ],
+   [
+    "ginger",
+    24.3,
+    24.98
+   ],
+   [
+    "ale",
+    24.98,
+    25.32
+   ],
+   [
+    "on",
+    25.32,
+    25.46
+   ],
+   [
+    "the",
+    25.46,
+    25.56
+   ],
+   [
+    "side,",
+    25.56,
+    25.98
+   ],
+   [
+    "and",
+    26.92,
+    27.32
+   ],
+   [
+    "don't",
+    27.32,
+    27.66
+   ],
+   [
+    "be",
+    27.66,
+    27.78
+   ],
+   [
+    "stingy,",
+    27.78,
+    28.28
+   ],
+   [
+    "baby.",
+    28.3,
+    28.58
+   ]
+  ],
+  "heard": "three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side, and don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.994,
+  "seconds": 29.07
+ },
+ {
+  "name": "mmM2_2",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+  "duration": 27.090791666666668,
+  "language": "en",
+  "file": "mmM2_2.mp3",
+  "words": [
+   [
+    "Three",
+    0.0,
+    0.26
+   ],
+   [
+    "blocks.",
+    0.26,
+    0.5
+   ],
+   [
+    "Are",
+    1.32,
+    1.7
+   ],
+   [
+    "you",
+    1.7,
+    1.86
+   ],
+   [
+    "a",
+    1.86,
+    1.98
+   ],
+   [
+    "photographer?",
+    1.98,
+    2.34
+   ],
+   [
+    "Do",
+    4.16,
+    4.8
+   ],
+   [
+    "you",
+    4.8,
+    4.9
+   ],
+   [
+    "want",
+    4.9,
+    5.06
+   ],
+   [
+    "to",
+    5.06,
+    5.14
+   ],
+   [
+    "see",
+    5.14,
+    5.32
+   ],
+   [
+    "her?",
+    5.32,
+    5.48
+   ],
+   [
+    "Well,",
+    6.88,
+    7.32
+   ],
+   [
+    "hello",
+    7.38,
+    7.64
+   ],
+   [
+    "there.",
+    7.64,
+    7.92
+   ],
+   [
+    "Were",
+    8.48,
+    8.64
+   ],
+   [
+    "you",
+    8.64,
+    9.0
+   ],
+   [
+    "looking",
+    9.0,
+    9.5
+   ],
+   [
+    "for",
+    9.5,
+    9.78
+   ],
+   [
+    "somebody?",
+    9.78,
+    10.14
+   ],
+   [
+    "I",
+    11.16,
+    11.62
+   ],
+   [
+    "made",
+    11.62,
+    11.8
+   ],
+   [
+    "her",
+    11.8,
+    12.04
+   ],
+   [
+    "because",
+    12.04,
+    12.38
+   ],
+   [
+    "nobody",
+    12.38,
+    12.94
+   ],
+   [
+    "wanted",
+    12.94,
+    13.4
+   ],
+   [
+    "Norma",
+    13.4,
+    13.74
+   ],
+   [
+    "Jean.",
+    13.74,
+    13.94
+   ],
+   [
+    "Now",
+    14.74,
+    15.08
+   ],
+   [
+    "the",
+    15.08,
+    15.3
+   ],
+   [
+    "whole",
+    15.3,
+    15.58
+   ],
+   [
+    "world",
+    15.58,
+    15.9
+   ],
+   [
+    "wants",
+    15.9,
+    16.28
+   ],
+   [
+    "her.",
+    16.28,
+    16.52
+   ],
+   [
+    "And",
+    17.42,
+    17.64
+   ],
+   [
+    "still,",
+    17.64,
+    17.94
+   ],
+   [
+    "nobody",
+    18.56,
+    18.94
+   ],
+   [
+    "wants",
+    18.94,
+    19.34
+   ],
+   [
+    "Norma",
+    19.34,
+    19.78
+   ],
+   [
+    "Jean.",
+    19.78,
+    20.04
+   ],
+   [
+    "Give",
+    20.98,
+    21.4
+   ],
+   [
+    "me",
+    21.4,
+    21.56
+   ],
+   [
+    "a",
+    21.56,
+    21.7
+   ],
+   [
+    "whiskey,",
+    21.7,
+    22.02
+   ],
+   [
+    "ginger",
+    22.94,
+    23.26
+   ],
+   [
+    "ale",
+    23.26,
+    23.54
+   ],
+   [
+    "on",
+    23.54,
+    23.78
+   ],
+   [
+    "the",
+    23.78,
+    23.88
+   ],
+   [
+    "side,",
+    23.88,
+    24.28
+   ],
+   [
+    "and",
+    24.84,
+    25.34
+   ],
+   [
+    "don't",
+    25.34,
+    25.64
+   ],
+   [
+    "be",
+    25.64,
+    25.78
+   ],
+   [
+    "stingy,",
+    25.78,
+    26.36
+   ],
+   [
+    "baby.",
+    26.38,
+    26.64
+   ]
+  ],
+  "heard": "Three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side, and don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.994,
+  "seconds": 27.09
+ },
+ {
+  "name": "mmM2_3",
+  "type": "design_preview",
+  "lang": "en",
+  "text": "Three blocks. Are you a photographer? ... Do you want to see her? [breathy, playful] Well, hello there. Were you looking for somebody? [plainly] I made her because nobody wanted Norma Jeane. Now the whole world wants her. And still, nobody wants Norma Jeane. [low, tired] Gimme a whisky. Ginger ale on the side. And don't be stingy, baby.",
+  "generated_voice_id": "CJNxZ7ve8LN2YybjBj7W",
+  "duration": 22.832833333333333,
+  "language": "en",
+  "file": "mmM2_3.mp3",
+  "words": [
+   [
+    "Three",
+    0.0,
+    0.3
+   ],
+   [
+    "blocks.",
+    0.3,
+    0.6
+   ],
+   [
+    "Are",
+    1.26,
+    1.38
+   ],
+   [
+    "you",
+    1.38,
+    1.56
+   ],
+   [
+    "a",
+    1.56,
+    1.68
+   ],
+   [
+    "photographer?",
+    1.68,
+    2.16
+   ],
+   [
+    "Do",
+    3.98,
+    4.1
+   ],
+   [
+    "you",
+    4.1,
+    4.36
+   ],
+   [
+    "want",
+    4.36,
+    4.48
+   ],
+   [
+    "to",
+    4.48,
+    4.56
+   ],
+   [
+    "see",
+    4.56,
+    4.78
+   ],
+   [
+    "her?",
+    4.78,
+    4.92
+   ],
+   [
+    "Well,",
+    5.78,
+    6.04
+   ],
+   [
+    "hello",
+    6.1,
+    6.38
+   ],
+   [
+    "there.",
+    6.38,
+    6.72
+   ],
+   [
+    "Were",
+    7.26,
+    7.36
+   ],
+   [
+    "you",
+    7.36,
+    7.48
+   ],
+   [
+    "looking",
+    7.48,
+    7.7
+   ],
+   [
+    "for",
+    7.7,
+    7.94
+   ],
+   [
+    "somebody?",
+    7.94,
+    8.28
+   ],
+   [
+    "I",
+    9.34,
+    9.56
+   ],
+   [
+    "made",
+    9.56,
+    9.78
+   ],
+   [
+    "her",
+    9.78,
+    9.92
+   ],
+   [
+    "because",
+    9.92,
+    10.2
+   ],
+   [
+    "nobody",
+    10.2,
+    10.64
+   ],
+   [
+    "wanted",
+    10.64,
+    11.12
+   ],
+   [
+    "Norma",
+    11.12,
+    11.44
+   ],
+   [
+    "Jean.",
+    11.44,
+    11.7
+   ],
+   [
+    "Now",
+    12.32,
+    12.54
+   ],
+   [
+    "the",
+    12.54,
+    12.7
+   ],
+   [
+    "whole",
+    12.7,
+    12.92
+   ],
+   [
+    "world",
+    12.92,
+    13.22
+   ],
+   [
+    "wants",
+    13.22,
+    13.62
+   ],
+   [
+    "her.",
+    13.62,
+    13.86
+   ],
+   [
+    "And",
+    14.46,
+    14.58
+   ],
+   [
+    "still,",
+    14.58,
+    14.98
+   ],
+   [
+    "nobody",
+    15.32,
+    15.7
+   ],
+   [
+    "wants",
+    15.7,
+    16.1
+   ],
+   [
+    "Norma",
+    16.1,
+    16.54
+   ],
+   [
+    "Jean.",
+    16.54,
+    16.84
+   ],
+   [
+    "Give",
+    16.84,
+    17.94
+   ],
+   [
+    "me",
+    17.94,
+    18.1
+   ],
+   [
+    "a",
+    18.1,
+    18.22
+   ],
+   [
+    "whiskey,",
+    18.22,
+    18.58
+   ],
+   [
+    "ginger",
+    19.2,
+    19.52
+   ],
+   [
+    "ale",
+    19.52,
+    19.84
+   ],
+   [
+    "on",
+    19.84,
+    20.02
+   ],
+   [
+    "the",
+    20.02,
+    20.12
+   ],
+   [
+    "side,",
+    20.12,
+    20.56
+   ],
+   [
+    "and",
+    21.16,
+    21.36
+   ],
+   [
+    "don't",
+    21.36,
+    21.62
+   ],
+   [
+    "be",
+    21.62,
+    21.72
+   ],
+   [
+    "stingy,",
+    21.72,
+    22.26
+   ],
+   [
+    "baby.",
+    22.26,
+    22.52
+   ]
+  ],
+  "heard": "Three blocks. Are you a photographer? Do you want to see her? Well, hello there. Were you looking for somebody? I made her because nobody wanted Norma Jean. Now the whole world wants her. And still, nobody wants Norma Jean. Give me a whiskey, ginger ale on the side, and don't be stingy, baby.",
+  "heard_lang": "en",
+  "heard_lang_p": 0.996,
+  "seconds": 22.83
+ }
+]
