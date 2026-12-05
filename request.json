@@ -1,342 +1,234 @@
 {
- "id": "monroe-voice-06",
+ "id": "monroe-sound-01",
  "own_branch": true,
- "model_prefs": [
-  "eleven_v4"
+ "seal_rsa": [
+  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuDhg1afKCF6T6HwFAE0z\n9uDkcoUIXVG4+zQj8BtYaJqHRgf7tfcNLszCJXRh8MdYT8VbGUe7XxLEqQaGNEuV\n5UhNHbULnAfpteeo//LHPbDzB4cAdPKZNRyAa0QKasSL01Sd8S1799O/7+yQCPAL\nm00J86PUDGxj4aMGAM6AsldQX7MGccD8LG+mvjP1qr0nsv4h9sqeXXs7oXkpqmwP\nV1WhxWvoq0ANHgqL3P9GajJIgq8V9AdegShyqCZk4sxTM1HKPWLEiyeOJbJkGsAb\n2VucY0QcEDLa848Y22CZgb4irdSuRe93G9CgMoR6J8rjzNxrFj+Wd4D7T63/s0Db\nyU1MuVZzreGxtmLNjer3SZl9gjnGD8zmKyPIe/9OZzQHISXjC9HqkGxDmSVXcaYQ\nlXLQ2pgEvK3RdXHeQGW/d+Tjs9aEI/W46gcoF2hFkLmbjUIwK/HvfoxCMWyo4oUH\naJLZqRkkzmOaJ69MGB3ijROG8GlDXlrYK06pn0SC+i4FAgMBAAE=\n-----END PUBLIC KEY-----\n",
+  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyyJ4RiV1JyIskDMCUU9w\nHcklLAuqe1X6cjlnunTgDkkc++0mUIAoOSR8XwYb+phkJhlqd1HxomySx5pnbwy1\n7To6Qh73wfGDkease72aGt3SlAoOfqR1NRjzGZ4RMFEmhxvZnStBPQPnTqzvXCTY\nSEDjmMqCQu6T54Otf2RrYzPKtaQAH69qRLpGmqueXQJ/34ubZVVE4rj0fr5A5WZZ\neJnfjRzspZuI9fArLDvRd+WYzQkcaxGWnXpsIdTnKwN8U+i6G+rm9Q4mgHWb2zRL\nn4Qoqm7gS4DOVzzFuVdYQp0mbPeorQR6FqPb7l8I3f4f6745CAI6CSYi3ydi/fR4\n0iBoucOFrDvJkn4BsEfNt4MNoW+7+LJ0vzjrJYmj30dhokj0DLLYBuXGC3vyzPVI\nECNAJSqB0G1XbuRXJleYcrU+UrZRmNP2+DqHCNBJ96a5qlKaSbSowGp/U5cn/PiS\n+4LsXnsx6Stmmek7orunNKaSJn2/GbU5cWTGV7mGMXOdAgMBAAE=\n-----END PUBLIC KEY-----\n",
+  "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7ipGvGr+/aVGw4GnMFmf\niAmdTASNCEssxvAJ2UfgXzspQxVbt86U00WY1nd6Muttme/vlC3N7tTSqAwsU9Nw\nFliccK2bpA3uvIlOiCLL9g2VX2jJTZamYSd5xY0xh3l9zM+AkMRlWvjjOWv4kFIf\noBwBx7ugTO60F5nh96niAaflogGBCVDaLTgD8lzmJw7eukR3uIH+D+fNoiI6sfo5\nBMeh0L7OINd2udi1r4Hm7S318MP/2fc9z7wXYnxEVARUHiE27JuLEld/XSLq8s7k\nqSOu/DUCd5m276BpUyvcjXZ4D70wvImPyoeTs+EJBc3vkeoR+itnyG3BQR+kSNTW\nTsOUxuimB8OOzUnOjsl7pVRqYx1bXUMwAB//BhQE2sSOB/7oWynR2HNHRfzl0iL/\nLScSFG90+RtA9xrYDOnd085tLWwzUhOfpG5pN5UV1EB5fVSOVSSV5AyR+qOlu+mq\nybrh7nKhSLksk66toaYkZICZTgDu6XJpPXm37UoXEUH9AgMBAAE=\n-----END PUBLIC KEY-----\n"
  ],
- "words": true,
+ "tag": true,
+ "sfx_model": "eleven_text_to_sound_v3",
  "items": [
   {
-   "type": "dialogue",
-   "name": "A07_s57",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[screaming, thrilled] It's Marilyn!!",
-     "voice": {
-      "owner": "624f7274a0168e70b3b8d8da6b5c3892c9922ad186cb78f8d002a9abac6a2de4",
-      "voice_id": "bshPAWYM9E3kueiqa6gJ",
-      "name": "Kate"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "amb_street",
+   "duration": 8,
+   "format": "mp3_44100_192",
+   "text": "Busy New York City street in the 1950s by day, heard from the pavement: a steady rumble of old car engines rolling past, one distant car horn, many footsteps of passers-by, a low indistinct murmur of people. Even continuous ambience, no music, no clear words, no sirens."
   },
   {
-   "type": "dialogue",
-   "name": "A09_s57",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[shouting] Marilyn! Who you seeing in New York? Who's the fella?!",
-     "voice": {
-      "owner": "f3c8113acaafaefbc510e32c84f058a8921910f3cbaa0b281eff59add09959db",
-      "voice_id": "wtRaeIodKZ4hg8GU7Q1Z",
-      "name": "Joe Vector"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "amb_scrum",
+   "duration": 8,
+   "format": "mp3_44100_192",
+   "text": "A frantic pack of 1950s press photographers and excited fans mobbing a movie star on a city street: many men shouting over each other, women squealing, bodies jostling, a continuous loud excited hubbub that never lets up. No music, no clear words."
   },
   {
-   "type": "dialogue",
-   "name": "B02_s57",
-   "lang": "zh",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[curious] 你包成这样，是去见谁？",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_bulbs",
+   "duration": 6,
+   "format": "mp3_44100_192",
+   "text": "Vintage 1950s press camera flashbulbs firing one at a time, with a second of silence between each: a sharp glassy pop with a tiny fizz, four separate pops. Close and dry. No music, no voice."
   },
   {
-   "type": "dialogue",
-   "name": "C05_s57",
-   "lang": "zh",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[gently] 你在地铁上念了一路。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_brake",
+   "duration": 3,
+   "format": "mp3_44100_192",
+   "text": "An old 1950s taxi cab brakes hard to a sudden stop on a city street: one short squeal of tyres and a creak of the chassis. No crash, no horn, no music, no voice."
   },
   {
-   "type": "dialogue",
-   "name": "C12_s57",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[plain, hurt] And still, nobody wants Norma Jeane.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_heels",
+   "duration": 6,
+   "format": "mp3_44100_192",
+   "text": "A woman walking briskly in low heeled shoes on a concrete city pavement, steady even footsteps, close microphone, dry. No music, no voice, no traffic."
   },
   {
-   "type": "dialogue",
-   "name": "E01_s57",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[upset, shaky] I was awful.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_gasp",
+   "duration": 4,
+   "format": "mp3_44100_192",
+   "text": "A crowd on a city street gasps all at once in surprise, then bursts into excited chatter and a few delighted squeals. No music, no clear words."
   },
   {
-   "type": "dialogue",
-   "name": "E15_s57",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1957,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[shouting] Marilyn! Who's the man?!",
-     "voice": {
-      "owner": "f3c8113acaafaefbc510e32c84f058a8921910f3cbaa0b281eff59add09959db",
-      "voice_id": "wtRaeIodKZ4hg8GU7Q1Z",
-      "name": "Joe Vector"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_bump",
+   "duration": 3,
+   "format": "mp3_44100_192",
+   "text": "Two people in heavy wool coats bump shoulders hard while walking: a dull cloth thud and a rustle of fabric. Twice, with a second of silence between. No voice, no music."
   },
   {
-   "type": "dialogue",
-   "name": "A07_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[shrieking, delighted] It's Marilyn!!",
-     "voice": {
-      "owner": "624f7274a0168e70b3b8d8da6b5c3892c9922ad186cb78f8d002a9abac6a2de4",
-      "voice_id": "bshPAWYM9E3kueiqa6gJ",
-      "name": "Kate"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "amb_subway",
+   "duration": 6,
+   "format": "mp3_44100_192",
+   "text": "Heard from the top of a New York subway entrance staircase: a train arriving in the station below, its deep rumble swelling up the stairwell with a rush of air and a faint squeal of steel wheels. No music, no voice."
   },
   {
-   "type": "dialogue",
-   "name": "B02_d2",
-   "lang": "zh",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "你包成这样，是去见谁？",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_marquee",
+   "duration": 5,
+   "format": "mp3_44100_192",
+   "text": "A row of old theatre marquee light bulbs switching on one after another in quick succession: about twelve small electric clicks and glassy tinks, evenly spaced and quickening, then a soft electric hum. No music, no voice."
   },
   {
-   "type": "dialogue",
-   "name": "B07_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry, amused] A news-hound who goes to the theatre?",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_sticks",
+   "duration": 6,
+   "format": "mp3_44100_192",
+   "text": "A jazz drummer counts in the band by clicking two wooden drumsticks together: four even clicks, a second of silence, then four more even clicks. Dry studio, close microphone. No drums, no music, no voice."
   },
   {
-   "type": "dialogue",
-   "name": "B12_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry, quiet] It isn't me he's laughing at. It's her.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_piano",
+   "duration": 6,
+   "format": "mp3_44100_192",
+   "text": "A single soft note struck once on a grand piano near middle C and left to ring and fade on the sustain pedal. Then, after it fades, one more single note a little higher, left to ring. Warm, close, intimate, dry room. No melody, no chords."
   },
   {
-   "type": "dialogue",
-   "name": "C04_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[low, astonished] …How did you know that?",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_stab",
+   "duration": 3,
+   "format": "mp3_44100_192",
+   "text": "A 1950s big band brass section, trumpets, trombones and saxophones, plays one single explosive staccato chord together with a cymbal crash, then lets it ring out in the hall. One hit only. Hollywood showbiz."
   },
   {
-   "type": "dialogue",
-   "name": "C05_d2",
-   "lang": "zh",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "你在地铁上念了一路。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    }
-   ]
+   "type": "sfx",
+   "name": "sfx_inhale",
+   "duration": 3,
+   "format": "mp3_44100_192",
+   "text": "A young woman takes one slow deep breath in through parted lips, close to the microphone, intimate and soft, then silence. No words, no voice, no music."
   },
   {
-   "type": "dialogue",
-   "name": "C12_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[quiet, hurt] And still… nobody wants Norma Jeane.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
+   "type": "music",
+   "name": "mus_gold",
+   "model": "music_v2_5",
+   "format": "mp3_48000_192",
+   "plan": {
+    "chunks": [
+     {
+      "text": "[Showtime]",
+      "duration_ms": 5000,
+      "positive_styles": [
+       "instrumental",
+       "1950s Hollywood big band swing",
+       "120 BPM",
+       "E-flat major",
+       "opens with one explosive brass stab and cymbal crash on the very first beat, no intro",
+       "screaming trumpets, trombones and a saxophone section",
+       "walking upright bass",
+       "swing drums with ride cymbal",
+       "glamorous, brassy, showbiz, a star makes her entrance",
+       "the brass climbs higher step by step"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "electric guitar",
+       "synthesizer",
+       "electronic",
+       "modern pop",
+       "rock"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Stop-time break]",
+      "duration_ms": 3000,
+      "positive_styles": [
+       "instrumental",
+       "1950s Hollywood big band swing",
+       "120 BPM",
+       "E-flat major",
+       "stop-time break: the whole band cuts out",
+       "only a soft brushed hi-hat keeps time",
+       "one soft plucked double bass note",
+       "hushed, teasing, holding its breath"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "electric guitar",
+       "synthesizer",
+       "electronic",
+       "modern pop",
+       "rock",
+       "loud",
+       "brass"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Shout chorus]",
+      "duration_ms": 8000,
+      "positive_styles": [
+       "instrumental",
+       "1950s Hollywood big band swing",
+       "120 BPM",
+       "E-flat major",
+       "the full band slams back in on the first beat",
+       "shout chorus, screaming high trumpets, riffing saxophones, trombone hits",
+       "driving swing drums with cymbal crashes",
+       "frenzy, flashbulbs, a mob of photographers"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "electric guitar",
+       "synthesizer",
+       "electronic",
+       "modern pop",
+       "rock"
+      ],
+      "context_adherence": "high"
+     },
+     {
+      "text": "[Fall away]",
+      "duration_ms": 3000,
+      "positive_styles": [
+       "instrumental",
+       "1950s Hollywood big band swing",
+       "120 BPM",
+       "E-flat major",
+       "the band winds down and drops out player by player",
+       "a last soft cymbal and one fading bass note",
+       "the glamour draining away"
+      ],
+      "negative_styles": [
+       "vocals",
+       "lyrics",
+       "singing",
+       "choir",
+       "humming",
+       "spoken words",
+       "whistling",
+       "electric guitar",
+       "synthesizer",
+       "electronic",
+       "modern pop",
+       "rock",
+       "loud"
+      ],
+      "context_adherence": "high"
      }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "E01_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[low, upset] I was awful.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "E06_d2",
-   "lang": "en",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[dry, brisk] Come on. I'll give you her. That's a front page.",
-     "voice": {
-      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
-      "name": "Lead D 1950s LA (film)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "E09_d2",
-   "lang": "zh",
-   "model": "eleven_v4",
-   "seed": 1958,
-   "settings": {
-    "stability": 0.5
-   },
-   "lines": [
-    {
-     "text": "[softly, sure] 今天的，我拍到了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    }
-   ]
+    ]
+   }
   }
  ]
 }
