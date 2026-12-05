@@ -60,6 +60,9 @@ const GLANCE = x19 + 2, SMILE = GLANCE + 9;
 /** our flash fires. Once. The frame the photograph is (FREEZE: the picture stops on it); the closing card; the camera
  *  switches off */
 const FLASH = CARD.from - 9, FREEZE = FLASH + 4, PRINT = FREEZE + 3, OFF = Math.max(CARD.to + 2, S.to - 22);
+/** the closing slip's own clock, in frames after the card's first frame: its lines come on one after another (what
+ *  happened next; who wrote it; the quote's two rows), then the pencil goes under the last words */
+const SLIP = [4, 52, 104, 118], PENCIL = 136;
 
 /** the frames a bulb of the pack goes off on, from its own clock: bulb i fires again every 0.7 to 1.9 s */
 const hash01 = (i: number, k = 0) => { const x = Math.sin(i * 12.9898 + k * 78.233 + 0.37) * 43758.5453; return x - Math.floor(x); };
@@ -77,5 +80,5 @@ export const BE = {
   flashbulb, come, giveHer, front, well, sell, now, watch, im, want, eugene, oneill, look, up,
   IN, ARRIVE, WIPE, WIPE2, WIPED, TAKES, SIGH, SEES, STAND, STOOD, FACEWIPE, FACEWIPED, REACH, HALT, LOWER, LOWERED, LAUGH, LAUGHED,
   FLICKER, HEARS, TURN, TURNED, TURNBACK, BACK, TOUS, COMES, HERE, GOLD, ONE, TWO, BREATH, UNTIE, STEPBACK, STEPPED, DOWN, FOOT, GOES, PASS, SPELL,
-  GLANCE, SMILE, FLASH, FREEZE, PRINT, OFF, N_PACK, N_CORNER, BULBS, FLICKS, flashOf, hash01,
+  GLANCE, SMILE, FLASH, FREEZE, PRINT, OFF, SLIP, PENCIL, N_PACK, N_CORNER, BULBS, FLICKS, flashOf, hash01,
 };

@@ -94,10 +94,10 @@ export const ClosingCard: React.FC<{ f: number }> = ({ f }) => {
   const land = easeOutBack(part(t, 0, 6), SKIN.motion.over), tilt = 1.2 + 5 * (1 - land), sc = 1.16 - 0.16 * land, cx = x0 + SW / 2, cy = y0 + SH / 2;
   const px = Math.min(fitPx(then, 37, room, 0.5), fitPx(who, 37, room, 0.5)), qPx = Math.min(fitPx(q1, 56, room + 20, 1), 56);
   // typed on, one after another: each line gets its own time to be read
-  const AT = [4, 52, 104, 118], row = (i: number) => { const k = easeOut(part(t, AT[i], 7)); return { o: k, x: -14 * (1 - k) }; };
+  const AT = BE.SLIP, row = (i: number) => { const k = easeOut(part(t, AT[i], 7)); return { o: k, x: -14 * (1 - k) }; };
   const r = [row(0), row(1), row(2), row(3)];
   // the pencil under the last words (她是个演员), without the closing mark
-  const tail = q2.replace(/[。」]+$/, ""), L = textW(tail, qPx, 1), pk = clamp01((t - 136) / 10), py = 300 + qPx * 0.66;
+  const tail = q2.replace(/[。」]+$/, ""), L = textW(tail, qPx, 1), pk = clamp01((t - BE.PENCIL) / 10), py = 300 + qPx * 0.66;
   const pen = (dy: number, s: number) => `M${pad - 12},${py + dy} C${pad - 12 + L * 0.3},${py + dy - 3 + 4 * hash01(s, 1)} ${pad - 12 + L * 0.7},${py + dy + 2 - 4 * hash01(s, 2)} ${pad - 12 + L},${py + dy - 1}`;
   const box = { x0: 0, y0: 0, x1: SW, y1: SH };
   return (

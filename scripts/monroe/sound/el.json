@@ -1,5 +1,5 @@
 {
- "_note": "采访玛丽莲·梦露的一天: the ElevenLabs recordings the film uses (make_el.py). The branch vo-monroe-sound-01 holds the voice farm's run monroe-sound-01 (5 Dec 2026: the opening's music cue, three room tones, ten effects), sealed for the cloud workspace that asked for it and for the Mac studio's key. Below: how each clip is cut from them (times measured on the recordings: tools in the work folder). Hits are brought to a -1.3 dBFS peak, so a cue's gain is its level; beds keep one static gain. What the recordings turned out to be: sfx_bulbs is ONE flashbulb pop (every pop of the pack is that one, at a pitch per press man: make_stems.py); sfx_piano is ONE note (C4, 19 cents flat), played at four pitches for her four notes; mus_gold is 19 s at 120 BPM: four bars of a brass hit on each bar's first beat with walking bass and drums between, then the full band for eight seconds, then it falls away by itself. sfx_stab (a brass cluster) is not used: the music's own first hit is the stab. mus_hit is the cue's own first half second, laid a second time on the switch (the hit doubled). sfx_brake (a taxi's brakes) is not used: the recording is three clicks with almost no squeal between them.",
+ "_note": "采访玛丽莲·梦露的一天: the ElevenLabs recordings the film uses (make_el.py). The branch vo-monroe-sound-01 holds the voice farm's run monroe-sound-01 (5 Dec 2026: the opening's music cue, three room tones, ten effects), sealed for the cloud workspace that asked for it and for the Mac studio's key. Below: how each clip is cut from them (times measured on the recordings: tools in the work folder). Hits are brought to a -1.3 dBFS peak, so a cue's gain is its level; beds keep one static gain. What the recordings turned out to be: sfx_bulbs is ONE flashbulb pop (every pop of the pack is that one, at a pitch per press man: make_stems.py); sfx_piano is ONE note (C4, 19 cents flat), played at four pitches for her four notes; mus_gold is 19 s at 120 BPM: four bars of a brass hit on each bar's first beat with walking bass and drums between, then the full band for eight seconds, then it falls away by itself. sfx_stab (a brass cluster) is not used: the music's own first hit is the stab. mus_hit is the cue's own first half second, laid a second time on the switch (the hit doubled). sfx_brake (a taxi's brakes) is not used: the recording is three clicks with almost no squeal between them. | The branch vo-monroe-sound-02 holds run monroe-sound-02 (5 Dec 2026: the train, the stairs, the room and the night steps: three room tones and nine effects, 52 s in all). What these recordings turned out to be: amb_hall has a sneeze at 3.1 s, so the hushed hall is its last two quiet seconds, looped; sfx_claps is four single claps (0.38, 1.04, 1.66, 2.26 s), of which the first two are the room's first two; sfx_run is ONE man running (a footfall every 0.3 s), laid four times at four speeds for the pack (make_stems.py); sfx_traindoors is a long rumble and one clunk at 1.87 s (the clunk is the cue); sfx_trainstop is a steady squeal and hiss with no attack; sfx_creak is a slow creak and then a tick (the creak is the cue); sfx_paper is the crack at 0.60 s and a rustle; sfx_door is a knock, the boom at 0.24 s and the latch.",
  "runs": {
   "vo-monroe-sound-01": [
    "amb_street",
@@ -16,6 +16,20 @@
    "sfx_stab",
    "sfx_inhale",
    "mus_gold"
+  ],
+  "vo-monroe-sound-02": [
+   "amb_train",
+   "sfx_traindoors",
+   "sfx_trainstop",
+   "sfx_paper",
+   "sfx_door",
+   "sfx_chairs",
+   "sfx_creak",
+   "amb_hall",
+   "sfx_claps",
+   "sfx_applause",
+   "sfx_run",
+   "amb_night"
   ]
  },
  "clips": {
@@ -143,6 +157,106 @@
    "in": 0.15,
    "len": 1.4,
    "fo": 0.3,
+   "peak": -1.3
+  },
+  "amb_train": {
+   "src": "amb_train",
+   "loop": [
+    0.6,
+    6.9
+   ],
+   "len": 50.0,
+   "xf": 0.5,
+   "peak": -1.3
+  },
+  "sfx_traindoors": {
+   "src": "sfx_traindoors",
+   "in": 1.3,
+   "len": 1.3,
+   "fo": 0.3,
+   "peak": -1.3
+  },
+  "sfx_trainstop": {
+   "src": "sfx_trainstop",
+   "in": 0.25,
+   "len": 1.2,
+   "fo": 0.12,
+   "peak": -1.3
+  },
+  "sfx_paper": {
+   "src": "sfx_paper",
+   "in": 0.52,
+   "len": 0.55,
+   "fo": 0.2,
+   "peak": -1.3
+  },
+  "sfx_door": {
+   "src": "sfx_door",
+   "in": 0.0,
+   "len": 1.5,
+   "fo": 0.5,
+   "peak": -1.3
+  },
+  "sfx_chairs": {
+   "src": "sfx_chairs",
+   "in": 1.1,
+   "len": 1.75,
+   "fo": 0.5,
+   "peak": -1.3
+  },
+  "sfx_creak": {
+   "src": "sfx_creak",
+   "in": 0.7,
+   "len": 0.55,
+   "fo": 0.12,
+   "peak": -1.3
+  },
+  "amb_hall": {
+   "src": "amb_hall",
+   "loop": [
+    3.55,
+    5.35
+   ],
+   "len": 50.0,
+   "xf": 0.3,
+   "peak": -1.3
+  },
+  "sfx_clap_a": {
+   "src": "sfx_claps",
+   "in": 0.36,
+   "len": 0.5,
+   "fo": 0.25,
+   "peak": -1.3
+  },
+  "sfx_clap_b": {
+   "src": "sfx_claps",
+   "in": 1.02,
+   "len": 0.5,
+   "fo": 0.25,
+   "peak": -1.3
+  },
+  "sfx_applause": {
+   "src": "sfx_applause",
+   "in": 0.0,
+   "len": 4.4,
+   "fo": 0.5,
+   "peak": -1.3
+  },
+  "sfx_run": {
+   "src": "sfx_run",
+   "in": 0.1,
+   "len": 3.4,
+   "fo": 0.2,
+   "peak": -1.3
+  },
+  "amb_night": {
+   "src": "amb_night",
+   "loop": [
+    0.3,
+    5.3
+   ],
+   "len": 46.0,
+   "xf": 0.5,
    "peak": -1.3
   }
  }
