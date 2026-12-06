@@ -12,7 +12,8 @@ import * as THREE from "three";
 import { child, mottled, paint, paintFolk, rgba, shade, boards, rng, type K, type SetDef, type Fig, type V3, type G2 } from "./kit";
 import { marquee, speedGraphic } from "./props";
 import { newsstand, subwayEntrance, taxi, tabloid, strap, ceilingFan, paintAd, paintReflection, signInSheet, paperCup, workLight, whiskey, glass, suitcase, doorFlat, foldingChair, haze, paintHer } from "./v8_props";
-import { Batch, dressStreet, dressNewsstand, subwayStair, folkRow } from "./dressed";
+import { Batch, dressStreet, dressNewsstand, subwayStair, folkRow, dressChurch, wearSteps, dressChurchStreet, tenementFront, paintShutters, paintChurchDoor, paintFarBlock } from "./dressed";
+import { pavingMat, asphaltMat, kerb, mBox } from "./dress";
 import { trainCar } from "./train";
 import { dressStairwell } from "./stairwell";
 import { hallFloor, dressHall, stageFlat, playTable, chairInto, paintBacks } from "./hall";
@@ -32,7 +33,7 @@ const nightPass = (k: K, card = "#56607a", env = 0.18) => {
     const m = (o as THREE.Mesh).material as THREE.Material | undefined;
     if (!m || seen.has(m)) return; seen.add(m);
     const b = m as THREE.MeshBasicMaterial, st = m as THREE.MeshStandardMaterial;
-    if (b.isMeshBasicMaterial) { if (b.map && b.blending !== THREE.AdditiveBlending) b.color.set(card); return; }
+    if (b.isMeshBasicMaterial) { if (b.map && b.blending !== THREE.AdditiveBlending && !b.userData.glow) b.color.set(card); return; }   // (a lit window's glow card keeps its light)
     if (st.envMapIntensity !== undefined) st.envMapIntensity *= env;
   });
 };
@@ -163,10 +164,14 @@ export const p3Church = (k: K): SetDef => {
   const brickT = (base: string, mort: string, seed: number) => { const t = paint(256, 256, (g, W, H) => { const r = rng(seed); g.fillStyle = mort; g.fillRect(0, 0, W, H); for (let row = 0; row < 16; row++) for (let c = 0; c < 9; c++) { g.fillStyle = shade(base, 0.93 + 0.12 * r()); g.fillRect(c * 30 + (row % 2) * 15 - 15, row * 16 + 1, 28, 14); } }, true); return k.tex(t, 0.95, seed === 32 ? [5, 5] : seed === 33 ? [0.4, 4] : [3, 1.4]); };
   const brick = brickT("#8a4a3a", "#9a8a7a", 31), brickW = brickT("#8a4a3a", "#9a8a7a", 32), brickP = brickT("#8a4a3a", "#9a8a7a", 33), stone = k.flat(night ? "#9c9a94" : "#cfc8b8"), FZ = -2.4, FW = 2.7, CORN = 6.0;
   // the pavement, the kerb, the street (along x), the far corner's cross street
-  const pave = k.tex(paint(256, 256, (g, W, H) => { g.fillStyle = "#73777c"; g.fillRect(0, 0, W, H); g.strokeStyle = "#5e6267"; g.lineWidth = 3; for (let i = 0; i <= 2; i++) { g.beginPath(); g.moveTo(i * W / 2, 0); g.lineTo(i * W / 2, H); g.stroke(); g.beginPath(); g.moveTo(0, i * H / 2); g.lineTo(W, i * H / 2); g.stroke(); } }, true), night ? 0.4 : 0.6, [0.6, 0.6]);
-  k.floor(-11.2, 9, -2.3, 1.6, pave); k.box(20.2, 0.14, 0.25, "#9a9da2", [-1.1, 0.07, 1.72]);
-  k.floor(-30, 12, 1.8, 9, k.flat("#4f545b", 0.45), -0.02); k.floor(-14.8, -11.2, -14, 1.8, k.flat("#4f545b", 0.45), -0.02);
-  k.floor(-30, -14.8, -2.3, 1.6, pave);
+  // (round 1 note 24: the ground of sets/dress.ts, as on the street: stone flags, a kerb of blocks, patched asphalt
+  // with its lanes along the street, the gutter's wet strip)
+  const pave = pavingMat(k, { base: "#767a80", m: 3.6, seed: 23, rough: night ? 0.4 : 0.6 });
+  k.floor(-11.2, 9, -2.3, 1.6, pave); kerb(k, [-11.2, 0, 1.72], [9, 0, 1.72]); kerb(k, [-42, 0, 1.72], [-14.8, 0, 1.72]);
+  const road = asphaltMat(k, { seed: 19, base: "#555a62" }) as THREE.MeshStandardMaterial; if (road.map) road.map.rotation = Math.PI / 2;
+  k.floor(-42, 12, 1.8, 9, road, -0.02); k.floor(-14.8, -11.2, -14, 1.8, asphaltMat(k, { seed: 29, base: "#555a62" }), -0.02);
+  k.floor(-42, 12, 1.86, 2.2, k.flat(night ? "#2e323a" : "#484c53", 0.3), -0.018);
+  k.floor(-42, -14.8, -2.3, 1.6, pave);
   // THE FRONT: brick wall, stone base course, pilasters with capitals, entablature, pediment
   k.box(2 * FW, CORN, 0.4, brickW, [0, CORN / 2, FZ - 0.2], undefined, { cast: false });
   k.box(2 * FW + 0.1, 0.5, 0.48, stone, [0, 0.25, FZ - 0.16]);
@@ -180,25 +185,22 @@ export const p3Church = (k: K): SetDef => {
   // the side bays: a tall shuttered window each (shutters closed, paint peeling) and a small one above
   for (const x of [-1.62, 1.62]) {
     k.box(0.95, 2.6, 0.06, k.flat("#3a3a40", 0.4), [x, 3.0, FZ + 0.01]);
-    k.card(0.86, 2.5, (g, W, H) => { g.fillStyle = "#d9d4c6"; g.fillRect(0, 0, W, H); g.strokeStyle = "#a8a294"; g.lineWidth = 2; for (let y = 10; y < H; y += 14) { g.beginPath(); g.moveTo(4, y); g.lineTo(W / 2 - 3, y + 4); g.moveTo(W / 2 + 3, y); g.lineTo(W - 4, y + 4); g.stroke(); } g.fillStyle = "#8a6a5a"; g.fillRect(W / 2 - 1.5, 0, 3, H); const r = rng(x > 0 ? 3 : 4); g.fillStyle = "#9a8c7a"; for (let i = 0; i < 3; i++) { const ex = r() < 0.5 ? W * 0.04 : W * 0.7, ey = H * (0.1 + 0.8 * r()); g.beginPath(); g.moveTo(ex, ey); g.quadraticCurveTo(ex + W * 0.25, ey + H * 0.02, ex + W * 0.22, ey + H * 0.08); g.quadraticCurveTo(ex + W * 0.05, ey + H * 0.1, ex, ey + H * 0.06); g.closePath(); g.fill(); } }, [x, 3.0, FZ + 0.05], { lit: true, ink: true, px: 160 });
+    k.card(0.86, 2.5, (g, W, H) => paintShutters(g, W, H, x > 0 ? 3 : 4, night), [x, 3.0, FZ + 0.05], { lit: true, ink: true, px: 300 });
     k.box(1.1, 0.12, 0.16, stone, [x, 1.66, FZ + 0.06]); k.box(1.1, 0.16, 0.12, stone, [x, 4.38, FZ + 0.05]);
     k.box(0.7, 0.55, 0.05, night ? k.flat("#1c1e26", 0.3) : k.flat("#4a5058", 0.3), [x, 5.1, FZ + 0.02]);
   }
   // the middle bay: the white double doors up the steps, a stone lintel, a small dark window over it
   const DB = 0.9;
   k.box(1.25, 2.25, 0.08, stone, [0, DB + 1.1, FZ + 0.02]);
-  k.card(1.05, 2.0, (g, W, H) => {
-    g.fillStyle = night ? "#c9c6bc" : "#ece8de"; g.fillRect(0, 0, W, H);
-    g.strokeStyle = "#8a867c"; g.lineWidth = 4; g.strokeRect(W * 0.07, H * 0.05, W * 0.36, H * 0.4); g.strokeRect(W * 0.57, H * 0.05, W * 0.36, H * 0.4); g.strokeRect(W * 0.07, H * 0.52, W * 0.36, H * 0.42); g.strokeRect(W * 0.57, H * 0.52, W * 0.36, H * 0.42);
-    g.fillStyle = "#4a4440"; g.fillRect(W / 2 - 2, 0, 4, H);
-    const r = rng(77); g.fillStyle = "#b3a896"; for (let i = 0; i < 5; i++) { const x = W * (i % 2 ? 0.62 : 0.1) + W * 0.2 * r(), y = H * (0.08 + 0.85 * r()), w = W * (0.1 + 0.12 * r()), h = H * (0.03 + 0.04 * r()); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w, y - h * 0.3, x + w * 0.9, y + h); g.quadraticCurveTo(x + w * 0.2, y + h * 1.2, x, y + h * 0.6); g.closePath(); g.fill(); }
-    g.fillStyle = "#b89a4a"; for (const x of [W * 0.44, W * 0.56]) { g.beginPath(); g.arc(x, H * 0.5, 5, 0, 7); g.fill(); }
-  }, [0, DB + 1.0, FZ + 0.07], { lit: true, ink: true, px: 220 });
+  k.card(1.05, 2.0, (g, W, H) => paintChurchDoor(g, W, H, night), [0, DB + 1.0, FZ + 0.07], { lit: true, ink: true, px: 300 });
   k.box(1.5, 0.22, 0.2, stone, [0, DB + 2.3, FZ + 0.08]);
   k.box(0.9, 0.5, 0.05, k.flat(night ? "#1c1e26" : "#4a5058", 0.3), [0, 4.0, FZ + 0.02]);
   // the stoop: a landing and four steps, an iron rail each side
-  k.box(1.9, DB, 0.88, stone, [0, DB / 2, FZ + 0.44]);
-  for (let i = 0; i < 4; i++) { const top = (i + 1) * 0.18, zf = -0.4 - i * 0.28; k.box(1.9, top, 0.3, stone, [0, top / 2, zf - 0.15]); k.box(1.92, 0.025, 0.04, shade("#cfc8b8", night ? 0.6 : 0.85), [0, top, zf - 0.01]); }
+  const stoopM = pavingMat(k, { base: night ? "#9c9a94" : "#cfc8b8", m: 1.8, seed: 27, course: 0.3, rough: 0.7 });
+  mBox(k, 1.9, DB, 0.88, stoopM, [0, DB / 2, FZ + 0.44]);
+  for (let i = 0; i < 4; i++) { const top = (i + 1) * 0.18, zf = -0.4 - i * 0.28; mBox(k, 1.9, top, 0.3, stoopM, [0, top / 2, zf - 0.15]); k.box(1.92, 0.025, 0.04, shade("#cfc8b8", night ? 0.6 : 0.85), [0, top, zf - 0.01]); }
+  // (round 1 note 24) the brick's skin, the pilasters, the base course, the small windows; the treads' wear; the street's small things
+  dressChurch(k, night, FZ, FW, CORN); wearSteps(k, FZ, DB); dressChurchStreet(k, night, FZ);
   for (const sx of [-0.98, 0.98]) { k.bar([sx, 0.92, -0.42], [sx, DB + 0.75, FZ + 0.7], 0.02, "#26262c"); k.bar([sx, DB + 0.75, FZ + 0.7], [sx, DB + 0.75, FZ + 0.1], 0.02, "#26262c"); for (let t = 0; t <= 1.01; t += 0.25) { const z = -0.42 + (FZ + 0.7 + 0.42) * t, y = 0.18 + (DB - 0.18) * t; k.bar([sx, y, z], [sx, y + 0.74, z], 0.012, "#26262c"); } k.ball(0.04, "#26262c", [sx, 0.94, -0.42]); }
   // THE TENEMENTS either side: brownstone, rows of windows, iron fire escapes zig-zagging down the front
   const stoneT = k.tex(mottled("#7a5a48", 41, 0.06), 0.95, [0.5, 0.5]);
@@ -208,7 +210,8 @@ export const p3Church = (k: K): SetDef => {
     k.box(w, h, 0.4, stoneT, [cx, h / 2, z - 0.2], undefined, { cast: false });
     k.box(w + 0.1, 0.25, 0.5, shade("#7a5a48", 0.8), [cx, h + 0.1, z - 0.15]);
     const n = Math.max(2, Math.round(w / 1.2)), floors = Math.floor((h - 0.8) / 1.5);
-    for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) { const wx = x0 + (i + 0.5) * w / n, wy = 1.6 + f * 1.5, j = seed + f * n + i; k.box(0.55, 0.85, 0.04, lit(j) ? k.glow("#f2c87a") : k.flat(night ? "#1a1c24" : "#5a6068", 0.3), [wx, wy, z + 0.01]); k.box(0.65, 0.07, 0.1, shade("#cfc0a8", night ? 0.6 : 1), [wx, wy - 0.47, z + 0.03]); }
+    // (round 1 note 24) the front painted: its stone or brick, windows with blinds and curtains (some lit at night), the door, the cornice
+    tenementFront(k, x0, x1, h, z + 0.006, seed, n, floors, night, { px: Math.abs(cx) < 7 ? 170 : 110, shop: seed === 13 ? "DRUGS" : undefined });
     // the fire escape over the middle windows
     const fx0 = cx - Math.min(1.3, w / 2 - 0.3), fx1 = cx + Math.min(1.3, w / 2 - 0.3), iron = "#2a2a30";
     for (let f = 1; f < floors; f++) {
@@ -223,9 +226,18 @@ export const p3Church = (k: K): SetDef => {
     for (let y = 1.1; y < 2.3; y += 0.18) k.bar([fx1 - 0.6, y, z + 0.5], [fx1 - 0.3, y, z + 0.5], 0.007, iron);
   };
   tenement(2.75, 6.4, 7.8, 1); tenement(6.4, 10, 7.2, 5); tenement(-6.2, -2.75, 7.6, 9); tenement(-11.2, -6.2, 8.0, 13);
-  tenement(-26, -14.8, 8.4, 21);
+  tenement(-26, -14.8, 8.4, 21); tenement(-40, -26, 8.0, 25);
+  // the far end of the street, where it meets the avenue: a row of houses across it, windows lit at night (the long
+  // lens at the corner and the photograph at the end look down the street at it; it was an empty sky)
+  { const fe = k.card(30, 14, (g, W, H) => paintFarBlock(g, W, H, night, false), [-41, 7, 3.5], { ry: Math.PI / 2, px: 40, alpha: true }); if (night) (fe.material as THREE.Material).userData.glow = true; }
+  // the cross street's two flanks, so the corner is a street and not a gap: brownstone, windows (some lit at night)
+  for (const [fx, ry, h] of [[-11.0, -Math.PI / 2, 8.0], [-15.0, Math.PI / 2, 8.4]] as [number, number, number][]) {
+    k.box(0.4, h, 9.4, stoneT, [fx, h / 2, -7.3], undefined, { cast: false });
+    const face = fx + (ry < 0 ? -0.206 : 0.206);
+    k.card(9.4, h, (g, W, H) => { const s = W / 9.4, r = rng(Math.round(-fx)); g.fillStyle = "#6e5242"; g.fillRect(0, 0, W, H); for (let fl = 0; fl < 5; fl++) for (let i = 0; i < 7; i++) { const on = night && r() < 0.3; g.fillStyle = on ? "#f2c87a" : night ? "#1a1c24" : "#5a6068"; const x = (0.6 + i * 1.3) * s, y = H - (1.4 + fl * 1.5) * s; g.fillRect(x, y - 0.95 * s, 0.6 * s, 0.95 * s); g.strokeStyle = "rgba(34,28,34,0.8)"; g.lineWidth = 0.03 * s; g.strokeRect(x, y - 0.95 * s, 0.6 * s, 0.95 * s); g.fillStyle = "#bfb3a0"; g.fillRect(x - 0.05 * s, y, 0.7 * s, 0.07 * s); } }, [face, h / 2, -7.3], { ry, lit: true, px: 60 });
+  }
   // across the cross street at the corner: a lit drugstore window and a far block (a painted card)
-  k.card(16, 8, (g, W, H) => { g.fillStyle = night ? "#1a1d28" : "#8d939c"; g.fillRect(0, 0, W, H); const r = rng(5); for (let i = 0; i < 8; i++) { const x = i * W / 8, h = H * (0.5 + 0.4 * r()); g.fillStyle = night ? "#232634" : ["#7c828c", "#848a92", "#6e747e"][i % 3]; g.fillRect(x, H - h, W / 8 - 4, h); for (let y = H - h + 14; y < H - 20; y += 26) for (let c = 0; c < 3; c++) { g.fillStyle = night ? (r() < 0.25 ? "#e9c27a" : "#2c3040") : "#a9afb7"; g.fillRect(x + 10 + c * 22, y, 12, 14); } } }, [-13, 4, -14], { px: 50 });
+  { const fb = k.card(16, 8, (g, W, H) => paintFarBlock(g, W, H, night), [-13, 4, -14], { px: 50, alpha: true }); if (night) (fb.material as THREE.Material).userData.glow = true; }
   // THE STREET LAMP at the kerb, right of the steps
   const LX = 4.2, LZ = 1.55;
   k.cyl(0.05, 0.08, 3.4, "#26262c", [LX, 1.7, LZ]); k.bar([LX, 3.3, LZ], [LX - 0.45, 3.45, LZ], 0.035, "#26262c");

@@ -28,7 +28,7 @@ const CARD = { from: C.from, to: C.to };
 /** out of the black: the church steps; we come up to the foot of them and stop */
 const IN = S.from + 10, ARRIVE = e01 - 8;
 /** the back of her hand across her eyes: once, and again */
-const WIPE = S.from + 12, WIPE2 = WIPE + 16, WIPED = WIPE2 + 14;
+const WIPE = S.from + 22, WIPE2 = WIPE + 16, WIPED = WIPE2 + 14;   // (round 1 note 23: the sweat on her temple is seen first, then she wipes)
 /** "…nobody in the room dared to breathe": she takes it in; a long breath out, a cloud in the cold; then she looks at
  *  our camera as if for the first time */
 const TAKES = x04 + 4, SIGH = x04 + 12, SEES = e05 - 12;

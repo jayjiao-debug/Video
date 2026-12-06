@@ -301,7 +301,7 @@ export const front = (k: K, w: number, h: number, at: V3, ry: number, fn: (g: G2
   const px = o.px ?? 160, fwd: V3 = [Math.sin(ry), 0, Math.cos(ry)];
   const c = k.card(w, h, (g, W, H) => { if (o.alpha) g.clearRect(0, 0, W, H); fn(g, px, W, H, false); }, at, { ry, lit: o.lit ?? true, alpha: o.alpha, ink: o.ink ?? false, px });
   c.castShadow = false;
-  if (o.glow) k.card(w, h, (g, W, H) => { g.clearRect(0, 0, W, H); fn(g, px, W, H, true); }, [at[0] + fwd[0] * 0.012, at[1], at[2] + fwd[2] * 0.012], { ry, lit: false, alpha: true, px: Math.min(px, 120) });
+  if (o.glow) { const gc = k.card(w, h, (g, W, H) => { g.clearRect(0, 0, W, H); fn(g, px, W, H, true); }, [at[0] + fwd[0] * 0.012, at[1], at[2] + fwd[2] * 0.012], { ry, lit: false, alpha: true, px: Math.min(px, 120) }); (gc.material as THREE.Material).userData.glow = true; }   // (the night's tint leaves it alone: v8_places.ts nightPass)
   return c;
 };
 

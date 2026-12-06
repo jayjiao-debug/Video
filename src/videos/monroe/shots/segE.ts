@@ -88,7 +88,9 @@ const her = (f: number): Her => {
     return { at: G.at, facing: lerpA(F_SIT, F_STAND, up), pose: hold, moving: false, up, sit: G.sit, lean: G.lean };
   }
   if (f < GOES) {
-    const leg = walkAlong([STANDP, FOOTP], V_DOWN, (f - DOWN) / FPS, { endFacing: F_FOOT }), p = leg.at; p.y = stoopY(p.z);
+    // (her feet went a few cm into the treads on the way down: the walk's footfalls do not follow the steps exactly; so
+    // on the steps she is carried 5 cm higher, nothing on the pavement)
+    const leg = walkAlong([STANDP, FOOTP], V_DOWN, (f - DOWN) / FPS, { endFacing: F_FOOT }), p = leg.at; p.y = stoopY(p.z) + 0.05 * smooth((f - DOWN) / 6) * clamp01(stoopY(p.z) / 0.18);
     return { at: p, facing: leg.arrived ? leg.facing : lerpA(F_STAND, leg.facing, smooth((f - DOWN) / 6)), pose: leg.moving ? leg.pose : hold, moving: leg.moving, up: 1, sit: false, lean: 0 };
   }
   const leg = walkAlong(WEST, V_WALK, (f - GOES) / FPS);
@@ -240,16 +242,20 @@ export const SEG: Segment = {
     /** the feet point of a standing figure whose head is where hers is (hands are placed from it, sitting or not) */
     const pe = sat ? V(TOP.x, TOP.y + 0.57 - 1.04, TOP.z) : p;
     const st: Partial<RigState> = { at: p, facing: fc, blink: lid(t, 0), gaze: 0, expr: herFace(f), pose: H.pose };
+    // (round 1 note 23: "add some sweat to her head so her wiping action makes a bit more sense, to show she was
+    // nervous") a drop of sweat on her temple from the first frame; the back of her hand goes across her brow, twice,
+    // and the second time takes the drop with it
+    if (f < WIPE2 + 8) st.expr = { ...(st.expr as object), marks: "nervous" } as RigState["expr"];
     if (sat) st.seat = { top: TOP, floor: STEP2, front: 0.165 };
     if (H.lean > 0.01) st.lean = { pitch: H.lean };
     // WHAT HER HANDS DO: [where, how far there 0..1] per hand, from where the pose has them (clasped in front of her)
     let right: Reach | null = null, left: Reach | null = null, inFront: [boolean, boolean] = [false, false];
     if (!gold) {
-      // the back of her hand across her eyes: once, and again
-      for (const [on, a, b] of [[WIPE, -0.1, 0.07], [WIPE2, 0.08, -0.09]] as [number, number, number][]) {
-        const k = win(f, on, on + 14, 5, 5);
-        if (k > 0.01) { right = [rel(pe, fc, mix(a, b, smooth((f - on - 5) / 5)), 1.075, 0.2), k]; inFront = [k > 0.3, false]; }
-      }
+      // the back of a hand across her brow (round 1 note 23: the sweat): her right from its own temple to the middle of
+      // her brow; then her left across its side, where the drop is (each hand on its own side: an arm across her face
+      // read as a hand on her nose)
+      { const k = win(f, WIPE, WIPE + 14, 5, 5); if (k > 0.01) { right = [rel(pe, fc, mix(-0.16, 0.02, smooth((f - WIPE - 5) / 5)), 1.13, 0.17), k]; inFront = [k > 0.3, false]; } }
+      { const k = win(f, WIPE2, WIPE2 + 14, 5, 5); if (k > 0.01) { left = [rel(pe, fc, mix(0.17, -0.01, smooth((f - WIPE2 - 5) / 5)), 1.13, 0.16), k]; inFront = [false, k > 0.3]; } }
       // on her feet: both palms down her cheeks (her hands come up together in front of her, by way of her chin, and
       // go down the same way)
       const fw = win(f, FACEWIPE, FACEWIPED, 7, 8);
@@ -261,16 +267,22 @@ export const SEG: Segment = {
       }
       // "That's a front page.": her hand starts for the knot of the scarf; 「不用。」: it stops in mid-air; and comes down
       const reach = smooth((f - REACH) / (HALT - REACH)) * (1 - smooth((f - LOWER) / (LOWERED - LOWER)));
-      if (reach > 0.01) { right = [rel(p, fc, -0.055, 0.8, 0.22), reach]; inFront = [reach > 0.3, false]; }       // (where her hand went in the opening, just short of the knot: lower it read as a hand on her hip, out to the side as pointing)
+      // (round 1 note 25: "her hand goes to her head instead of her clothes, as she wants to transform") up past her chin
+      // toward the scarf on her head, as in the street; it stops in the air beside her temple, just short of it
+      if (reach > 0.01) { right = [rel(p, fc, -0.2, 1.06, 0.15), reach, rel(p, fc, -0.2, 0.8, 0.22)]; inFront = [reach > 0.6, false]; }
       // this time she means it: the knot; and the scarf comes off with the flash
+      // (note 25) her hand goes up to the scarf on her head, as in the street, and starts to draw it back off her hair
+      // just before the switch
       if (f >= UNTIE) {
-        const knot = ky(f, [[UNTIE, 0], [UNTIE + 10, 1]]), pull = smooth((f - (GOLD - 9)) / 8);
-        right = [rel(p, fc, -0.03, 0.82, 0.19).lerp(rel(p, fc, -0.27, 0.74, 0.2), pull), smooth(knot)];
+        const up2 = smooth((f - UNTIE) / 13), pull = smooth((f - (GOLD - 7)) / 7);
+        right = [rel(p, fc, -0.15, 1.2, 0.1).lerp(rel(p, fc, -0.2, 1.29, 0.02), pull), up2, rel(p, fc, -0.21, 0.8, 0.22)]; inFront = [up2 > 0.6, false];
       }
     } else {
       // the scarf went with the flash: the arm that pulled it is flung wide, and comes down
-      const fling = 1 - smooth((f - GOLD - 4) / 14);
-      if (fling > 0.01 && !H.moving) right = [rel(p, fc, -0.4, 0.86, 0.12), fling];
+      // (the street's gesture: the arm that pulled the scarf off her head is flung up and wide; the scarf sails off)
+      const fling = 1 - smooth((f - GOLD - 5) / 15);
+      if (fling > 0.01 && !H.moving) { right = [rel(p, fc, -0.43, 1.2, 0.06), fling]; inFront = [fling > 0.5, false]; }
+      if (f < GOLD + 22) { const H0 = her(GOLD), u = (f - GOLD) / FPS; w.prop("scarf").put(rel(H0.at, H0.facing, -0.3 - 0.6 * u, 1.34 + 1.5 * u - 2.5 * u * u, 0.02 - 0.3 * u), { yaw: 7 * u, pitch: 0.4 + 4 * u, roll: 5 * u }); }
       // a wave for them, at the foot of the steps
       if (f >= x15 - 14 && f < e16 - 6 && !H.moving) st.pose = { kind: "wave", t: t * 0.9, arm: 0, amount: 0.7 } as RigPose;
     }

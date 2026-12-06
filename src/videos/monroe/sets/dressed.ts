@@ -274,3 +274,176 @@ export const subwayStair = (k: K, w: number, d: number, nSteps: number, rise: nu
 };
 export { Batch, mBox, decal, pavingMat, asphaltMat, kerb, manhole, grate, marking, puddle, paintBrick, paintWindow, windowRow, paintCornice, paintSign, paintShopWindow, paintDoor, paintPoster, front, folkRow, paintSkyline, mailbox, litterBasket, streetSign, trafficLight, paperBundles, crate, awning, bracketLamp, fireEscape, ashCan, sedan, streetTree, fitText };
 void THREE;
+
+// ======================================================================================================== P3 the church street
+// (round 1 note 24: "the stairs, walls, building, road, everything small"): the church front's brick and its wear,
+// the pilasters, the base course, the shutters, the doors, the small windows, the stoop's worn treads, the tenements'
+// painted fronts, the ground and its small things. The bones (the walls' boxes, the steps, the rails, the fire
+// escapes, the lamps) stay in v8_places.ts p3Church.
+const lwOf = (s: number) => Math.max(1.2, 0.012 * s);
+/** a pale blob with an ink edge (paint gone, a patch, a stain) */
+const flake = (g: G2, r: () => number, x: number, y: number, w: number, h: number, col: string, a: number, edge: number) => {
+  g.fillStyle = rgba(col, a); g.beginPath(); g.moveTo(x, y);
+  for (let j = 1; j <= 8; j++) { const t = (j / 8) * TAU; g.lineTo(x + w * 0.5 + Math.cos(t) * w * (0.32 + 0.2 * r()), y + h * 0.5 + Math.sin(t) * h * (0.32 + 0.2 * r())); }
+  g.closePath(); g.fill(); if (edge > 0) { pen(g, edge, 0.45); g.stroke(); }
+};
+/** closed shutters on a tall window (the card 0.86 m wide): louvred leaves, stiles and rails, hinges, the paint peeling */
+export const paintShutters = (g: G2, W: number, H: number, seed: number, night: boolean) => {
+  const r = rng(seed), s = W / 0.86, col = night ? "#bdb8aa" : "#d9d4c6", lw = lwOf(s);
+  g.fillStyle = "#3a3438"; g.fillRect(0, 0, W, H);
+  for (const sd of [0, 1]) {
+    const x0 = (sd * W) / 2 + 0.015 * s, w = W / 2 - 0.03 * s;
+    g.fillStyle = col; g.fillRect(x0, 0.015 * s, w, H - 0.03 * s); pen(g, lw); g.strokeRect(x0, 0.015 * s, w, H - 0.03 * s);
+    // the louvres: a slat every 6 cm, the shadow of the one above on it
+    for (let y = 0.1 * s; y < H - 0.1 * s; y += 0.06 * s) {
+      if (Math.abs(y - H * 0.5) < 0.05 * s) continue;
+      g.fillStyle = rgba(INK, 0.24); g.fillRect(x0 + 0.06 * s, y + 0.026 * s, w - 0.12 * s, 0.02 * s);
+      pen(g, lw * 0.55, 0.55); seg(g, x0 + 0.06 * s, y, x0 + w - 0.06 * s, y + 0.01 * s);
+    }
+    // the rails (top, middle, bottom) over the louvres
+    g.fillStyle = shade(col, 0.95); pen(g, lw * 0.8, 0.8);
+    for (const y of [0.015 * s, H * 0.5 - 0.04 * s, H - 0.1 * s]) { g.fillRect(x0, y, w, 0.08 * s); g.strokeRect(x0, y, w, 0.08 * s); }
+    g.fillRect(x0, 0.015 * s, 0.06 * s, H - 0.03 * s); g.strokeRect(x0, 0.015 * s, 0.06 * s, H - 0.03 * s); g.fillRect(x0 + w - 0.06 * s, 0.015 * s, 0.06 * s, H - 0.03 * s); g.strokeRect(x0 + w - 0.06 * s, 0.015 * s, 0.06 * s, H - 0.03 * s);
+  }
+  // the paint gone in patches, down to grey wood; the hinges and the hasp; grime low down
+  for (let i = 0; i < 9; i++) flake(g, r, W * (0.04 + 0.8 * r()), H * (0.04 + 0.9 * r()), W * (0.08 + 0.14 * r()), H * (0.012 + 0.03 * r()), night ? "#6e685c" : "#9a9080", 1, lw * 0.55);
+  g.fillStyle = "#2a2a30"; for (const y of [0.16, 0.5, 0.84]) for (const x of [0, 1]) g.fillRect(x ? W - 0.05 * s : 0, H * y, 0.05 * s, 0.03 * s);
+  g.fillRect(W / 2 - 0.015 * s, H * 0.53, 0.03 * s, 0.09 * s);
+  { const gr = g.createLinearGradient(0, H * 0.72, 0, H); gr.addColorStop(0, rgba(INK, 0)); gr.addColorStop(1, rgba(INK, 0.24)); g.fillStyle = gr; g.fillRect(0, H * 0.72, W, H * 0.28); }
+};
+/** the church's white double doors (the card 1.05 x 2.0 m): raised panels with their mouldings, the meeting stile, brass
+ *  knobs and kick plates, hand marks, the paint peeling, and a notice pinned to the right leaf */
+export const paintChurchDoor = (g: G2, W: number, H: number, night: boolean) => {
+  const s = W / 1.05, col = night ? "#c9c6bc" : "#ece8de", r = rng(77), lw = lwOf(s), brass = night ? "#8a7a4a" : "#b8964a";
+  g.fillStyle = col; g.fillRect(0, 0, W, H);
+  for (const sd of [0, 1]) {
+    const x0 = (sd * W) / 2;
+    for (const [py, ph] of [[0.05, 0.4], [0.52, 0.4]]) {
+      const x = x0 + W * 0.07, y = H * py, w = W * 0.36, h = H * ph, m = 0.035 * s;
+      g.fillStyle = shade(col, 0.88); g.fillRect(x, y, w, h);
+      g.fillStyle = shade(col, 1.04); g.fillRect(x + m, y + m, w - 2 * m, h - 2 * m);
+      g.fillStyle = rgba(INK, 0.15); g.fillRect(x + m, y + h - m - 0.015 * s, w - 2 * m, 0.015 * s); g.fillRect(x + w - m - 0.015 * s, y + m, 0.015 * s, h - 2 * m);
+      pen(g, lw * 0.8, 0.75); g.strokeRect(x, y, w, h); g.strokeRect(x + m, y + m, w - 2 * m, h - 2 * m);
+    }
+    g.fillStyle = brass; g.fillRect(x0 + W * 0.04, H * 0.952, W * 0.42, H * 0.04); pen(g, lw * 0.7, 0.75); g.strokeRect(x0 + W * 0.04, H * 0.952, W * 0.42, H * 0.04);
+  }
+  g.fillStyle = "#4a4440"; g.fillRect(W / 2 - 0.006 * s, 0, 0.012 * s, H);
+  g.fillStyle = rgba("#6a6050", 0.22); for (const x of [W * 0.44, W * 0.56]) { g.beginPath(); g.ellipse(x, H * 0.5, W * 0.07, H * 0.06, 0, 0, TAU); g.fill(); }
+  for (let i = 0; i < 7; i++) flake(g, r, W * (i % 2 ? 0.56 : 0.06) + W * 0.3 * r(), H * (0.06 + 0.86 * r()), W * (0.08 + 0.1 * r()), H * (0.015 + 0.03 * r()), "#a89c88", 0.9, lw * 0.5);
+  for (const x of [W * 0.44, W * 0.56]) { g.fillStyle = brass; g.beginPath(); g.arc(x, H * 0.5, 0.026 * s, 0, TAU); g.fill(); pen(g, lw * 0.6, 0.85); g.stroke(); g.fillStyle = rgba("#ffffff", 0.35); g.beginPath(); g.arc(x - 0.008 * s, H * 0.5 - 0.008 * s, 0.008 * s, 0, TAU); g.fill(); }
+  // the notice: QUIET · rehearsal (the hall upstairs asks the same)
+  g.save(); g.translate(W * 0.74, H * 0.36); g.rotate(0.05);
+  const nw = W * 0.24, nh = H * 0.12; g.fillStyle = "#f4efe2"; g.fillRect(-nw / 2, -nh / 2, nw, nh); pen(g, lw * 0.6, 0.7); g.strokeRect(-nw / 2, -nh / 2, nw, nh);
+  fitText(g, "QUIET", 0, -nh * 0.14, nw * 0.8, nh * 0.36, { col: "#2a2428" }); fitText(g, "rehearsal", 0, nh * 0.25, nw * 0.8, nh * 0.2, { col: "#5a4a40", italic: true, weight: "bold" });
+  g.fillStyle = "#8a2a2a"; g.beginPath(); g.arc(0, -nh / 2 + 0.012 * s, 0.008 * s, 0, TAU); g.fill(); g.restore();
+  { const gr = g.createLinearGradient(0, H * 0.8, 0, H); gr.addColorStop(0, rgba("#3a3028", 0)); gr.addColorStop(1, rgba("#3a3028", 0.28)); g.fillStyle = gr; g.fillRect(0, H * 0.8, W, H * 0.2); }
+};
+/** THE CHURCH FRONT's skin: FZ = the front's plane, FW its half width, CORN the cornice's height */
+export const dressChurch = (k: K, night: boolean, FZ: number, FW: number, CORN: number) => {
+  const brickCol = "#8a4a3a", mortar = "#6a3a2e", stoneCol = night ? "#9c9a94" : "#cfc8b8";
+  // the brick, its old cream paint mostly gone, the soot down from the entablature and under the sills, the grime at
+  // the foot, iron anchor plates at the floor line, and a handbill pasted low
+  front(k, 2 * FW, CORN, [0, CORN / 2, FZ + 0.006], 0, (g, s, W, H) => {
+    const X = (wx: number) => (wx + FW) * s, Y = (wy: number) => (CORN - wy) * s, r = rng(61), lw = lwOf(s);
+    paintBrick(g, 0, 0, W, H, s, brickCol, 62, { mortar, dense: 1.5 });
+    for (let i = 0; i < 10; i++) flake(g, r, W * r(), H * (0.3 + 0.62 * r()), s * (0.3 + 0.5 * r()), s * (0.2 + 0.35 * r()), "#d8cfbf", 0.5, lw * 0.6);
+    { const gr = g.createLinearGradient(0, 0, 0, Y(4.0)); gr.addColorStop(0, rgba(INK, 0.4)); gr.addColorStop(1, rgba(INK, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, Y(4.0)); }
+    for (const sx of [-1.62, 1.62]) for (let j = 0; j < 6; j++) { const x = X(sx - 0.45 + 0.18 * j + 0.05 * (r() - 0.5)), y0 = Y(1.6), len = s * (0.4 + 0.8 * r()), gr = g.createLinearGradient(0, y0, 0, y0 + len); gr.addColorStop(0, rgba(INK, 0.28)); gr.addColorStop(1, rgba(INK, 0)); g.fillStyle = gr; g.fillRect(x, y0, s * (0.03 + 0.05 * r()), len); }
+    { const gr = g.createLinearGradient(0, Y(1.2), 0, H); gr.addColorStop(0, rgba("#2a2420", 0)); gr.addColorStop(1, rgba("#2a2420", 0.42)); g.fillStyle = gr; g.fillRect(0, Y(1.2), W, H - Y(1.2)); }
+    for (const ax of [-2.12, -1.12, 1.12, 2.12]) {
+      const cx = X(ax), cy = Y(4.72), R = 0.08 * s; g.fillStyle = "#26222a"; g.beginPath();
+      for (let j = 0; j < 10; j++) { const a = (j / 10) * TAU - Math.PI / 2, q = j % 2 ? R * 0.42 : R; g.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); }
+      g.closePath(); g.fill(); g.fillStyle = rgba("#5a2a1e", 0.45); g.fillRect(cx - R * 0.5, cy + R * 0.7, R, R * 2.2);
+    }
+    paintPoster(g, X(1.4), Y(1.42), 0.44 * s, 0.6 * s, 1, { torn: true });
+    g.fillStyle = rgba("#e9e2d0", 0.55); g.fillRect(X(1.25), Y(0.95), 0.16 * s, 0.1 * s); g.fillRect(X(-1.6), Y(1.25), 0.22 * s, 0.14 * s);
+  }, { px: 220 });
+  // the pilasters' faces; the base course's dressed stone
+  [-2.4, -0.82, 0.82, 2.4].forEach((x, i) => front(k, 0.42, CORN - 0.8, [x, 0.5 + (CORN - 0.8) / 2, FZ + 0.106], 0, (g, s, W, H) => {
+    paintBrick(g, 0, 0, W, H, s, shade(brickCol, 1.05), 70 + i, { mortar, dense: 1.8 });
+    { const gr = g.createLinearGradient(0, 0, 0, H * 0.55); gr.addColorStop(0, rgba(INK, 0.42)); gr.addColorStop(1, rgba(INK, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.55); }
+    { const gr = g.createLinearGradient(0, H * 0.84, 0, H); gr.addColorStop(0, rgba("#2a2420", 0)); gr.addColorStop(1, rgba("#2a2420", 0.42)); g.fillStyle = gr; g.fillRect(0, H * 0.84, W, H * 0.16); }
+    pen(g, lwOf(s), 0.6); g.strokeRect(1, 1, W - 2, H - 2);
+  }, { px: 220 }));
+  front(k, 2 * FW + 0.1, 0.5, [0, 0.25, FZ + 0.086], 0, (g, s, W, H) => {
+    ashlar(g, 0, 0, W, H, s, stoneCol, 64, 0.5, 0.95);
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, rgba("#2a2420", 0.12)); gr.addColorStop(1, rgba("#2a2420", 0.5)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    pen(g, lwOf(s), 0.8); seg(g, 0, 2, W, 2);
+  }, { px: 220 });
+  // the small windows: one high in each side bay, one over the doors
+  for (const [wx, wy, ww, wh] of [[-1.62, 5.1, 0.7, 0.55], [1.62, 5.1, 0.7, 0.55], [0, 4.0, 0.9, 0.5]] as [number, number, number, number][])
+    front(k, ww, wh, [wx, wy, FZ + 0.05], 0, (g, s, W, H) => paintWindow(g, 0, 0, W, H, s, { night, bars: 3, sill: false, stone: stoneCol, frame: "#2a2428" }), { px: 220 });
+};
+/** the treads' wear: a darker hollow where the feet go (four steps of 0.18 from z -0.4, 0.28 deep; the landing at DB) */
+export const wearSteps = (k: K, FZ: number, DB: number) => {
+  const hollow = (g: G2, W: number, H: number) => { g.clearRect(0, 0, W, H); g.save(); g.scale(1, H / W); const gr = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2); gr.addColorStop(0, rgba("#3a3430", 0.32)); gr.addColorStop(1, rgba("#3a3430", 0)); g.fillStyle = gr; g.fillRect(0, 0, W, W); g.restore(); };
+  for (let i = 0; i < 4; i++) decal(k, 1.2, 0.24, [0, (i + 1) * 0.18 + 0.003, -0.4 - i * 0.28 - 0.15], hollow, { px: 160 });
+  decal(k, 1.3, 0.6, [0, DB + 0.003, FZ + 0.5], hollow, { px: 120 });
+};
+/** the pavement's and the road's small things, and those against the walls */
+export const dressChurchStreet = (k: K, night: boolean, FZ: number) => {
+  ashCan(child(k, [1.45, 0, FZ + 0.42])); ashCan(child(k, [1.93, 0, FZ + 0.4], 0.6), { lidOff: true });
+  manhole(k, [2.3, 0, -1.0], 0.22, 4); manhole(k, [-3.0, 0, -1.5], 0.2, 6);
+  manhole(k, [-3.2, -0.02, 4.4], 0.38, 2); manhole(k, [3.8, -0.02, 5.2], 0.38, 3);
+  grate(k, [-5.6, -0.02, 2.02], 0); grate(k, [2.4, -0.02, 2.02], 0); grate(k, [-12.2, -0.02, 2.02], 0);
+  const wet = night ? "#4a5470" : "#aab2bc";
+  puddle(k, [-1.6, -0.02, 2.45], 1.2, 0.5, wet, 3); puddle(k, [-7.4, -0.02, 2.35], 0.9, 0.42, wet, 5); puddle(k, [5.2, -0.02, 2.5], 1.0, 0.45, wet, 7);
+  // a chalk hopscotch left of the steps
+  decal(k, 0.85, 2.2, [-2.35, 0.004, -0.15], (g, W, H) => {
+    g.clearRect(0, 0, W, H); const c = rgba("#f2efe6", 0.62), u = W / 0.85; g.strokeStyle = c; g.lineWidth = 0.025 * u; g.lineCap = "round";
+    const box = (x: number, y: number, w: number, h: number, n: string) => { g.strokeRect(x * u, y * u, w * u, h * u); g.fillStyle = c; g.font = `bold ${0.16 * u}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, (x + w / 2) * u, (y + h / 2) * u); };
+    box(0.25, 1.85, 0.35, 0.33, "1"); box(0.25, 1.52, 0.35, 0.33, "2"); box(0.075, 1.19, 0.35, 0.33, "3"); box(0.425, 1.19, 0.35, 0.33, "4"); box(0.25, 0.86, 0.35, 0.33, "5"); box(0.075, 0.53, 0.35, 0.33, "6"); box(0.425, 0.53, 0.35, 0.33, "7");
+    g.beginPath(); g.arc(0.425 * u, 0.36 * u, 0.2 * u, Math.PI, 0); g.closePath(); g.stroke(); g.fillText("8", 0.425 * u, 0.28 * u);
+  }, { ry: 0.12, px: 200 });
+};
+/** a TENEMENT's painted front (x0..x1, h tall, its plane at z): brownstone or brick, the ground floor's stone and a
+ *  string course over it, soot, the cornice; the windows over the fire escape's platforms (middles at 1.6 + 1.5 f, as
+ *  the fire escapes in v8_places.ts expect), blinds and curtains, some lit at night; the street door with its number;
+ *  a shop at its left end if asked */
+export const tenementFront = (k: K, x0: number, x1: number, h: number, z: number, seed: number, n: number, floors: number, night: boolean, o: { px?: number; shop?: string } = {}) => {
+  const w = x1 - x0, brown = seed % 2 === 1, wall = brown ? "#7a5a48" : ["#8a5e4e", "#7d5f52", "#86705e"][seed % 3], trim = "#bfb3a0";
+  const CURT = ["#9a4a4a", "#4a6a8a", "#c9a24e", "#6a8a5a", "#e9e2d0"], doorBay = seed % 3 === 0 ? n - 1 : 0, shopBays = o.shop ? 2 : 0;
+  front(k, w, h, [(x0 + x1) / 2, h / 2, z], 0, (g, s, W, H, glow) => {
+    const X = (wx: number) => (wx - x0) * s, Y = (wy: number) => (h - wy) * s, lw = lwOf(s);
+    if (!glow) {
+      if (brown) ashlar(g, 0, 0, W, H, s, wall, seed, 0.38, 0.8); else paintBrick(g, 0, 0, W, H, s, wall, seed, { dense: 1.3 });
+      ashlar(g, 0, Y(2.55), W, 2.55 * s, s, shade(wall, 0.84), seed + 1, 0.5, 1.0);
+      pen(g, lw); g.fillStyle = trim; g.fillRect(0, Y(2.72), W, 0.17 * s); g.strokeRect(-4, Y(2.72), W + 8, 0.17 * s); g.fillStyle = rgba(INK, 0.22); g.fillRect(0, Y(2.55), W, 0.05 * s);
+      { const gr = g.createLinearGradient(0, 0, 0, H * 0.5); gr.addColorStop(0, rgba(INK, 0.3)); gr.addColorStop(1, rgba(INK, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.5); }
+      { const gr = g.createLinearGradient(0, Y(0.9), 0, H); gr.addColorStop(0, rgba("#2a2420", 0)); gr.addColorStop(1, rgba("#2a2420", 0.45)); g.fillStyle = gr; g.fillRect(0, Y(0.9), W, 0.9 * s); }
+      paintCornice(g, 0, 0, W, 0.42 * s, s, trim);
+    }
+    for (let f = 1; f < floors; f++) windowRow(g, s, 0, W, Y(1.6 + f * 1.5 + 0.52), n, 0.62, 1.04, (i) => {
+      const j = seed + f * n + i; return { lit: night && (j * 7) % 5 === 0, night, glow, blind: j % 4 === 0 ? 0 : 0.2 + 0.18 * (j % 3), curtain: j % 3 === 1 ? CURT[j % CURT.length] : undefined, bars: 2, stone: trim };
+    });
+    for (let i = 0; i < n; i++) {
+      const cx = X(x0 + ((i + 0.5) / n) * w), j = seed + i;
+      if (i < shopBays) continue;
+      if (i === doorBay) paintDoor(g, cx - 0.45 * s, Y(2.3), 0.9 * s, 2.3 * s, s, { col: ["#4a3a2e", "#3e4a42", "#5a2e2a"][seed % 3], glazed: true, lit: night && seed % 2 === 0, glow, transom: 0.4, night, num: String(400 + seed * 2), knobLeft: i > 0 });
+      else paintWindow(g, cx - 0.32 * s, Y(2.15), 0.64 * s, 1.0 * s, s, { lit: night && (j * 3) % 4 === 0, night, glow, blind: 0.4, bars: 2, stone: trim, curtain: j % 2 ? CURT[(j + 2) % CURT.length] : undefined });
+    }
+    if (o.shop) {
+      const sw = (2 * w) / n;
+      if (!glow) { g.fillStyle = "#2a3a34"; g.fillRect(0, Y(2.5), sw * s, 2.5 * s); pen(g, lw); g.strokeRect(0, Y(2.5), sw * s, 2.5 * s); paintSign(g, 0.06 * s, Y(2.48), sw * s - 0.12 * s, 0.42 * s, s, o.shop, "#1f5a4e", "#f2e6c9", { sub: "soda · cigars" }); }
+      paintShopWindow(g, 0.12 * s, Y(1.98), sw * s - 0.95 * s, 1.5 * s, s, 3, { lit: night, glow });
+      paintDoor(g, sw * s - 0.78 * s, Y(1.98), 0.66 * s, 1.98 * s, s, { col: "#1f5a4e", glazed: true, lit: night, glow, night });
+    }
+  }, { px: o.px ?? 150, glow: night });
+};
+/** the far end of the cross street at the corner: a row of houses, some windows lit at night (alpha: the sky is the scene's) */
+export const paintFarBlock = (g: G2, W: number, H: number, night: boolean, shop = true) => {
+  const r = rng(5), s = W / 16; g.clearRect(0, 0, W, H);
+  let x = 0;
+  while (x < W) {
+    const bw = s * (2.2 + 2.2 * r()), bh = H * (0.5 + 0.45 * r()), col = night ? ["#2a2e3e", "#30334a", "#262a3e"][Math.floor(r() * 3)] : ["#7c828c", "#848a92", "#6e747e", "#8a7e74"][Math.floor(r() * 4)];
+    g.fillStyle = col; g.fillRect(x, H - bh, bw, bh); g.fillStyle = shade(col, 0.78); g.fillRect(x, H - bh, bw, 0.22 * s);
+    for (let yy = H - bh + 0.6 * s; yy < H - 1.5 * s; yy += 1.3 * s) for (let xx = x + 0.35 * s; xx < x + bw - 0.6 * s; xx += 0.78 * s) { g.fillStyle = night ? (r() < 0.3 ? "#e9c27a" : "#1a1d2a") : "#9aa2ac"; g.fillRect(xx, yy, 0.4 * s, 0.6 * s); }
+    pen(g, 0.035 * s, 0.7); g.strokeRect(x, H - bh, bw, bh);
+    x += bw + 0.04 * s;
+  }
+  if (!shop) return;
+  // a lit drugstore along the bottom
+  g.fillStyle = night ? "#f2d08a" : "#c9d0d6"; g.fillRect(W * 0.4, H - 1.6 * s, W * 0.2, 1.2 * s); g.fillStyle = "#1f5a4e"; g.fillRect(W * 0.4, H - 2.0 * s, W * 0.2, 0.4 * s);
+  fitText(g, "DRUGS", W * 0.5, H - 1.8 * s, W * 0.16, 0.3 * s, { col: night ? "#f6e6b0" : "#f2e6c9" });
+  pen(g, 0.035 * s, 0.7); g.strokeRect(W * 0.4, H - 2.0 * s, W * 0.2, 1.6 * s);
+};
