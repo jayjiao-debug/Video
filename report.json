@@ -1,0 +1,2001 @@
+{
+  "id": "thanks-v3-02",
+  "clips": [
+    {
+      "name": "rep26b_s4242",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep26b_s4242.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 4.16,
+          "character_start_index": 0,
+          "character_end_index": 47,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "s",
+          "i",
+          "n",
+          "c",
+          "e",
+          "r",
+          "e",
+          ",",
+          " ",
+          "a",
+          " ",
+          "l",
+          "i",
+          "t",
+          "t",
+          "l",
+          "e",
+          " ",
+          "a",
+          "p",
+          "o",
+          "l",
+          "o",
+          "g",
+          "e",
+          "t",
+          "i",
+          "c",
+          "]",
+          " ",
+          "我",
+          "也",
+          "想",
+          "每",
+          "个",
+          "人",
+          "都",
+          "有",
+          "，",
+          "但",
+          "是",
+          "财",
+          "力",
+          "有",
+          "限",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.06,
+          0.08,
+          0.084,
+          0.088,
+          0.092,
+          0.096,
+          0.101,
+          0.105,
+          0.117,
+          0.129,
+          0.142,
+          0.154,
+          0.156,
+          0.158,
+          0.16,
+          0.162,
+          0.164,
+          0.166,
+          0.178,
+          0.185,
+          0.191,
+          0.195,
+          0.199,
+          0.203,
+          0.206,
+          0.208,
+          0.21,
+          0.213,
+          0.215,
+          0.228,
+          0.24,
+          0.44,
+          0.64,
+          0.88,
+          1.04,
+          1.2,
+          1.36,
+          1.56,
+          1.76,
+          2.24,
+          2.68,
+          3.12,
+          3.28,
+          3.44,
+          3.64,
+          3.84
+        ],
+        "character_end_times_seconds": [
+          0.06,
+          0.08,
+          0.084,
+          0.088,
+          0.092,
+          0.096,
+          0.101,
+          0.105,
+          0.117,
+          0.129,
+          0.142,
+          0.154,
+          0.156,
+          0.158,
+          0.16,
+          0.162,
+          0.164,
+          0.166,
+          0.178,
+          0.185,
+          0.191,
+          0.195,
+          0.199,
+          0.203,
+          0.206,
+          0.208,
+          0.21,
+          0.213,
+          0.215,
+          0.228,
+          0.24,
+          0.44,
+          0.64,
+          0.88,
+          1.04,
+          1.2,
+          1.36,
+          1.56,
+          1.76,
+          2.24,
+          2.68,
+          3.12,
+          3.28,
+          3.44,
+          3.64,
+          3.84,
+          4.16
+        ]
+      },
+      "heard": "我也想每個人都有,但是財力有限",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.996,
+      "seconds": 4.08
+    },
+    {
+      "name": "rep26b_s7171",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep26b_s7171.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 4.08,
+          "character_start_index": 0,
+          "character_end_index": 47,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "s",
+          "i",
+          "n",
+          "c",
+          "e",
+          "r",
+          "e",
+          ",",
+          " ",
+          "a",
+          " ",
+          "l",
+          "i",
+          "t",
+          "t",
+          "l",
+          "e",
+          " ",
+          "a",
+          "p",
+          "o",
+          "l",
+          "o",
+          "g",
+          "e",
+          "t",
+          "i",
+          "c",
+          "]",
+          " ",
+          "我",
+          "也",
+          "想",
+          "每",
+          "个",
+          "人",
+          "都",
+          "有",
+          "，",
+          "但",
+          "是",
+          "财",
+          "力",
+          "有",
+          "限",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.06,
+          0.08,
+          0.084,
+          0.088,
+          0.092,
+          0.096,
+          0.101,
+          0.105,
+          0.117,
+          0.129,
+          0.142,
+          0.154,
+          0.156,
+          0.158,
+          0.16,
+          0.162,
+          0.164,
+          0.166,
+          0.178,
+          0.185,
+          0.191,
+          0.195,
+          0.199,
+          0.203,
+          0.206,
+          0.208,
+          0.21,
+          0.213,
+          0.215,
+          0.228,
+          0.24,
+          0.44,
+          0.64,
+          0.8,
+          0.96,
+          1.12,
+          1.28,
+          1.52,
+          1.76,
+          2.24,
+          2.6,
+          2.96,
+          3.12,
+          3.28,
+          3.48,
+          3.68
+        ],
+        "character_end_times_seconds": [
+          0.06,
+          0.08,
+          0.084,
+          0.088,
+          0.092,
+          0.096,
+          0.101,
+          0.105,
+          0.117,
+          0.129,
+          0.142,
+          0.154,
+          0.156,
+          0.158,
+          0.16,
+          0.162,
+          0.164,
+          0.166,
+          0.178,
+          0.185,
+          0.191,
+          0.195,
+          0.199,
+          0.203,
+          0.206,
+          0.208,
+          0.21,
+          0.213,
+          0.215,
+          0.228,
+          0.24,
+          0.44,
+          0.64,
+          0.8,
+          0.96,
+          1.12,
+          1.28,
+          1.52,
+          1.76,
+          2.24,
+          2.6,
+          2.96,
+          3.12,
+          3.28,
+          3.48,
+          3.68,
+          4.08
+        ]
+      },
+      "heard": "我也想每個人都有,但是財力有限",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.996,
+      "seconds": 4.08
+    },
+    {
+      "name": "rep27b_s4242",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[apologetic, gentle] 一共做了一百四十个。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep27b_s4242.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 2.3200000000000003,
+          "character_start_index": 0,
+          "character_end_index": 31,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "a",
+          "p",
+          "o",
+          "l",
+          "o",
+          "g",
+          "e",
+          "t",
+          "i",
+          "c",
+          ",",
+          " ",
+          "g",
+          "e",
+          "n",
+          "t",
+          "l",
+          "e",
+          "]",
+          " ",
+          "一",
+          "共",
+          "做",
+          "了",
+          "一",
+          "百",
+          "四",
+          "十",
+          "个",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.029,
+          0.036,
+          0.044,
+          0.048,
+          0.053,
+          0.058,
+          0.061,
+          0.064,
+          0.067,
+          0.07,
+          0.073,
+          0.087,
+          0.102,
+          0.105,
+          0.109,
+          0.113,
+          0.116,
+          0.124,
+          0.131,
+          0.145,
+          0.16,
+          0.36,
+          0.56,
+          0.64,
+          0.88,
+          1.12,
+          1.36,
+          1.56,
+          1.76,
+          1.92
+        ],
+        "character_end_times_seconds": [
+          0.029,
+          0.036,
+          0.044,
+          0.048,
+          0.053,
+          0.058,
+          0.061,
+          0.064,
+          0.067,
+          0.07,
+          0.073,
+          0.087,
+          0.102,
+          0.105,
+          0.109,
+          0.113,
+          0.116,
+          0.124,
+          0.131,
+          0.145,
+          0.16,
+          0.36,
+          0.56,
+          0.64,
+          0.88,
+          1.12,
+          1.36,
+          1.56,
+          1.76,
+          1.92,
+          2.32
+        ]
+      },
+      "heard": "一共做了一百四十個",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.997,
+      "seconds": 2.32
+    },
+    {
+      "name": "rep27b_s7171",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[apologetic, gentle] 一共做了一百四十个。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep27b_s7171.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 2.48,
+          "character_start_index": 0,
+          "character_end_index": 31,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "a",
+          "p",
+          "o",
+          "l",
+          "o",
+          "g",
+          "e",
+          "t",
+          "i",
+          "c",
+          ",",
+          " ",
+          "g",
+          "e",
+          "n",
+          "t",
+          "l",
+          "e",
+          "]",
+          " ",
+          "一",
+          "共",
+          "做",
+          "了",
+          "一",
+          "百",
+          "四",
+          "十",
+          "个",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.08,
+          0.088,
+          0.096,
+          0.101,
+          0.107,
+          0.112,
+          0.115,
+          0.118,
+          0.122,
+          0.125,
+          0.128,
+          0.144,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.28,
+          0.32,
+          0.4,
+          0.48,
+          0.52,
+          0.56,
+          0.72,
+          1.0,
+          1.28,
+          1.52,
+          1.72,
+          1.92,
+          2.08
+        ],
+        "character_end_times_seconds": [
+          0.08,
+          0.088,
+          0.096,
+          0.101,
+          0.107,
+          0.112,
+          0.115,
+          0.118,
+          0.122,
+          0.125,
+          0.128,
+          0.144,
+          0.16,
+          0.18,
+          0.2,
+          0.22,
+          0.24,
+          0.28,
+          0.32,
+          0.4,
+          0.48,
+          0.52,
+          0.56,
+          0.72,
+          1.0,
+          1.28,
+          1.52,
+          1.72,
+          1.92,
+          2.08,
+          2.48
+        ]
+      },
+      "heard": "一共做了一百四十个",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.996,
+      "seconds": 2.4
+    },
+    {
+      "name": "rep33b_s4242",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep33b_s4242.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 4.0,
+          "character_start_index": 0,
+          "character_end_index": 26,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "s",
+          "o",
+          "f",
+          "t",
+          "l",
+          "y",
+          "]",
+          " ",
+          "罗",
+          "密",
+          "欧",
+          "和",
+          "朱",
+          "丽",
+          "叶",
+          "，",
+          "每",
+          "一",
+          "对",
+          "都",
+          "会",
+          "拆",
+          "开",
+          "寄",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.14,
+          0.16,
+          0.2,
+          0.24,
+          0.4,
+          0.56,
+          0.8,
+          0.96,
+          1.12,
+          1.36,
+          1.44,
+          2.08,
+          2.24,
+          2.52,
+          2.8,
+          3.0,
+          3.2,
+          3.36,
+          3.6,
+          3.68
+        ],
+        "character_end_times_seconds": [
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.14,
+          0.16,
+          0.2,
+          0.24,
+          0.4,
+          0.56,
+          0.8,
+          0.96,
+          1.12,
+          1.36,
+          1.44,
+          2.08,
+          2.24,
+          2.52,
+          2.8,
+          3.0,
+          3.2,
+          3.36,
+          3.6,
+          3.68,
+          4.0
+        ]
+      },
+      "heard": "罗密欧和朱利耶每一對都會拆開紙",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.983,
+      "seconds": 3.92
+    },
+    {
+      "name": "rep33b_s7171",
+      "type": "dialogue",
+      "lang": "zh",
+      "lines": [
+        "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。"
+      ],
+      "status": 200,
+      "model": "eleven_v4",
+      "file": "rep33b_s7171.mp3",
+      "voice_segments": [
+        {
+          "voice_id": "I23uc91tu5zY2PA1tKEN",
+          "start_time_seconds": 0.0,
+          "end_time_seconds": 4.0,
+          "character_start_index": 0,
+          "character_end_index": 26,
+          "dialogue_input_index": 0
+        }
+      ],
+      "alignment": {
+        "characters": [
+          "[",
+          "s",
+          "o",
+          "f",
+          "t",
+          "l",
+          "y",
+          "]",
+          " ",
+          "罗",
+          "密",
+          "欧",
+          "和",
+          "朱",
+          "丽",
+          "叶",
+          "，",
+          "每",
+          "一",
+          "对",
+          "都",
+          "会",
+          "拆",
+          "开",
+          "寄",
+          "。"
+        ],
+        "character_start_times_seconds": [
+          0.0,
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.14,
+          0.16,
+          0.2,
+          0.24,
+          0.4,
+          0.56,
+          0.8,
+          0.96,
+          1.12,
+          1.36,
+          1.44,
+          2.0,
+          2.16,
+          2.48,
+          2.8,
+          3.0,
+          3.2,
+          3.36,
+          3.6,
+          3.68
+        ],
+        "character_end_times_seconds": [
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.14,
+          0.16,
+          0.2,
+          0.24,
+          0.4,
+          0.56,
+          0.8,
+          0.96,
+          1.12,
+          1.36,
+          1.44,
+          2.0,
+          2.16,
+          2.48,
+          2.8,
+          3.0,
+          3.2,
+          3.36,
+          3.6,
+          3.68,
+          4.0
+        ]
+      },
+      "heard": "羅密歐和朱利耶每一隊都會拆開擠",
+      "heard_lang": "zh",
+      "heard_lang_p": 0.988,
+      "seconds": 3.92
+    }
+  ],
+  "plan": {
+    "tier": "creator",
+    "character_count": 171315,
+    "character_limit": 178898,
+    "status": "active",
+    "next_character_count_reset_unix": 1797012816,
+    "voice_slots_used": 27,
+    "voice_limit": 30
+  },
+  "usage_other": {
+    "character_count": 171315,
+    "character_limit": 178898,
+    "max_character_limit_extension": 0,
+    "max_credit_limit_extension": 0,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false,
+    "next_character_count_reset_unix": 1797012816,
+    "voice_limit": 30,
+    "voice_add_edit_counter": 18,
+    "professional_voice_limit": 1,
+    "can_extend_voice_limit": false,
+    "has_used_starter_coupon_on_account": true,
+    "has_used_creator_coupon_on_account": true
+  },
+  "models": [
+    "eleven_v4",
+    "eleven_v4_turbo",
+    "eleven_v3",
+    "eleven_v3_conversational",
+    "eleven_multilingual_v2",
+    "eleven_flash_v2_5",
+    "eleven_turbo_v2_5",
+    "eleven_turbo_v2",
+    "eleven_flash_v2",
+    "eleven_english_sts_v2",
+    "eleven_multilingual_sts_v2"
+  ],
+  "model": "eleven_v4",
+  "own_voices": [
+    {
+      "id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "L18RfXeggCdu5PiDdZD3",
+      "name": "Jigong Nainai N3 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "aoSGtfEoY6HHH0nA3hpJ",
+      "name": "Jigong Fushang R5 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "3qCP2BsvZG3N7SPg4v5D",
+      "name": "Jigong M1 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "bSrrElSWbnv1PDMh7kIQ",
+      "name": "Daiyu parrot D2 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "Dx0qIfXI6Yba6DkPrXr7",
+      "name": "Daiyu H3 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "P17wIj8JhZk1Zk4vH3o5",
+      "name": "ylF_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "lOaAOuOgE0gSPGHgl974",
+      "name": "ylF_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "NdkAsixv0SqMSGUMap2J",
+      "name": "ylF_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "StbyZLQATUVCJeVeOLtt",
+      "name": "ylE_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "ON2t5HyvnuegEN0DjDtJ",
+      "name": "ylE_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "4eNGXy34JoL2ewMMOMZ6",
+      "name": "ylE_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "esgh7FHnhAelWRImhtg7",
+      "name": "ylD_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "nSnySRnLH978MKmabaV9",
+      "name": "ylD_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "DfQAByKdbkW91PYjvgAC",
+      "name": "ylD_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "AnbfF9pFyGfb566Yo1Vq",
+      "name": "ylC_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "IJA5ZcnYtwIUVxfM3m4O",
+      "name": "ylC_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "qjgaMbq342FlaYoYmjFS",
+      "name": "ylC_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "4QUqjB17GOX3qwXM0wMN",
+      "name": "ylB_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "5NOAtUtfU5vGpoknnAXC",
+      "name": "ylB_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "dyljlQQWdlGizgQCcPqp",
+      "name": "ylB_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "BrsVpAvvyoAvhRToh69h",
+      "name": "yuelao ylA_3",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "kjsP29zwCBBDHioGRy4Q",
+      "name": "yuelao ylA_2",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "bctWDlOBHyWjIDa9TrhW",
+      "name": "yuelao ylA_1",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "q98Kxgzc0nMDSWQrcpa8",
+      "name": "Juno Frankenstein Creature",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "ljGjaiU0wAV9gLkUfavZ",
+      "name": "LuXun K1 (film)",
+      "labels": {},
+      "category": "generated"
+    },
+    {
+      "id": "jbWlBCyxlOi9ReBhwDUd",
+      "name": "client01-narrator",
+      "labels": {
+        "language": "zh",
+        "use_case": "narration"
+      },
+      "category": "cloned"
+    },
+    {
+      "id": "tOuLUAIdXShmWH7PEUrU",
+      "name": "zh-Julia - Young, Smooth and Neutral",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "confident",
+        "gender": "female",
+        "age": "young",
+        "language": "zh",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "M0TrFmFeBJS9H4xzdk8Z",
+      "name": "zh-Steven Gor - Low, Calm and Soothing",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "male",
+        "age": "young",
+        "language": "zh",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ZJsn5HnrE3eUbep2ia8D",
+      "name": "zh-Qiao Feng - Warm, Clear & Friendly",
+      "labels": {
+        "accent": "standard",
+        "gender": "male",
+        "use_case": "entertainment_tv",
+        "language": "zh",
+        "descriptive": "casual",
+        "age": "young"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "54Cze5LrTSyLgbO6Fhlc",
+      "name": "zh-Caty - Droll, Wry and Dry",
+      "labels": {
+        "accent": "american",
+        "descriptive": "sassy",
+        "gender": "female",
+        "language": "en",
+        "age": "young",
+        "use_case": "characters_animation"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "lt7GBaCoAHWbT7JSZ5Xs",
+      "name": "zh-Xinghe Jiang - Magnetic Conversationa",
+      "labels": {
+        "use_case": "conversational",
+        "accent": "standard",
+        "language": "zh",
+        "gender": "male",
+        "descriptive": "calm",
+        "age": "young"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "TPIitICAZ8CqlGZ81AKm",
+      "name": "zh-Elen Kuragina – Golden & Dangerous",
+      "labels": {
+        "use_case": "characters_animation",
+        "gender": "female",
+        "language": "ru",
+        "age": "middle_aged",
+        "descriptive": "excited",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "1qEiC6qsybMkmnNdVMbK",
+      "name": "hi-Monika Sogam - Calm and Natural",
+      "labels": {
+        "gender": "female",
+        "descriptive": "professional",
+        "language": "hi",
+        "age": "middle_aged",
+        "accent": "standard",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "u0TsaWvt0v8migutHM3M",
+      "name": "ar-Ghizlane - Smooth, Distinctive and Ca",
+      "labels": {
+        "accent": "modern standard",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "ar",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ko0CPqOV7GGUcPkJMPej",
+      "name": "it-Vera - Calm, Influential and Balanced",
+      "labels": {
+        "descriptive": "confident",
+        "age": "young",
+        "accent": "milanese",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "language": "it"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "iw7467blzNLEVe32avRC",
+      "name": "pt-Alcione - Soft, Energetic and Tender",
+      "labels": {
+        "accent": "brazilian",
+        "descriptive": "calm",
+        "gender": "female",
+        "language": "pt",
+        "age": "young",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "qHkrJuifPpn95wK3rm2A",
+      "name": "es-Andrea - Polite, Cheerful and Calm",
+      "labels": {
+        "accent": "latin american",
+        "descriptive": "casual",
+        "gender": "female",
+        "language": "es",
+        "age": "young",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "JYyJjNPfmNJdaby8LdZs",
+      "name": "es-Marlene - Melodic, Pleasant and Brigh",
+      "labels": {
+        "accent": "mexican",
+        "descriptive": "cute",
+        "gender": "female",
+        "language": "es",
+        "age": "young",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "CaJslL1xziwefCeTNzHv",
+      "name": "es-Cristina Campos - Friendly and Soft",
+      "labels": {
+        "accent": "latin american",
+        "descriptive": "casual",
+        "gender": "female",
+        "language": "es",
+        "age": "young",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "2rigMbVWLdqtBSCahJFX",
+      "name": "es-Tatiana Martin - Wise-speaking, calm",
+      "labels": {
+        "accent": "latin american",
+        "descriptive": "calm",
+        "gender": "female",
+        "language": "es",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "KYiVPerWcenyBTIvWbfY",
+      "name": "hi-Sia - Friendly, Helpful and Reassurin",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "pleasant",
+        "gender": "female",
+        "language": "hi",
+        "age": "young",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "OtEfb2LVzIE45wdYe54M",
+      "name": "hi-Zara - Soft, Professional and Gentle",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "classy",
+        "gender": "female",
+        "language": "hi",
+        "age": "young",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "XTa3iQyMA6f1qrI4F6kZ",
+      "name": "ar-Sara - Soft, Expressive, and Warm",
+      "labels": {
+        "accent": "modern standard",
+        "descriptive": "calm",
+        "gender": "female",
+        "age": "young",
+        "language": "ar",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "gfKKsLN1k0oYYN9n2dXX",
+      "name": "it-Violetta - Ringing, Bright and Joyful",
+      "labels": {
+        "language": "it",
+        "use_case": "narrative_story",
+        "gender": "female",
+        "age": "middle_aged",
+        "descriptive": "professional",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "33B4UnXyTNbgLmdEDh5P",
+      "name": "pt-Keren - Sweet, Vibrant and Rhythmic",
+      "labels": {
+        "accent": "brazilian",
+        "descriptive": "excited",
+        "gender": "female",
+        "age": "young",
+        "language": "pt",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "5vkxOzoz40FrElmLP4P7",
+      "name": "es-Gaby - Friendly, Expressive and Vibra",
+      "labels": {
+        "descriptive": "casual",
+        "use_case": "conversational",
+        "gender": "female",
+        "age": "young",
+        "language": "es",
+        "accent": "peruvian"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "9Godp7dNohUvXk6qp0gS",
+      "name": "es-Regina - Contact Center",
+      "labels": {
+        "accent": "mexican",
+        "descriptive": "casual",
+        "gender": "female",
+        "age": "young",
+        "language": "es",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "kPzsL2i3teMYv0FxEYQ6",
+      "name": "en-Brittney - Social Media Voice - Fun, ",
+      "labels": {
+        "accent": "american",
+        "descriptive": "upbeat",
+        "gender": "female",
+        "age": "young",
+        "language": "en",
+        "use_case": "social_media"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "vZZLclMx4wouUtKBRfZn",
+      "name": "zh-Jin - Clear, Warm and Casual",
+      "labels": {
+        "use_case": "narrative_story",
+        "descriptive": "casual",
+        "accent": "standard",
+        "age": "middle_aged",
+        "gender": "male",
+        "language": "zh"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "PaZ8laODC1yRxHTPYJFh",
+      "name": "el-Christos - Casual, Calm and Serious",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "confident",
+        "gender": "male",
+        "age": "middle_aged",
+        "language": "el",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "QpnXVbX7RkmUGDwpJh5v",
+      "name": "el-Talos",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "male",
+        "age": "old",
+        "language": "el",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "n0vzWypeCK1NlWPVwhOc",
+      "name": "el-Theos - Narrational, Assertive and Wa",
+      "labels": {
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story",
+        "language": "el",
+        "descriptive": "professional",
+        "accent": "standard"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "2OcnG4mH3jIMtWz3vKus",
+      "name": "zh-Wolf Spencer - Rough and Deep",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "professional",
+        "gender": "male",
+        "language": "de",
+        "age": "old",
+        "use_case": "characters_animation"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "APSIkVZudNbPAwyPoeVO",
+      "name": "zh-Sage - Soothing & Gentle",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "female",
+        "language": "zh",
+        "age": "young",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "Iqi0ix5WGtiSXX9VDZB4",
+      "name": "zh-Helen Sun - Smooth, Clear and Mature",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "formal",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "zh",
+        "use_case": "informative_educational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hkfHEbBvdQFNX4uWHqRF",
+      "name": "zh-Stacy - Young, Sweet and Cute",
+      "labels": {
+        "gender": "female",
+        "descriptive": "pleasant",
+        "use_case": "narrative_story",
+        "age": "young",
+        "accent": "standard",
+        "language": "zh"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "SF9uvIlY93SJRMdV5jeP",
+      "name": "en-Andrew Griffin - Football Commentator",
+      "labels": {
+        "accent": "american",
+        "gender": "male",
+        "use_case": "conversational",
+        "language": "en",
+        "descriptive": "calm",
+        "age": "middle_aged"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "OYTbf65OHHFELVut7v2H",
+      "name": "en-Hope - Natural, Clear and Calm",
+      "labels": {
+        "accent": "american",
+        "descriptive": "crisp",
+        "gender": "female",
+        "language": "en",
+        "age": "young",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "U5UjeJMsOvyhYhXfZdvZ",
+      "name": "en-Adam - Classic Scottish Storyteller",
+      "labels": {
+        "accent": "scottish",
+        "descriptive": "crisp",
+        "gender": "male",
+        "age": "old",
+        "language": "en",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "keLVje3aBMuRpxuu0bqO",
+      "name": "en-Crofty - Energetic Radio Host",
+      "labels": {
+        "accent": "scottish",
+        "descriptive": "professional",
+        "gender": "male",
+        "language": "en",
+        "use_case": "advertisement"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "yj30vwTGJxSHezdAGsv9",
+      "name": "en-Jessa - Easygoing and Effortless",
+      "labels": {
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story",
+        "language": "en",
+        "descriptive": "casual",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "h1i3CVVBUuF6s46cxUGG",
+      "name": "en-Andy Lin - Gentle and Friendly Narrat",
+      "labels": {
+        "accent": "chinese",
+        "descriptive": "gentle",
+        "gender": "male",
+        "language": "en",
+        "age": "young",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ZthjuvLPty3kTMaNKVKb",
+      "name": "en-Peter",
+      "labels": {
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story",
+        "language": "en",
+        "descriptive": "confident",
+        "accent": "american"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "W71zT1VwIFFx3mMGH2uZ",
+      "name": "it-MarcoTrox - Warm, Balanced and Polish",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "intense",
+        "gender": "male",
+        "language": "it",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "gUbIduqGzBP438teh4ZA",
+      "name": "en-Lewis - Friendly, Calm, and Full",
+      "labels": {
+        "accent": "scottish",
+        "descriptive": "calm",
+        "gender": "male",
+        "age": "young",
+        "language": "en",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "MFZUKuGQUsGJPQjTS4wC",
+      "name": "en-Jon - Warm & Grounded Storyteller",
+      "labels": {
+        "accent": "american",
+        "descriptive": "calm",
+        "gender": "male",
+        "language": "en",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hZTuv9Zqrq4yHYrEmF1r",
+      "name": "zh-Adam Li -  Deep, Steady and Calm",
+      "labels": {
+        "use_case": "narrative_story",
+        "age": "middle_aged",
+        "language": "zh",
+        "gender": "male",
+        "descriptive": "deep",
+        "accent": "singapore mandarin"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "YxbjaPemDJV2xlfvkiIG",
+      "name": "zh-Yun - Elegant, Sweet and Gentle",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "female",
+        "language": "zh",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "NxUQ5SgevJvRsX9HsM0O",
+      "name": "en-Wenchang - Chinese accent",
+      "labels": {
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "informative_educational",
+        "language": "en",
+        "descriptive": "chill",
+        "accent": "chinese"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6OzrBCQf8cjERkYgzSg8",
+      "name": "en-Young Jamal",
+      "labels": {
+        "accent": "american",
+        "descriptive": "chill",
+        "gender": "male",
+        "language": "en",
+        "age": "young",
+        "use_case": "social_media"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "iLVmqjzCGGvqtMCk6vVQ",
+      "name": "en-Antonio - Lively, Engaging and Energe",
+      "labels": {
+        "accent": "italian",
+        "descriptive": "calm",
+        "gender": "male",
+        "age": "young",
+        "language": "en",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "y6p0SvBlfEe2MH4XN7BP",
+      "name": "en-Hugh - Rhythmic and Engaging Storytel",
+      "labels": {
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story",
+        "language": "en",
+        "descriptive": "casual",
+        "accent": "scottish"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "NOpBlnGInO9m6vDvFkFC",
+      "name": "en-Spuds Oxley - Grandpa ",
+      "labels": {
+        "accent": "american",
+        "descriptive": "gentle",
+        "gender": "male",
+        "age": "old",
+        "language": "en",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6vTyAgAT8PncODBcLjRf",
+      "name": "fr-Claire - Warm, Pretty and Charming",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "casual",
+        "gender": "female",
+        "language": "fr",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "aQROLel5sQbj1vuIVi6B",
+      "name": "fr-Nicolas - Narrator",
+      "labels": {
+        "use_case": "narrative_story",
+        "descriptive": "professional",
+        "accent": "parisian",
+        "age": "middle_aged",
+        "gender": "male",
+        "language": "fr"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "v3V1d2rk6528UrLKRuy8",
+      "name": "de-Susi - Effortless and Confident",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "female",
+        "age": "middle_aged",
+        "language": "de",
+        "use_case": "conversational"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "FTNCalFNG5bRnkkaP5Ug",
+      "name": "de-Otto - Casual and Normal",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "male",
+        "language": "de",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "ymDCYd8puC7gYjxIamPt",
+      "name": "ru-Marina - Soft, Clear and Warm",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "calm",
+        "gender": "female",
+        "language": "ru",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "3EuKHIEZbSzrHGNmdYsx",
+      "name": "ru-Nikolay - Confident, Clear and Engagi",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "confident",
+        "language": "ru",
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "social_media"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "n1PvBOwxb8X6m7tahp2h",
+      "name": "Michael C. Vincent - Suspenseful Storyteller",
+      "labels": {
+        "accent": "american",
+        "gender": "male",
+        "use_case": "narrative_story",
+        "language": "en",
+        "descriptive": "serious",
+        "age": "middle_aged"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "6FiCmD8eY5VyjOdG5Zjk",
+      "name": "Adam - Deep English Story Voice",
+      "labels": {
+        "accent": "american",
+        "descriptive": "calm",
+        "gender": "male",
+        "language": "en",
+        "age": "middle_aged",
+        "use_case": "narrative_story"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "UgBBYS2sOqTuMpoF3BR0",
+      "name": "Mark - Natural Conversations",
+      "labels": {
+        "accent": "american",
+        "gender": "male",
+        "use_case": "conversational",
+        "language": "en",
+        "descriptive": "casual",
+        "age": "young"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "RABOvaPec1ymXz02oDQi",
+      "name": "Anika - Sweet, Lively and Warm",
+      "labels": {
+        "accent": "standard",
+        "descriptive": "upbeat",
+        "gender": "female",
+        "language": "hi",
+        "age": "young",
+        "use_case": "social_media"
+      },
+      "category": "professional"
+    },
+    {
+      "id": "hpp4J3VqNfWAUOO0d1Us",
+      "name": "Bella - Professional, Bright, Warm",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "professional",
+        "age": "middle_aged",
+        "use_case": "informative_educational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "CwhRBWXzGAHq8TQ4Fs17",
+      "name": "Roger - Laid-Back, Casual, Resonant",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "classy",
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah - Mature, Reassuring, Confident",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "professional",
+        "age": "young",
+        "use_case": "entertainment_tv",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "FGY2WhTYpPnrIDTdsKH5",
+      "name": "Laura - Enthusiast, Quirky Attitude",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "sassy",
+        "age": "young",
+        "use_case": "social_media",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "IKne3meq5aSn9XLyUdCD",
+      "name": "Charlie - Deep, Confident, Energetic",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "hyped",
+        "age": "young",
+        "use_case": "conversational",
+        "accent": "australian"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "JBFqnCBsd6RMkjVDRZzb",
+      "name": "George - Warm, Captivating Storyteller",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "mature",
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "accent": "british"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "N2lVS1w4EtoT3dr4eOWO",
+      "name": "Callum - Husky Trickster",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "age": "middle_aged",
+        "use_case": "characters_animation",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "SAz9YHcvj6GT2YYXdXww",
+      "name": "River - Relaxed, Neutral, Informative",
+      "labels": {
+        "gender": "neutral",
+        "language": "en",
+        "descriptive": "calm",
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "SOYHLrjzK2X1ezoPC6cr",
+      "name": "Harry - Fierce Warrior",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "rough",
+        "age": "young",
+        "use_case": "characters_animation",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "name": "Liam - Energetic, Social Media Creator",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "confident",
+        "age": "young",
+        "use_case": "social_media",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "Xb7hH8MSUJpSbSDYk0k2",
+      "name": "Alice - Clear, Engaging Educator",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "professional",
+        "age": "middle_aged",
+        "use_case": "informative_educational",
+        "accent": "british"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "XrExE9yKIg1WjnnlVkGX",
+      "name": "Matilda - Knowledgable, Professional",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "upbeat",
+        "age": "middle_aged",
+        "use_case": "informative_educational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "bIHbv24MWmeRgasZH58o",
+      "name": "Will - Relaxed Optimist",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "chill",
+        "age": "young",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "cgSgspJ2msm6clMCkdW9",
+      "name": "Jessica - Playful, Bright, Warm",
+      "labels": {
+        "gender": "female",
+        "language": "en",
+        "descriptive": "cute",
+        "age": "young",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "cjVigY5qzO86Huf0OWal",
+      "name": "Eric - Smooth, Trustworthy",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "classy",
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    },
+    {
+      "id": "iP95p4xoKVk53GoZ742B",
+      "name": "Chris - Charming, Down-to-Earth",
+      "labels": {
+        "gender": "male",
+        "language": "en",
+        "descriptive": "casual",
+        "age": "middle_aged",
+        "use_case": "conversational",
+        "accent": "american"
+      },
+      "category": "premade"
+    }
+  ],
+  "removed": {
+    "I23uc91tu5zY2PA1tKEN": 200
+  },
+  "plan_after": {
+    "character_count": 171407,
+    "character_limit": 178898,
+    "next_character_count_reset_unix": 1797012816
+  },
+  "usage_other_after": {
+    "character_count": 171407,
+    "character_limit": 178898,
+    "max_character_limit_extension": 0,
+    "max_credit_limit_extension": 0,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false,
+    "next_character_count_reset_unix": 1797012816,
+    "voice_limit": 30,
+    "voice_add_edit_counter": 18,
+    "professional_voice_limit": 1,
+    "can_extend_voice_limit": false,
+    "has_used_starter_coupon_on_account": true,
+    "has_used_creator_coupon_on_account": true
+  }
+}
