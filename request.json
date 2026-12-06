@@ -1,5 +1,5 @@
 {
-  "id": "thanks-v3-03",
+  "id": "thanks-v3-04",
   "own_branch": true,
   "model_prefs": [
     "eleven_v4"
@@ -7,12 +7,12 @@
   "items": [
     {
       "type": "dialogue",
-      "name": "rep27c_s4242",
+      "name": "rep30c_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[warm, a little playful, letting you in on a secret] 一共做了一百五十个，还偷偷藏了几个隐藏款。",
+          "text": "[warm, inviting] 想要一个的话，欢迎加入我们的感恩群。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -23,12 +23,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep27c_s7171",
+      "name": "rep30c_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[warm, a little playful, letting you in on a secret] 一共做了一百五十个，还偷偷藏了几个隐藏款。",
+          "text": "[warm, inviting] 想要一个的话，欢迎加入我们的感恩群。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
