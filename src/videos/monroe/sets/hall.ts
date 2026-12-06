@@ -94,7 +94,7 @@ const paintEndWall = (g: G2, W: number, H: number) => {
   }
   // the clock: twenty to twelve (the session is at eleven)
   {
-    const cx = X(1.28), cy = Y(2.95), R = s * 0.2;
+    const cx = X(1.02), cy = Y(2.95), R = s * 0.2;
     blot(g, cx + R * 0.15, cy + R * 0.25, R * 1.5, INK, 0.25);
     g.fillStyle = "#5e4630"; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); pen(g, s * 0.012, 0.9); g.stroke();
     g.fillStyle = "#efe9d6"; g.beginPath(); g.arc(cx, cy, R * 0.8, 0, TAU); g.fill(); pen(g, s * 0.007, 0.8); g.stroke();
@@ -192,7 +192,7 @@ export const stageFlat = (k: K, open: number) => {
   for (const y of [0.22, 0.9, 1.52]) pin.cyl(0.011, 0.011, 0.09, "#3a3530", [0, y, 0], undefined, 8);
   // behind: the braces, a stage weight on the foot of each
   const brace = new Batch(), iron = new Batch();
-  for (const sx of [-1, 1]) { brace.bar([sx * (w / 2 - 0.1), h * 0.8, -0.03], [sx * (w / 2 - 0.1), 0.02, -0.8], 0.02); iron.box(0.26, 0.09, 0.2, [sx * (w / 2 - 0.1), 0.045, -0.82]); }
+  for (const sx of [-1, 1]) { brace.bar([sx * (w / 2 - 0.1), h * 0.8, -0.03], [sx * (w / 2 - 0.1), 0.02, -0.46], 0.02); iron.box(0.2, 0.09, 0.14, [sx * (w / 2 - 0.1), 0.045, -0.47]); }   // (the end wall is 0.58 behind the flat: the feet stand in front of it)
   brace.into(k, "#8a7458"); iron.into(k, "#3a3a40");
 };
 
@@ -212,9 +212,10 @@ const paintTableTop = (g: G2, W: number, H: number) => {
 export const playTable = (k: K) => {
   const w = new Batch();
   w.box(0.9, 0.04, 0.6, [0, 0.62, 0]);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) w.box(0.05, 0.6, 0.05, [sx * 0.4, 0.3, sz * 0.25]);
-  for (const sz of [-1, 1]) w.box(0.75, 0.065, 0.02, [0, 0.5675, sz * 0.25]);
-  for (const sx of [-1, 1]) w.box(0.02, 0.065, 0.45, [sx * 0.4, 0.5675, 0]);
+  // (the legs stand 15 cm in from each end, under an overhanging top: she sits down at its corner, and her coat needs the room)
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) w.box(0.05, 0.6, 0.05, [sx * 0.3, 0.3, sz * 0.25]);
+  for (const sz of [-1, 1]) w.box(0.55, 0.065, 0.02, [0, 0.5675, sz * 0.25]);
+  for (const sx of [-1, 1]) w.box(0.02, 0.065, 0.45, [sx * 0.3, 0.5675, 0]);
   w.into(k, "#6a4a32");
   const d = new Batch(); d.box(0.3, 0.048, 0.012, [0.02, 0.5675, 0.262]); d.into(k, "#5a3e28");
   k.ball(0.014, k.flat("#c9a24e", 0.35), [0.02, 0.5675, 0.274]);

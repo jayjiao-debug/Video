@@ -46,11 +46,11 @@ const {
 
 // ------------------------------------------------------------------------------------------------------ who is where
 /** her way in: from behind the flat, through its door, to her mark */
-const WAY = [RM(-1.35, -4.95), RM(-0.63, -4.9), RM(-0.57, -4.3), RM(-0.9, -3.8), RM(-0.88, -3.1)], V_IN = 1.1, F_MARK = 0.3;
+const WAY = [RM(-1.45, -4.86), RM(-0.6, -4.88), RM(-0.68, -4.3), RM(-0.9, -3.8), RM(-0.88, -3.1)], V_IN = 1.1, F_MARK = 0.3;
 const MARKP = WAY[4];
 /** the chair at the table's left end: where she stands to sit (in front of it, on our side), how she is turned
  *  there, on the chair, and when her eyes find ours; and the middle of where she sits */
-const P_STAND = RM(-0.2, -3.38), F_STAND = 0.9, F_CHAIR = 1.25, F_OURS = 0.95, SEAT_Y = 0.46, SEAT = RM(-0.4, -3.62, SEAT_Y);
+const P_STAND = RM(-0.24, -3.33), F_STAND = 0.9, F_CHAIR = 1.25, F_OURS = 0.95, SEAT_Y = 0.46, SEAT = RM(-0.4, -3.62, SEAT_Y);
 const MAUREEN: Fig = { who: "maureen", at: [0.3, 0, -3.98], facing: -0.25, seat: 0.46, expr: "cool", gaze: -0.5 };
 /** her drink: at the corner of the table by her chair */
 const GLASS_AT = RM(-0.06, -3.45, 0.64);
@@ -174,7 +174,13 @@ export const SEG: Segment = {
     if (f < LETGO + 10) right = rel(p, fc, CARRY[0], CARRY[1], CARRY[2]).lerp(hang(p, fc, 0), smooth((f - LETGO - 1) / 8));
     // it begins: her right hand goes to the knot under her chin... and comes down again
     const knot = ky(f, [[BEGIN + 2, 0], [BEGIN + 12, 1], [STOP + 2, 1], [STOP + 14, 0]]);
-    if (knot > 0.01) right = (f < STOP ? rel(p, fc, -0.05, 0.6, 0.14) : hang(p, fc, 0)).lerp(rel(p, fc, -0.03, 0.82, 0.19), smooth(knot));
+    // (round 1 notes 3 and 25, here too: it is the scarf on her head that would come off, so that is where her hand goes: up
+    // by way of a point in front of her, to the scarf; and down again the same way)
+    if (knot > 0.01) {
+      const from = f < STOP ? rel(p, fc, -0.05, 0.6, 0.14) : hang(p, fc, 0), via = rel(p, fc, -0.21, 0.8, 0.22), onScarf = rel(p, fc, -0.15, 1.2, 0.1), u = smooth(knot);
+      right = u < 0.5 ? from.clone().lerp(via, smooth(u * 2)) : via.clone().lerp(onScarf, smooth(u * 2 - 1));
+      if (u > 0.6) st.armFront = [true, undefined];
+    }
     let left = f >= STOP && f < STOP + 14 ? rel(p, fc, 0.05, 0.6, 0.14).lerp(hang(p, fc, 1), smooth((f - STOP - 2) / 12)) : null;       // (and her other hand lets go too)
     // (round 1 note 21) the low voice has hands. Her left, the bar's side, lifts for the whiskey and flicks the ginger
     // ale aside; then a fist on her hip, and a finger for "stingy" that opens on "baby"
