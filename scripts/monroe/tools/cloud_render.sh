@@ -9,6 +9,12 @@
 #   bash scripts/monroe/tools/cloud_render.sh patch <from> <to> <out dir> [scale=0.5]    render a..b again (current code) into f/
 #   bash scripts/monroe/tools/cloud_render.sh look <out dir> "<a-b:n> <a-b:n> ..." [scale=0.5]   a quick look at a few stretches (every
 #                                                                 n-th frame of a..b), four at a time, waits, -> <out dir>/f/
+#   bash scripts/monroe/tools/cloud_render.sh scan <from> <to> <out dir> [procs=4]       ALWAYS after collect: every frame against its
+#                                                                 neighbours (frame_scan.py). A process can lose its lights part
+#                                                                 of the way (6 Dec 2026: process 3, the last 22 s: every fourth
+#                                                                 frame white, then dark), and a still a second does not show it
+#   bash scripts/monroe/tools/cloud_render.sh redo <from> <to> <out dir> <k> [procs=4] [first=<from of start>]   process k's frames of
+#                                                                 a..b again, by a fresh process, from the SAME bundle -> f/
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 cd "$REPO" || exit 2
@@ -55,5 +61,14 @@ case "$cmd" in
       while [ "$(jobs -rp | wc -l)" -ge 4 ]; do sleep 1; done
     done
     wait; echo "$(ls "$out/f" | wc -l) frames in $out/f";;
-  *) echo "start | status | collect | patch | look"; exit 2;;
+  scan)
+    from="$1"; to="$2"; out="$3"; n="${4:-4}"
+    python3 "$HERE/frame_scan.py" "$out/f" "$from" "$to" "$n" "$from";;
+  redo)
+    from="$1"; to="$2"; out="$3"; k="$4"; n="${5:-4}"; first="${6:-$from}"; tmp="$out/redo_${k}_$from"; rm -rf "$tmp"; mkdir -p "$tmp"
+    a=$((from + ((k - (from - first)) % n + n) % n))                 # the first frame of a..b that process k made
+    npx remotion render "$out/bundle" MonroeFilm "$tmp" --frames="$a-$to" --every-nth-frame="$n" --scale="${SCALE:-0.5}" --concurrency=1 "${opts[@]}" || { echo "redo: the render failed"; exit 1; }
+    i=0; for f in $(ls "$tmp"/*.jpeg | sort); do cp "$f" "$out/f/$(printf %05d $((a + i * n))).jpg"; i=$((i + 1)); done
+    echo "redo: $i frames of process $k from $a";;
+  *) echo "start | status | collect | patch | look | scan | redo"; exit 2;;
 esac
