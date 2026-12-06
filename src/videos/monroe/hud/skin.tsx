@@ -52,10 +52,35 @@ const Star: React.FC<{ x: number; y: number; s: number; k: number; rot: number; 
     </g>
   );
 };
+/** THE WEAR OF AN OLD PRINT (round 1 note 2: "old film white and black static until she transforms, don't overdo it"):
+ *  one or two scratches that run for a moment and wander, a few specks of dust a frame (most dark, some white), a
+ *  hair now and then, and the exposure breathing a little. All from the frame number: the same every render. */
+const OldFilm: React.FC<{ f: number; k: number }> = ({ f, k }) => {
+  const tracks = [0, 1, 2].map((i) => {
+    const span = 16 + 11 * i, run = Math.floor((f + 5 * i) / span), on = hash01(run, 31 + i) < 0.55 && hash01(f, 47 + i) < 0.9;
+    return on ? { x: 120 + 840 * hash01(run, 37 + i) + 2.5 * Math.sin(f * 1.7 + i), w: 1.6 + 1.9 * hash01(run, 41 + i), light: hash01(run, 43 + i) < 0.62, o: 0.38 + 0.4 * hash01(f, 53 + i) } : null;
+  });
+  const n = 4 + Math.floor(5 * hash01(f, 51));
+  const specks = Array.from({ length: n }, (_, j) => ({ x: 1080 * hash01(f, 60 + j), y: 1920 * hash01(f, 80 + j), r: 2.2 + 7.5 * hash01(f, 100 + j) ** 2, dark: hash01(f, 120 + j) < 0.68, sq: 0.5 + hash01(f, 130 + j) }));
+  const hairRun = Math.floor(f / 3), hair = hash01(hairRun, 140) < 0.1 ? { x: 150 + 780 * hash01(hairRun, 141), y: 300 + 1300 * hash01(hairRun, 142), a: 360 * hash01(hairRun, 143), s: 26 + 30 * hash01(hairRun, 144) } : null;
+  const blob = hash01(f, 160) < 0.045 ? { x: 1080 * hash01(f, 161), y: 1920 * hash01(f, 162), r: 9 + 12 * hash01(f, 163) } : null;
+  const fl = 0.045 * (hash01(f, 150) - 0.5) * 2 + 0.02 * Math.sin(f * 0.9);
+  return (
+    <AbsoluteFill style={{ opacity: clamp01(k) }}>
+      <AbsoluteFill style={{ background: fl > 0 ? "#fffaf0" : "#0b0a0d", opacity: Math.abs(fl) }} />
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        {tracks.map((tr, i) => (tr ? <line key={i} x1={tr.x} y1={-4} x2={tr.x + 1.5 * Math.sin(f + i)} y2={1924} stroke={tr.light ? "#f4f0e6" : "#141216"} strokeWidth={tr.w} opacity={tr.o} /> : null))}
+        {specks.map((sp, j) => <ellipse key={j} cx={sp.x} cy={sp.y} rx={sp.r} ry={sp.r * sp.sq} fill={sp.dark ? "#131115" : "#f6f2e8"} opacity={sp.dark ? 0.62 : 0.7} />)}
+        {hair ? <path d={`M0,0 c${hair.s * 0.4},${-hair.s * 0.5} ${hair.s * 0.9},${hair.s * 0.3} ${hair.s},${-hair.s * 0.2}`} transform={`translate(${hair.x},${hair.y}) rotate(${hair.a})`} fill="none" stroke="#131115" strokeWidth={2.2} strokeLinecap="round" opacity={0.6} /> : null}
+        {blob ? <circle cx={blob.x} cy={blob.y} r={blob.r} fill="#f6f2e8" opacity={0.5} /> : null}
+      </svg>
+    </AbsoluteFill>
+  );
+};
 /** THE FINISH over the picture, under her camera's display: grain, a bulb's white, the glints */
 export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
   if (!fx) return null;
-  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [], dark = fx.dark ?? 0, edge = fx.edge ?? 0, hush = fx.hush ?? 0;
+  const grain = fx.grain ?? 0, white = fx.white ?? 0, glints = fx.glints ?? [], dark = fx.dark ?? 0, edge = fx.edge ?? 0, hush = fx.hush ?? 0, old = fx.old ?? 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {glints.length ? (
@@ -69,6 +94,7 @@ export const Finish: React.FC<{ f: number; fx?: Fx }> = ({ f, fx }) => {
       {grain > 0.01 ? (
         <AbsoluteFill style={{ backgroundImage: `url(${grainUrl()})`, backgroundSize: "512px 512px", backgroundPosition: `${Math.floor(hash01(f, 1) * 512)}px ${Math.floor(hash01(f, 2) * 512)}px`, mixBlendMode: "overlay", opacity: 0.5 * grain }} />
       ) : null}
+      {old > 0.01 ? <OldFilm f={f} k={old} /> : null}
       {edge > 0.004 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 62% 56% at 50% 46%, rgba(255,200,96,0) 52%, rgba(255,196,92,0.5) 82%, rgba(255,186,72,0.9) 100%)", mixBlendMode: "screen", opacity: clamp01(edge) }} /> : null}
       {hush > 0.004 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 74% 60% at 50% 45%, rgba(23,20,26,0) 0%, rgba(23,20,26,0) 44%, rgba(23,20,26,0.4) 72%, rgba(23,20,26,0.78) 100%)", opacity: clamp01(hush) }} /> : null}
       {white > 0.004 ? <AbsoluteFill style={{ background: "#fffcf0", opacity: clamp01(white) }} /> : null}

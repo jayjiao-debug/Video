@@ -9,7 +9,7 @@ const screenOf = (id: string, i: number) => cap(id, i).from;
 const endOf = (id: string) => line(id).to;
 
 const S = seg("A");
-const nobody = screenOf("A02", 1), e02 = endOf("A02");
+const e01 = endOf("A01"), a02 = startOf("A02"), nobody = screenOf("A02", 1), e02 = endOf("A02");
 const a03 = startOf("A03");
 const a04 = startOf("A04"), papers = screenOf("A04", 1), e04 = endOf("A04");
 const a05 = startOf("A05"), doI = wordAt("A05", "do"), e05 = endOf("A05");
@@ -18,10 +18,15 @@ const a07 = startOf("A07"), e07 = endOf("A07");
 const a08 = startOf("A08"), hello = wordAt("A08", "hello"), e08 = endOf("A08");
 const a09 = startOf("A09"), e09 = endOf("A09");
 const a10 = startOf("A10"), e10 = endOf("A10");
+const a10b = startOf("A10b"), e10b = endOf("A10b");
 const a11 = startOf("A11");
 const T0 = TITLE_BLOCK.from, T1 = TITLE_BLOCK.to, CARD = card("A08");
-/** she stops at the rack; the glasses go up, come down; she walks on; the man clips her */
-const RACK = e02 + 12, UP = RACK + 8, DOWN = a03 - 42, GO = DOWN + 6, BUMP = a03 - 9;
+/** THE OPENING (the owner's round 1 note 1: "the intro is too long, just showing her walking… make her start closer to
+ *  the stand, from the beginning… the voices have to be moved forward"): the film opens where the first cut was on its
+ *  frame 145, two steps from the newsstand. She stops at the rack under 「前面那个，是玛丽莲·梦露。」 and the glasses go up
+ *  on her name; she looks at her own face on a cover, then at the vendor, who looks through her (「我跟了三条街。」); the
+ *  glasses come down under 「没有一个人认出她。」 and she walks on; as the line ends the man clips her */
+const RACK = S.from + 37, UP = Math.max(RACK + 8, e01 - 30), VENDOR = a02 + 6, COVER = nobody - 8, BUMP = a03 - 9, GO = BUMP - 27, DOWN = GO - 6;
 /** the top of the stairs: she is there, turns round, the glasses come off */
 const TOP = a04 - 48, TURN = TOP + 4, TURNED = TURN + 14, OFF = a04 - 22;
 /** the slow smile; her hand goes to the knot; one breath in; GOLD */
@@ -33,6 +38,11 @@ const WINK = e08 + 4, SNAP = CARD.from - 1;
 /** the wave: the pack surges, she walks into it; the white-out she vanishes in; she comes out of its back edge; the fan
  *  shoves past; she looks back, shrugs, and goes down the stairs */
 const WAVE = CARD.to + 1, INTO = WAVE + 4, LOST = a09 + 62, OUT = a10 - 34, FAN = a10 + 6, BACK = e10 - 6, SHRUG = BACK + 14, DESC = SHRUG + 20;
+/** WE GO AFTER HER (round 1 note 5): the crowd is between us and the stairs. 「借过！借过一下！」: we push through backs
+ *  and shoulders (the lens sets off on PUSH and is out at the stair top on THROUGH; it is knocked on each JOSTLE: the
+ *  two backs in front of us, the fan's, the squeeze past her, the stumble out); when we are through she is almost at
+ *  the foot of the stairs; she goes round the corner of the passage below (GONE) under 「……她拿自己当烟雾弹。」 */
+const PUSH = DESC + 4, THROUGH = e10b + 22, JOSTLE = [a10b + 4, a10b + 28, a10b + 48, THROUGH - 8];
 /** the gold drains off the street as she comes out as herself */
 const DRAIN0 = OUT - 6, DRAIN1 = OUT + 28;
 /** the band's count (two beats a second: 15 frames): the sticks count her in over the breath, the downbeat is GOLD */
@@ -59,7 +69,10 @@ export const dB = (f: number) => DB[Math.max(0, Math.min(DB.length - 1, f - GO))
 const LB = lenOf(PATH_B);
 /** out of the pack and down: the edge of the pack, the lip of the stairs, where the fan shoves her to, the top step, the foot */
 export const EDGE_XZ: [number, number] = [1.75, 1.7], LIP_XZ: [number, number] = [1.56, 1.08], SHOVED_XZ: [number, number] = [1.62, 0.92], STEP0_XZ: [number, number] = [1.6, 0.8], FOOT_XZ: [number, number] = [1.6, -1.2];
-export const V_OUT = 0.5, V_DOWN = 0.6, DOWN_FROM = DESC + 6;
+export const V_OUT = 0.5, V_DOWN = 0.7, DOWN_FROM = DESC + 6;
+/** the passage at the foot of the stairs: she goes on a step under the pavement, turns left, and is gone behind its wall */
+export const PASSAGE_XZ: [number, number][] = [[1.6, -1.2], [1.6, -1.7], [0.7, -2.12], [-0.3, -2.15]];
+export const V_PASS = 0.7;
 /** the frames a foot of hers lands on: the rig's walk lands a foot every half cycle of the distance walked
  *  (rig3d rigWalk: half stride = 0.225 x speed within 0.1..0.27 m, cycle = 2 x half stride / 0.6) */
 const halfCycle = (v: number) => Math.max(0.1, Math.min(0.27, 0.225 * v)) / 0.6;
@@ -67,20 +80,26 @@ const landings = (d: (f: number) => number, v: number, f0: number, f1: number) =
 const STEPS_IN = landings((f) => Math.max(0, dA(f)), VA, 0, RACK);
 const STEPS_ON = landings((f) => Math.min(dB(f), LB), VA, GO, GOLD);
 const STEPS_OUT = landings((f) => Math.min((V_OUT * (f - OUT)) / FPS, lenOf([EDGE_XZ, LIP_XZ])), V_OUT, OUT, FAN);
-const L_DOWN = lenOf([SHOVED_XZ, STEP0_XZ, FOOT_XZ]);
-const STEPS_DOWN = landings((f) => Math.min((V_DOWN * (f - DOWN_FROM)) / FPS, L_DOWN), V_DOWN, DOWN_FROM, S.to);
+const L_STAIR = lenOf([SHOVED_XZ, STEP0_XZ, FOOT_XZ]), L_PASS = lenOf(PASSAGE_XZ);
+/** the frame she is at the foot of the stairs, and the frame she is gone round the corner of the passage */
+export const AT_FOOT = DOWN_FROM + Math.ceil((L_STAIR / V_DOWN) * FPS);
+const GONE = AT_FOOT + Math.ceil((lenOf(PASSAGE_XZ.slice(0, 3)) / V_PASS) * FPS);
+const STEPS_DOWN = [
+  ...landings((f) => Math.min((V_DOWN * (f - DOWN_FROM)) / FPS, L_STAIR), V_DOWN, DOWN_FROM, AT_FOOT),
+  ...landings((f) => Math.min((V_PASS * (f - AT_FOOT)) / FPS, L_PASS), V_PASS, AT_FOOT, GONE + 8),
+];
 
 // ------------------------------------------------------------------------------------------------------ the pack's bulbs
 /** the pack: who, where they stand round her at the stair top (the approved gold still's marks), where they run in from,
  *  how many frames after GOLD they set off, and where they stand round her at the kerb when the wave has carried there */
-export const PACK: { who: string; mark: [number, number]; from: [number, number]; lag: number; ring: [number, number] }[] = [
+export const PACK: { who: string; mark: [number, number]; from: [number, number]; lag: number; ring: [number, number]; via?: [number, number][]; wait?: number }[] = [
   { who: "pressShoot", mark: [0.5, 1.75], from: [-0.1, 7.2], lag: 0, ring: [1.3, 3.0] },
-  { who: "press1", mark: [2.55, 2.0], from: [3.0, 7.0], lag: 4, ring: [2.15, 3.35] },
+  { who: "press1", mark: [2.55, 2.0], from: [3.0, 7.0], lag: 4, ring: [1.95, 3.55] },             // (clear of the kerb's lamp post)
   { who: "press2", mark: [0.3, 0.25], from: [-3.0, 1.2], lag: 12, ring: [1.25, 2.05] },
   { who: "pressShoot", mark: [2.8, 0.35], from: [5.2, 1.4], lag: 16, ring: [3.1, 2.8] },
-  { who: "pressShoot", mark: [0.8, -0.85], from: [-1.6, -2.6], lag: 22, ring: [2.8, 1.55] },
-  { who: "press2", mark: [0.95, -2.1], from: [-2.2, -2.9], lag: 28, ring: [2.05, 1.45] },
-  { who: "pressShoot", mark: [2.05, -2.2], from: [2.3, -3.1], lag: 34, ring: [3.25, 2.05] },
+  { who: "pressShoot", mark: [0.8, -0.85], from: [-1.6, -2.6], lag: 22, ring: [2.8, 1.55], via: [[0.72, 1.2]], wait: 12 },   // (round the front of the stairs, not across them, and behind her once she has gone by)
+  { who: "press2", mark: [0.95, -2.1], from: [-2.2, -2.9], lag: 28, ring: [2.05, 1.45], via: [[0.62, -1.3], [0.62, 1.15]], wait: 22 },
+  { who: "pressShoot", mark: [2.05, -2.2], from: [1.75, -2.75], lag: 34, ring: [3.25, 2.05] },
 ];
 export const V_PACK = 3.1;
 /** a deterministic 0..1 from two integers */
@@ -97,10 +116,11 @@ const FLASHES: [number, number][] = PACK.flatMap((_, i) => firesOf(i, GOLD + 4, 
  *  bulb before her card, three in the wave (she is gone in the last) */
 const BURSTS = [GOLD, GOLD + 12, SNAP, WAVE + 7, a09 + 27, LOST - 2];
 /** the lens is shoved (the picture shakes) */
-const SHOVES = [WAVE + 6, a09 + 26, LOST];
+const SHOVES = [WAVE + 6, a09 + 26, LOST, ...JOSTLE];
 
 export const BA = {
-  S, nobody, e02, a03, a04, papers, e04, a05, doI, e05, a06, e06, a07, e07, a08, hello, e08, a09, e09, a10, e10, a11, T0, T1, CARD,
-  RACK, UP, DOWN, GO, BUMP, TOP, TURN, TURNED, OFF, SMILE, UNTIE, BREATH, GOLD, PULL, WINK, SNAP, WAVE, INTO, LOST, OUT, FAN, BACK, SHRUG, DESC,
+  S, e01, a02, nobody, e02, a03, a04, papers, e04, a05, doI, e05, a06, e06, a07, e07, a08, hello, e08, a09, e09, a10, e10, a10b, e10b, a11, T0, T1, CARD,
+  RACK, UP, VENDOR, COVER, DOWN, GO, BUMP, TOP, TURN, TURNED, OFF, SMILE, UNTIE, BREATH, GOLD, PULL, WINK, SNAP, WAVE, INTO, LOST, OUT, FAN, BACK, SHRUG, DESC,
+  PUSH, THROUGH, JOSTLE, AT_FOOT, GONE,
   DRAIN0, DRAIN1, BEAT, COUNT, LIT, STEPS_IN, STEPS_ON, STEPS_OUT, STEPS_DOWN, FLASHES, BURSTS, SHOVES,
 };

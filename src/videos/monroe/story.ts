@@ -20,6 +20,7 @@ export const { lensTan, lensFov } = makeLens(H);
 /** what a shot says about the frame's finish, for the film's layers (hud/skin.tsx draws it; shots stay data only) */
 export type Fx = {
   /** film grain 0..1 (the grey intro) */ grain?: number;
+  /** the wear of an old film print 0..1: a few scratches, dust, a breathing exposure (the grey intro) */ old?: number;
   /** a white-out over the picture 0..1 (a flashbulb into the lens) */ white?: number;
   /** a black-out over the picture 0..1 (the dark of a doorway we go through; time passing; the camera switched off) */ dark?: number;
   /** gold at the edges of the frame 0..1 ("Marilyn" beginning to come on, in a room that has no gold light) */ edge?: number;

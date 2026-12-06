@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """采访玛丽莲·梦露的一天: the lines file, written from the script (film as scenes v10: the short cut of v9 the owner chose on 5 Dec 2026,
-about 3:50; her world speaks English).
+about 3:50; her world speaks English), with the owner's round 1 notes on review cut v1 (6 Dec 2026): the opening starts
+close to the newsstand and the two lines play over it (note 1); 我跟了三条街 (1); a voice upstairs calls her own name (14);
+the reporter's 今天，我拍到的是真正的你 and the two lines after it cut (27, 28); both stutters are takes of their own (13, 19);
+and one small line of the reporter's as she pushes through the crowd (5).
 
   python3 scripts/monroe/voice/make_lines.py          writes scripts/monroe/voice/monroe_lines.json
 
@@ -30,10 +33,12 @@ def L(id, who, screens, pre=None, after=None, tts=None, **kw):
 # ------------------------------------------------------------------------------------------------ 1. THE STREET (A)
 L("A01", "ji", [("前面那个，是玛丽莲·梦露。", "That woman ahead of us is Marilyn Monroe.")],
   tts="[hushed, excited] 前面那个，是玛丽莲·梦露。")
-L("A02", "ji", [("跟了三条街。", "Three blocks now."), ("没有一个人认出她。", "Not one person has recognised her.")],
-  tts="[hushed] 跟了三条街。没有一个人认出她。")
-# the newsstand: she lifts the glasses, looks at her own face on a cover, the vendor looks through her; a shoulder clips her
-L("A03", "pa", [("看路！", "Watch it, lady!")], pre=3.2, tts="[annoyed] Watch it, lady!")
+# (note 1: the film opens a few steps from the newsstand. She stops at it under this line: the glasses go up, she looks at
+# her own face on a cover, the vendor looks through her)
+L("A02", "ji", [("我跟了三条街。", "I've followed her for three blocks."), ("没有一个人认出她。", "Not one person has recognised her.")],
+  tts="[hushed] 我跟了三条街。没有一个人认出她。")
+# the glasses come down under 没有一个人认出她 and she walks on; as the line ends a shoulder clips her
+L("A03", "pa", [("看路！", "Watch it, lady!")], pre=0.6, tts="[annoyed] Watch it, lady!")
 # the subway stairs: she stops, turns, takes the glasses off, looks into the lens
 L("A04", "mm", [("三条街了。", "Three blocks."), ("狗仔？", "You with the papers?")], pre=2.3,
   tts="[dry, wary] Three blocks. You with the papers?")
@@ -53,13 +58,16 @@ L("A09", "p2", [("梦露，你躲在纽约见谁？", "Marilyn! Who you seeing i
   tts="[shouting] Marilyn! Who you seeing in New York? Who's the fella?!", gain_db=-4.0)   # (gain_db: this line's level in the mix, pinned: he shouts over the band)
 # we spin round; at the edge of the crowd a woman in a headscarf and dark glasses squeezes OUT
 L("A10", "fa", [("别挡道！", "Outta the way, lady!")], pre=2.0, tts="[annoyed, pushing past] Outta the way, lady!")
-# she looks back across the heads, the smallest shrug, gone down the subway stairs
-L("A11", "ji", [("……她拿自己当烟雾弹。", "…She used herself as a smoke screen.")], pre=2.0, after=0.5,
+# she looks back at us across the heads, the smallest shrug, and is gone toward the subway stairs. We push through the
+# crowd after her (note 5); when we are through she is almost at the foot of the stairs
+L("A10b", "ji", [("借过！借过一下！", "Excuse me! Coming through!")], pre=1.3, tts="[straining, pushing through a crowd] 借过！借过一下！")
+L("A11", "ji", [("……她拿自己当烟雾弹。", "…She used herself as a smoke screen.")], pre=1.6, after=0.5,
   tts="[stunned] ……她拿自己当烟雾弹。")
 
 # ------------------------------------------------------------------------------------------------- 2. THE TRAIN (B)
-# we jam through the closing doors; she hangs from a strap, muttering; sees us; turns her face to the window
-L("B01", "mm", [("烟雾弹都甩不掉你。", "A smoke screen like that, and I still can't lose you.")], pre=2.0,
+# we jam through the closing doors; she hangs from a strap, whispering her lines over and over (note 8: the whisper is
+# heard: sound, not a line); sees us; turns her face to the window
+L("B01", "mm", [("烟雾弹都甩不掉你。", "A smoke screen like that, and I still can't lose you.")], pre=3.4,
   tts="[dry, annoyed] A smoke screen like that, and I still can't lose you.")
 L("B02", "ji", [("你包成这样，是去见谁？", "Wrapped up like that. Who are you going to see?")], pre=0.3,
   tts="[curious] 你包成这样，是去见谁？")
@@ -90,7 +98,7 @@ L("B14", "mm", [("今天就知道了。", "I'll know today.")], pre=1.2, after=1
 # West 44th Street: an old church, no sign, no crowd. Inside: the sign-in sheet, the shaking pencil; three steps up she
 # sits and takes the glasses off for the last time
 L("C01", "mm", [("我一句都想不起来了。", "I can't remember a single line.")], pre=4.0, tts="[nervous] I can't remember a single line.")
-L("C02", "mm", [("给……给、给——", "G… g-gi—")], pre=0.6, build="stutter3")
+L("C02", "mm", [("给……给、给——", "G… g-gi… gi—")], pre=0.6, tts="[nervous, stammering] G... g-gi... gi—")   # (note 13: a take of its own)
 # knuckles against her mouth; silence; then, from behind the camera, in careful English
 L("C03", "je", [("“给我来杯威士忌。”", "Gimme a whiskey.")], pre=1.5, tts="[slowly, carefully] Gimme a whiskey.")
 L("C04", "mm", [("……你怎么知道？", "…How did you know that?")], pre=1.0, tts="[astonished] …How did you know that?")
@@ -99,8 +107,10 @@ L("C06", "mm", [("他们拍了我十年。", "Ten years they've been taking my p
   tts="[plain] Ten years they've been taking my picture.")
 L("C07", "mm", [("没有一个人听过我在说什么。", "Not one of them ever listened to a word I said.")],
   tts="[hurt, plain] Not one of them ever listened to a word I said.")
-# chairs scrape upstairs; she looks up
-L("C08", "ji", [("那就变成她。", "Then turn into her."), ("三秒钟，他们全爱你。", "Three seconds, and they all love you.")], pre=1.2,
+# upstairs a door opens on the room's noise and a voice calls the next name down the stairwell: hers, the one she was
+# born with (note 14); she looks up
+L("C07b", "up", [("十三号！诺玛·简！", "Number thirteen! Norma Jeane!")], pre=1.3, tts="[calling out] Number thirteen! Norma Jeane!")
+L("C08", "ji", [("那就变成她。", "Then turn into her."), ("三秒钟，他们全爱你。", "Three seconds, and they all love you.")], pre=1.0,
   tts="[urging] 那就变成她。三秒钟，他们全爱你。")
 L("C09", "mm", [("我知道。", "I know.")], pre=0.4, tts="[flat] I know.")
 # she looks at her hands
@@ -117,7 +127,7 @@ L("C13", "mm", [("所以今天，她不上去。", "So today she stays down here
 L("D01", "ji", [("这间屋子有个规矩：", "This room has one rule:"), ("从来不鼓掌。", "nobody ever applauds.")], pre=1.4,
   tts="[hushed] 这间屋子有个规矩：从来不鼓掌。")
 # her scene partner sits at the table; the door at the back opens; she walks in with the suitcase; stops; opens her mouth
-L("D02", "mm", [("给——", "Gi—")], pre=3.0, build="stutter1")
+L("D02", "mm", [("给——", "Gi—")], pre=3.0, tts="[nervous, voice catching] Gi—")   # (note 19: a take of its own)
 # stuck; a chair creaks; the gold starts, the sticks count her in; she shuts her eyes and stops it; two seconds of silence
 L("D03", "mm", [("给我来杯威士忌。", "Gimme a whiskey."), ("姜汁汽水另放。", "Ginger ale on the side.")], pre=4.4,
   tts="[weary, flat] Gimme a whiskey. Ginger ale on the side.", post="stage")
@@ -141,11 +151,11 @@ L("E06", "mm", [("来。给你“她”。", "Come on. I'll give you her."), ("�
   tts="[brisk] Come on. I'll give you her. That's a front page.")
 L("E07", "ji", [("不用。", "No need.")], tts="不用。")
 L("E08", "mm", [("不用？", "No?")], pre=0.3, tts="[surprised] No?")
-L("E09", "ji", [("今天的，我拍到了。", "I already got today's.")], tts="今天的，我拍到了。")
-L("E10", "mm", [("今天哪有她。", "She wasn't here today.")], pre=0.3, tts="[plain] She wasn't here today.")
-L("E11", "ji", [("所以才拍。", "That's why I filmed it.")], pre=0.3, tts="所以才拍。")
-# she laughs: a real one, plain, a little crooked
-L("E12", "mm", [("那可卖不出去。", "Well. That'll never sell.")], pre=0.6, tts="[laughs] Well. That'll never sell.")
+# (notes 27 and 28: the reporter says what she filmed; "She wasn't here today." / 「所以才拍。」 are cut, so the line runs
+# into her laugh)
+L("E09", "ji", [("今天，我拍到的是真正的你。", "Today I got the real you.")], tts="[softly, sure] 今天，我拍到的是真正的你。")
+# she takes that in; and laughs: a real one, plain, a little crooked
+L("E12", "mm", [("那可卖不出去。", "Well. That'll never sell.")], pre=1.0, tts="[laughs] Well. That'll never sell.")
 # white light flickers at the end of the street; the pack comes round the corner
 L("E13", "p1", [("在那儿！梦露！", "There she is! Marilyn!")], pre=1.1, tts="[shouting] There she is! Marilyn!")
 L("E14", "mm", [("看好了。", "Now watch."), ("这回，是我自己要去的。", "This time, I'm going because I want to.")], pre=0.9,
@@ -163,7 +173,7 @@ L("E19", "p3", [("奥……尼……怎么拼？", "O… apostrophe… how d'you
   card_delay=1.3, card_hold=7.4, kind="closing")   # (7.4 s: its 47 characters need 7.2 s to be read)
 
 FILM = {
-    "film": "monroe", "version": 2,
+    "film": "monroe", "version": 3,
     "source": "film_as_scenes_v10_short.md (5 Dec 2026): the short cut of v9 the owner chose; her world speaks English with the approved Chinese as the subtitle; the reporter speaks Chinese",
     "title": {"zh": "采访玛丽莲·梦露的一天", "en": "A Day Interviewing Marilyn Monroe"},
     "subtitle": {"zh": "1956 · 纽约", "en": "New York, 1956"},
@@ -176,6 +186,7 @@ FILM = {
         "p1": "狗仔甲 (press)", "p2": "狗仔乙 (press)", "p3": "狗仔丙 (press, the one who cannot spell it)",
         "fa": "影迷, a fan pushing in",
         "tm": "男人 with the tabloid on the train",
+        "up": "a voice upstairs, calling the next name down the stairwell (never seen)",
     },
     "scenes": {
         "A": {"time": "1956年2月17日 · 纽约", "en": "17 Feb 1956 · New York", "place": "street"},
@@ -186,7 +197,7 @@ FILM = {
     },
     "gap": 0.12, "lead": 0.034,
     "engine": {
-        "spoken": {"ji": "zh", "je": "en", "mm": "en", "pa": "en", "pb": "en", "p1": "en", "p2": "en", "p3": "en", "fa": "en", "tm": "en"},
+        "spoken": {"ji": "zh", "je": "en", "mm": "en", "pa": "en", "pb": "en", "p1": "en", "p2": "en", "p3": "en", "fa": "en", "tm": "en", "up": "en"},
         "places": ["street", "train", "church", "stairs", "room"],
         "title_after": "A07", "title_delay": 0.35, "title_hold": 2.6,
         "rate_zh": 4.3, "rate_en": 2.7, "tail_s": 0.6, "laugh_lead": {"E12": 1.0},

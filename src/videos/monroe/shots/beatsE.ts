@@ -10,10 +10,14 @@ const endOf = (id: string) => line(id).to;
 const voiceOf = (id: string) => line(id).from;
 
 const S = seg("E");
-const [e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19] = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19"].map(startOf);
-const [x01, x02, x03, x04, x05, x06, x07, x08, x09, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19"].map(endOf);
+// (E10 and E11 were cut after the owner's round 1 notes: 「今天，我拍到的是真正的你。」 runs into her laugh)
+const IDS = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19"];
+const [e01, e02, e03, e04, e05, e06, e07, e08, e09, e12, e13, e14, e15, e16, e17, e18, e19] = IDS.map(startOf);
+const [x01, x02, x03, x04, x05, x06, x07, x08, x09, x12, x13, x14, x15, x16, x17, x18, x19] = IDS.map(endOf);
 const flashbulb = wordAt("E05", "flashbulb"), come = wordAt("E06", "Come"), giveHer = wordAt("E06", "her"), front = wordAt("E06", "front");
 const well = wordAt("E12", "Well"), sell = wordAt("E12", "sell");
+/** 「今天，我拍到的是真正的你。」: the words that land on her */
+const today = wordAt("E09", "今"), real = wordAt("E09", "真");
 const now = wordAt("E14", "Now"), watch = wordAt("E14", "watch"), im = wordAt("E14", "I'm"), want = wordAt("E14", "want");
 const eugene = wordAt("E16", "Eugene"), oneill = wordAt("E16", "O'Neill"), look = wordAt("E18", "Look"), up = wordAt("E18", "up");
 const C = CARDS.find((c) => c.id === "E19")!;
@@ -31,10 +35,12 @@ const TAKES = x04 + 4, SIGH = x04 + 12, SEES = e05 - 12;
 /** she gets up as the line ends (onto the step below the one she sat on); both palms down her face, done before the
  *  breath of "Come on." */
 const STAND = x05 - 2, STOOD = STAND + 11, FACEWIPE = STOOD + 1, FACEWIPED = voiceOf("E06") - 1;
-/** "That's a front page.": her hand starts for the knot of the scarf; 「不用。」: it stops in mid-air; it comes down */
-const REACH = front + 4, HALT = e07 + 5, LOWER = e09 + 14, LOWERED = LOWER + 24;
-/** 「所以才拍。」: she laughs: a real one */
-const LAUGH = x11 + 5, LAUGHED = well - 2;
+/** "That's a front page.": her hand goes up to the scarf on her head (round 1 note 25: to her head, not to her coat);
+ *  「不用。」: it stops there; on 真正的你 it comes down */
+const REACH = front + 4, HALT = e07 + 5, LOWER = real - 2, LOWERED = LOWER + 24;
+/** she takes it in (TOUCHED: her eyes go down to her own coat, and come back); and laughs: a real one. The smile is
+ *  there a breath before the laugh is heard (the take opens with it) */
+const TOUCHED = x09 + 3, LAUGH = voiceOf("E12") - 5, LAUGHED = well - 2;
 
 // ---------------------------------------------------------------------------------------------- the pack
 /** white light at the end of the street: it flickers on her; her eyes go past us; we turn (a whip, settled TURNED);
@@ -75,10 +81,10 @@ const BULBS: [number, number][] = [...Array(N_PACK + N_CORNER).keys()].flatMap((
 
 export const BE = {
   S, FPS, CARD,
-  e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19,
-  x01, x02, x03, x04, x05, x06, x07, x08, x09, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19,
-  flashbulb, come, giveHer, front, well, sell, now, watch, im, want, eugene, oneill, look, up,
-  IN, ARRIVE, WIPE, WIPE2, WIPED, TAKES, SIGH, SEES, STAND, STOOD, FACEWIPE, FACEWIPED, REACH, HALT, LOWER, LOWERED, LAUGH, LAUGHED,
+  e01, e02, e03, e04, e05, e06, e07, e08, e09, e12, e13, e14, e15, e16, e17, e18, e19,
+  x01, x02, x03, x04, x05, x06, x07, x08, x09, x12, x13, x14, x15, x16, x17, x18, x19,
+  flashbulb, come, giveHer, front, well, sell, today, real, now, watch, im, want, eugene, oneill, look, up,
+  IN, ARRIVE, WIPE, WIPE2, WIPED, TAKES, SIGH, SEES, STAND, STOOD, FACEWIPE, FACEWIPED, REACH, HALT, LOWER, LOWERED, TOUCHED, LAUGH, LAUGHED,
   FLICKER, HEARS, TURN, TURNED, TURNBACK, BACK, TOUS, COMES, HERE, GOLD, ONE, TWO, BREATH, UNTIE, STEPBACK, STEPPED, DOWN, FOOT, GOES, PASS, SPELL,
   GLANCE, SMILE, FLASH, FREEZE, PRINT, OFF, SLIP, PENCIL, N_PACK, N_CORNER, BULBS, FLICKS, flashOf, hash01,
 };

@@ -1,6 +1,6 @@
 {
  "film": "monroe",
- "version": 2,
+ "version": 3,
  "source": "film_as_scenes_v10_short.md (5 Dec 2026): the short cut of v9 the owner chose; her world speaks English with the approved Chinese as the subtitle; the reporter speaks Chinese",
  "title": {
   "zh": "采访玛丽莲·梦露的一天",
@@ -20,7 +20,8 @@
   "p2": "狗仔乙 (press)",
   "p3": "狗仔丙 (press, the one who cannot spell it)",
   "fa": "影迷, a fan pushing in",
-  "tm": "男人 with the tabloid on the train"
+  "tm": "男人 with the tabloid on the train",
+  "up": "a voice upstairs, calling the next name down the stairwell (never seen)"
  },
  "scenes": {
   "A": {
@@ -62,7 +63,8 @@
    "p2": "en",
    "p3": "en",
    "fa": "en",
-   "tm": "en"
+   "tm": "en",
+   "up": "en"
   },
   "places": [
    "street",
@@ -102,19 +104,19 @@
    "id": "A02",
    "scene": "A",
    "who": "ji",
-   "zh": "跟了三条街。没有一个人认出她。",
-   "en": "Three blocks now. Not one person has recognised her.",
+   "zh": "我跟了三条街。没有一个人认出她。",
+   "en": "I've followed her for three blocks. Not one person has recognised her.",
    "screens": [
     {
-     "zh": "跟了三条街。",
-     "en": "Three blocks now."
+     "zh": "我跟了三条街。",
+     "en": "I've followed her for three blocks."
     },
     {
      "zh": "没有一个人认出她。",
      "en": "Not one person has recognised her."
     }
    ],
-   "tts": "[hushed] 跟了三条街。没有一个人认出她。"
+   "tts": "[hushed] 我跟了三条街。没有一个人认出她。"
   },
   {
    "n": 3,
@@ -129,7 +131,7 @@
      "en": "Watch it, lady!"
     }
    ],
-   "pre": 3.2,
+   "pre": 0.6,
    "tts": "[annoyed] Watch it, lady!"
   },
   {
@@ -264,6 +266,22 @@
   },
   {
    "n": 11,
+   "id": "A10b",
+   "scene": "A",
+   "who": "ji",
+   "zh": "借过！借过一下！",
+   "en": "Excuse me! Coming through!",
+   "screens": [
+    {
+     "zh": "借过！借过一下！",
+     "en": "Excuse me! Coming through!"
+    }
+   ],
+   "pre": 1.3,
+   "tts": "[straining, pushing through a crowd] 借过！借过一下！"
+  },
+  {
+   "n": 12,
    "id": "A11",
    "scene": "A",
    "who": "ji",
@@ -275,12 +293,12 @@
      "en": "…She used herself as a smoke screen."
     }
    ],
-   "pre": 2.0,
+   "pre": 1.6,
    "after": 0.5,
    "tts": "[stunned] ……她拿自己当烟雾弹。"
   },
   {
-   "n": 12,
+   "n": 13,
    "id": "B01",
    "scene": "B",
    "who": "mm",
@@ -292,11 +310,11 @@
      "en": "A smoke screen like that, and I still can't lose you."
     }
    ],
-   "pre": 2.0,
+   "pre": 3.4,
    "tts": "[dry, annoyed] A smoke screen like that, and I still can't lose you."
   },
   {
-   "n": 13,
+   "n": 14,
    "id": "B02",
    "scene": "B",
    "who": "ji",
@@ -312,7 +330,7 @@
    "tts": "[curious] 你包成这样，是去见谁？"
   },
   {
-   "n": 14,
+   "n": 15,
    "id": "B03",
    "scene": "B",
    "who": "mm",
@@ -328,7 +346,7 @@
    "tts": "A man."
   },
   {
-   "n": 15,
+   "n": 16,
    "id": "B04",
    "scene": "B",
    "who": "ji",
@@ -344,7 +362,7 @@
    "tts": "[eager] 谁？"
   },
   {
-   "n": 16,
+   "n": 17,
    "id": "B05",
    "scene": "B",
    "who": "mm",
@@ -359,7 +377,7 @@
    "tts": "[deadpan] Eugene O'Neill."
   },
   {
-   "n": 17,
+   "n": 18,
    "id": "B06",
    "scene": "B",
    "who": "ji",
@@ -375,7 +393,7 @@
    "tts": "[hesitant, surprised] ……写《安娜·克里斯蒂》那个？"
   },
   {
-   "n": 18,
+   "n": 19,
    "id": "B07",
    "scene": "B",
    "who": "mm",
@@ -391,7 +409,7 @@
    "tts": "[surprised, amused] A newshound who goes to the theatre?"
   },
   {
-   "n": 19,
+   "n": 20,
    "id": "B08",
    "scene": "B",
    "who": "ji",
@@ -410,7 +428,7 @@
    "tts": "狗仔不看。我看。"
   },
   {
-   "n": 20,
+   "n": 21,
    "id": "B09",
    "scene": "B",
    "who": "tm",
@@ -434,7 +452,7 @@
    "tts": "[chuckling] Get a load of this. The dumb blonde wants to do Dostoevsky. [laughs] Betcha she can't even spell it."
   },
   {
-   "n": 21,
+   "n": 22,
    "id": "B10",
    "scene": "B",
    "who": "mm",
@@ -450,7 +468,7 @@
    "tts": "[resigned] …Yeah. That is pretty funny."
   },
   {
-   "n": 22,
+   "n": 23,
    "id": "B11",
    "scene": "B",
    "who": "ji",
@@ -470,7 +488,7 @@
    "tts": "[indignant, under her breath] 你怎么不变成她？吓死他。"
   },
   {
-   "n": 23,
+   "n": 24,
    "id": "B12",
    "scene": "B",
    "who": "mm",
@@ -489,7 +507,7 @@
    "tts": "[matter-of-fact] It isn't me he's laughing at. It's her."
   },
   {
-   "n": 24,
+   "n": 25,
    "id": "B13",
    "scene": "B",
    "who": "ji",
@@ -505,7 +523,7 @@
    "tts": "有区别吗？"
   },
   {
-   "n": 25,
+   "n": 26,
    "id": "B14",
    "scene": "B",
    "who": "mm",
@@ -522,7 +540,7 @@
    "tts": "[thoughtful] I'll know today."
   },
   {
-   "n": 26,
+   "n": 27,
    "id": "C01",
    "scene": "C",
    "who": "mm",
@@ -538,23 +556,23 @@
    "tts": "[nervous] I can't remember a single line."
   },
   {
-   "n": 27,
+   "n": 28,
    "id": "C02",
    "scene": "C",
    "who": "mm",
    "zh": "给……给、给——",
-   "en": "G… g-gi—",
+   "en": "G… g-gi… gi—",
    "screens": [
     {
      "zh": "给……给、给——",
-     "en": "G… g-gi—"
+     "en": "G… g-gi… gi—"
     }
    ],
    "pre": 0.6,
-   "build": "stutter3"
+   "tts": "[nervous, stammering] G... g-gi... gi—"
   },
   {
-   "n": 28,
+   "n": 29,
    "id": "C03",
    "scene": "C",
    "who": "je",
@@ -570,7 +588,7 @@
    "tts": "[slowly, carefully] Gimme a whiskey."
   },
   {
-   "n": 29,
+   "n": 30,
    "id": "C04",
    "scene": "C",
    "who": "mm",
@@ -586,7 +604,7 @@
    "tts": "[astonished] …How did you know that?"
   },
   {
-   "n": 30,
+   "n": 31,
    "id": "C05",
    "scene": "C",
    "who": "ji",
@@ -601,7 +619,7 @@
    "tts": "[gently] 你在地铁上念了一路。"
   },
   {
-   "n": 31,
+   "n": 32,
    "id": "C06",
    "scene": "C",
    "who": "mm",
@@ -617,7 +635,7 @@
    "tts": "[plain] Ten years they've been taking my picture."
   },
   {
-   "n": 32,
+   "n": 33,
    "id": "C07",
    "scene": "C",
    "who": "mm",
@@ -632,7 +650,23 @@
    "tts": "[hurt, plain] Not one of them ever listened to a word I said."
   },
   {
-   "n": 33,
+   "n": 34,
+   "id": "C07b",
+   "scene": "C",
+   "who": "up",
+   "zh": "十三号！诺玛·简！",
+   "en": "Number thirteen! Norma Jeane!",
+   "screens": [
+    {
+     "zh": "十三号！诺玛·简！",
+     "en": "Number thirteen! Norma Jeane!"
+    }
+   ],
+   "pre": 1.3,
+   "tts": "[calling out] Number thirteen! Norma Jeane!"
+  },
+  {
+   "n": 35,
    "id": "C08",
    "scene": "C",
    "who": "ji",
@@ -648,11 +682,11 @@
      "en": "Three seconds, and they all love you."
     }
    ],
-   "pre": 1.2,
+   "pre": 1.0,
    "tts": "[urging] 那就变成她。三秒钟，他们全爱你。"
   },
   {
-   "n": 34,
+   "n": 36,
    "id": "C09",
    "scene": "C",
    "who": "mm",
@@ -668,7 +702,7 @@
    "tts": "[flat] I know."
   },
   {
-   "n": 35,
+   "n": 37,
    "id": "C10",
    "scene": "C",
    "who": "mm",
@@ -684,7 +718,7 @@
    "tts": "I made her because nobody wanted Norma Jeane."
   },
   {
-   "n": 36,
+   "n": 38,
    "id": "C11",
    "scene": "C",
    "who": "mm",
@@ -700,7 +734,7 @@
    "tts": "[plain] Now the whole world wants her."
   },
   {
-   "n": 37,
+   "n": 39,
    "id": "C12",
    "scene": "C",
    "who": "mm",
@@ -716,7 +750,7 @@
    "tts": "[plain, hurt] And still, nobody wants Norma Jeane."
   },
   {
-   "n": 38,
+   "n": 40,
    "id": "C13",
    "scene": "C",
    "who": "mm",
@@ -737,7 +771,7 @@
    "tts": "[resolved] So today she stays down here. I go up."
   },
   {
-   "n": 39,
+   "n": 41,
    "id": "D01",
    "scene": "D",
    "who": "ji",
@@ -757,7 +791,7 @@
    "tts": "[hushed] 这间屋子有个规矩：从来不鼓掌。"
   },
   {
-   "n": 40,
+   "n": 42,
    "id": "D02",
    "scene": "D",
    "who": "mm",
@@ -770,10 +804,10 @@
     }
    ],
    "pre": 3.0,
-   "build": "stutter1"
+   "tts": "[nervous, voice catching] Gi—"
   },
   {
-   "n": 41,
+   "n": 43,
    "id": "D03",
    "scene": "D",
    "who": "mm",
@@ -794,7 +828,7 @@
    "post": "stage"
   },
   {
-   "n": 42,
+   "n": 44,
    "id": "D04",
    "scene": "D",
    "who": "mm",
@@ -819,7 +853,7 @@
    "kind": "seal"
   },
   {
-   "n": 43,
+   "n": 45,
    "id": "E01",
    "scene": "E",
    "who": "mm",
@@ -835,7 +869,7 @@
    "tts": "[upset, shaky] I was awful."
   },
   {
-   "n": 44,
+   "n": 46,
    "id": "E02",
    "scene": "E",
    "who": "ji",
@@ -851,7 +885,7 @@
    "tts": "第一个字，你卡住了。"
   },
   {
-   "n": 45,
+   "n": 47,
    "id": "E03",
    "scene": "E",
    "who": "mm",
@@ -867,7 +901,7 @@
    "tts": "[deflated] …I knew it."
   },
   {
-   "n": 46,
+   "n": 48,
    "id": "E04",
    "scene": "E",
    "who": "ji",
@@ -887,7 +921,7 @@
    "tts": "[warmly] 后面那几分钟，满屋子没人敢喘气。"
   },
   {
-   "n": 47,
+   "n": 49,
    "id": "E05",
    "scene": "E",
    "who": "mm",
@@ -907,7 +941,7 @@
    "tts": "[wry] Some newshound you are. Your flashbulb never went off once."
   },
   {
-   "n": 48,
+   "n": 50,
    "id": "E06",
    "scene": "E",
    "who": "mm",
@@ -927,7 +961,7 @@
    "tts": "[brisk] Come on. I'll give you her. That's a front page."
   },
   {
-   "n": 49,
+   "n": 51,
    "id": "E07",
    "scene": "E",
    "who": "ji",
@@ -942,7 +976,7 @@
    "tts": "不用。"
   },
   {
-   "n": 50,
+   "n": 52,
    "id": "E08",
    "scene": "E",
    "who": "mm",
@@ -958,51 +992,19 @@
    "tts": "[surprised] No?"
   },
   {
-   "n": 51,
+   "n": 53,
    "id": "E09",
    "scene": "E",
    "who": "ji",
-   "zh": "今天的，我拍到了。",
-   "en": "I already got today's.",
+   "zh": "今天，我拍到的是真正的你。",
+   "en": "Today I got the real you.",
    "screens": [
     {
-     "zh": "今天的，我拍到了。",
-     "en": "I already got today's."
+     "zh": "今天，我拍到的是真正的你。",
+     "en": "Today I got the real you."
     }
    ],
-   "tts": "今天的，我拍到了。"
-  },
-  {
-   "n": 52,
-   "id": "E10",
-   "scene": "E",
-   "who": "mm",
-   "zh": "今天哪有她。",
-   "en": "She wasn't here today.",
-   "screens": [
-    {
-     "zh": "今天哪有她。",
-     "en": "She wasn't here today."
-    }
-   ],
-   "pre": 0.3,
-   "tts": "[plain] She wasn't here today."
-  },
-  {
-   "n": 53,
-   "id": "E11",
-   "scene": "E",
-   "who": "ji",
-   "zh": "所以才拍。",
-   "en": "That's why I filmed it.",
-   "screens": [
-    {
-     "zh": "所以才拍。",
-     "en": "That's why I filmed it."
-    }
-   ],
-   "pre": 0.3,
-   "tts": "所以才拍。"
+   "tts": "[softly, sure] 今天，我拍到的是真正的你。"
   },
   {
    "n": 54,
@@ -1017,7 +1019,7 @@
      "en": "Well. That'll never sell."
     }
    ],
-   "pre": 0.6,
+   "pre": 1.0,
    "tts": "[laughs] Well. That'll never sell."
   },
   {

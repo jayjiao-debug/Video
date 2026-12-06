@@ -39,9 +39,9 @@ import { whip, whipSmear } from "../cam";
 const S = seg("E");
 const CH = (x: number, z: number, y = 0) => at("church", x, y, z);
 const {
-  e01, e03, e04, e06, e08, e09, e10, e11, e13, e15, e16, e17, e19, x02, x10, x13, x15, x16, x17, x19,
-  flashbulb, come, giveHer, front, well, sell, now, watch, im, want, eugene, look,
-  IN, ARRIVE, WIPE, WIPE2, TAKES, SIGH, SEES, STAND, STOOD, FACEWIPE, FACEWIPED, REACH, HALT, LOWER, LOWERED, LAUGH, LAUGHED,
+  e01, e03, e04, e06, e08, e09, e13, e15, e16, e17, e19, x02, x09, x13, x15, x16, x17, x19,
+  flashbulb, come, giveHer, front, well, sell, real, now, watch, im, want, eugene, look,
+  IN, ARRIVE, WIPE, WIPE2, TAKES, SIGH, SEES, STAND, STOOD, FACEWIPE, FACEWIPED, REACH, HALT, LOWER, LOWERED, TOUCHED, LAUGH, LAUGHED,
   HEARS, TURN, TURNED, TURNBACK, BACK, TOUS, COMES, HERE, GOLD, ONE, TWO, BREATH, UNTIE, STEPBACK, STEPPED, DOWN, FOOT, GOES, PASS,
   GLANCE, SMILE, FLASH, FREEZE, N_PACK, FLICKS, flashOf,
 } = BE;
@@ -199,8 +199,8 @@ const herFace = (f: number): RigState["expr"] =>
           : f < giveHer - 4 ? face("plain")                   // up; "Come on."
             : f < front - 8 ? face("sultry")                  // "I'll give you her.": the lids, for a second
               : f < HALT + 2 ? LIFTED                         // "That's a front page."
-                : f < e09 + 10 ? OPEN                         // 「不用。」 "No?"
-                  : f < LAUGH ? SOFT                          // "She wasn't here today."
+                : f < real + 4 ? OPEN                         // 「不用。」 "No?" 「今天，我拍到的是……」
+                  : f < LAUGH ? SOFT                          // 「……真正的你。」: it lands
                     : f < LAUGHED ? LAUGHING                  // a real one
                       : f < HEARS ? CROOKED                   // "Well. That'll never sell."
                         : f < TOUS ? OPEN                     // the light; them
@@ -284,7 +284,7 @@ export const SEG: Segment = {
             : f < SEES ? 9 * win(f, TAKES, SEES + 4, 8, 8)                                                 // she takes it in
               : f < STAND ? 0
                 : f < e06 - 2 ? 8 * win(f, STAND, e06, 6, 8)                                               // getting up; her face in her hands
-                  : f < LAUGH ? 10 * win(f, x10 - 10, e11 + 4, 8, 8)                                       // "…here today.": she looks down at herself
+                  : f < LAUGH ? 10 * win(f, TOUCHED, LAUGH - 1, 8, 7)                                      // 「真正的你」: she looks down at herself, the plain coat
                     : 0;
       st.gaze =
         f >= e03 - 6 && f < e04 + 34 ? 0.85                                                                // "…I knew it.": she looks away, up the street
@@ -296,7 +296,7 @@ export const SEG: Segment = {
         { dy: -0.035 * win(f, SIGH, SIGH + 26, 8, 14) },                                                    // the long breath out
         accent("lean", f, SEES, { dur: 1.2, dir: 1 }), accent("nod", f, flashbulb, { amp: 0.6 }), accent("shake", f, flashbulb + 22, { amp: 0.4 }),
         accent("pop", f, come, { amp: 0.6 }), accent("nod", f, giveHer, { amp: 0.5 }), accent("jolt", f, HALT, { amp: 0.5 }), accent("lean", f, e08, { dur: 0.8, dir: -1 }),
-        accent("shake", f, e10 + 10, { amp: 0.4 }), accent("laugh", f, LAUGH, { dur: 0.95, amp: 0.8 }), accent("nod", f, well, { amp: 0.4 }), accent("pop", f, sell, { amp: 0.4 }),
+        accent("laugh", f, LAUGH, { dur: 0.95, amp: 0.8 }), accent("nod", f, well, { amp: 0.4 }), accent("pop", f, sell, { amp: 0.4 }),
         accent("jolt", f, HEARS, { amp: 0.4 }), accent("nod", f, watch, { amp: 0.5 }), accent("nod", f, want, { amp: 0.7 }),
         accent("pop", f, ONE, { amp: 0.5 }), accent("pop", f, TWO, { amp: 0.6 }),
         { dy: 0.1 * lift, tilt: tilt - 2 * smooth((f - BREATH - 12) / 14) },
@@ -408,4 +408,4 @@ export const SEG: Segment = {
     return { camera, post, fx, overlays: smear > 0 ? whipSmear(smear, dir) : undefined, slate: gold ? "E gold" : f >= TURNED && f < TURNBACK ? "E corner" : "E steps" };
   },
 };
-void e08; void e09; void e10; void e11; void FOOT; void PASS; void STEPPED; void TURNED; void FREEZE;
+void e08; void e09; void x09; void FOOT; void PASS; void STEPPED; void TURNED; void FREEZE;

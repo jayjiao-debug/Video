@@ -90,9 +90,13 @@ export const newsstand = (k: K) => {
  *  railings painted dark green round three sides (open at +z, where she stands), a lamp post with a globe on each
  *  front corner, the enamel SUBWAY sign on the railing's far end and on the posts; the steps go down into the dark.
  *  Local origin at the top of the first step (the open end), y = 0 is the pavement */
-export const subwayEntrance = (k: K, o: { w?: number; d?: number; lit?: boolean } = {}) => {
+export const subwayEntrance = (k: K, o: { w?: number; d?: number; lit?: boolean; stair?: (k: K, w: number, d: number, nSteps: number, rise: number, run: number, lit: boolean) => void } = {}) => {
   const w = o.w ?? 1.2, d = o.d ?? 2.0, G = "#2c4a3a", rail = k.flat(G, 0.55);
   const nSteps = 10, rise = 0.16, run = d / nSteps;
+  // (round 1 note 6: the film gives the entrance real stairs: sets/dressed.ts subwayStair; the stills' black pit stays
+  // for the option sheets)
+  if (o.stair) o.stair(k, w, d, nSteps, rise, run, !!o.lit);
+  else {
   // the pit walls (dark) and the steps fading to black
   k.box(w, 2.2, d + 0.2, "#16151a", [0, -1.12, -d / 2], undefined, { cast: false });
   for (let i = 0; i < nSteps; i++) {
@@ -103,6 +107,7 @@ export const subwayEntrance = (k: K, o: { w?: number; d?: number; lit?: boolean 
   const bot = paint(64, 256, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "rgba(10,10,14,0)"); gr.addColorStop(1, "rgba(10,10,14,1)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
   const fade = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.02, d * 0.9), new THREE.MeshBasicMaterial({ map: bot, transparent: true, depthWrite: false }));
   fade.rotation.x = -Math.PI / 2 + Math.atan2(rise, run); fade.position.set(0, -rise * nSteps * 0.55 + 0.03, -d * 0.55); fade.renderOrder = 2; k.group.add(fade);
+  }
   // the stone kerb round the opening
   for (const s of [-1, 1]) k.box(0.08, 0.06, d, "#8e8a84", [s * (w / 2 + 0.04), 0.03, -d / 2]);
   k.box(w + 0.16, 0.06, 0.08, "#8e8a84", [0, 0.03, -d - 0.04]);

@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { child, mottled, paint, paintFolk, rgba, shade, boards, rng, type K, type SetDef, type Fig, type V3, type G2 } from "./kit";
 import { marquee, speedGraphic } from "./props";
 import { newsstand, subwayEntrance, taxi, tabloid, strap, ceilingFan, paintAd, paintReflection, signInSheet, paperCup, workLight, whiskey, glass, suitcase, doorFlat, foldingChair, haze, paintHer } from "./v8_props";
+import { Batch, dressStreet, dressNewsstand, subwayStair, folkRow } from "./dressed";
 
 const SLATE = "#5d636b";
 const has = (k: K, w: string) => k.opt.split("-").includes(w);
@@ -46,54 +47,30 @@ const flashCard = (k: K, at: V3, s: number, ry = 0) => {
 export const p1Street = (k: K): SetDef => {
   const mm = k.state === "mm";
   const angle = has(k, "news") ? "news" : has(k, "chase") ? "chase" : "hero";
-  const pave = k.tex(paint(512, 512, (g, W, H) => {
-    g.fillStyle = "#6c7279"; g.fillRect(0, 0, W, H);
-    g.strokeStyle = "#555b62"; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * W / 4, 0); g.lineTo(i * W / 4, H); g.stroke(); g.beginPath(); g.moveTo(0, i * H / 4); g.lineTo(W, i * H / 4); g.stroke(); }
-    const r = rng(17); for (let i = 0; i < 9; i++) { g.fillStyle = rgba("#9aa3ad", 0.3); g.beginPath(); g.ellipse(W * r(), H * r(), W * 0.12, H * 0.03, 0, 0, 7); g.fill(); }
-  }, true), 0.35, [0.5, 0.5]);
-  // the pavement round the opening (x 1.0..2.2, z -1.24..0.8)
-  const HX0 = 1.0, HX1 = 2.2, HZ0 = -1.28, HZ1 = 0.8;
-  k.floor(-8, HX0, -3.2, 8, pave); k.floor(HX1, 2.4, -3.2, 8, pave); k.floor(HX0, HX1, -3.2, HZ0, pave); k.floor(HX0, HX1, HZ1, 8, pave);
-  k.box(0.25, 0.14, 11.2, "#9a9da2", [2.5, 0.07, 2.4]);
-  k.floor(2.6, 14, -12, 9, k.flat(SLATE, 0.4), -0.02);
-  for (let z = -3; z < 9; z += 1.6) k.box(0.08, 0.005, 0.8, "#c9c4a8", [5.2, -0.012, z], undefined, { cast: false });
-  // the theatre front, its doors (lit in gold), the marquee in bulbs
-  const fac = k.tex(mottled("#8a7f78", 11, 0.06), 0.95, [0.4, 0.4]);
-  k.box(8.4, 6.5, 0.4, fac, [-1.6, 3.25, -3.4], undefined, { cast: false });
-  k.box(0.4, 6.5, 6, fac, [2.45, 3.25, -6.4], undefined, { cast: false });
-  for (const x of [-2.3, -0.5, 1.3]) { k.box(1.2, 2.2, 0.1, "#3c3438", [x, 1.1, -3.18]); k.box(1.05, 1.0, 0.05, mm ? k.glow("#f6d590") : k.flat("#6e7480"), [x, 1.55, -3.12]); }
+  // (round 1, 6 Dec 2026: the ground, the fronts, the far side of the avenue and the street's furniture are dressed in
+  // sets/dressed.ts; here stay the things the film's beats stand on: the marquee, the newsstand, the subway entrance,
+  // the lamp, the hydrant, the cab)
+  const HZ1 = 0.8;
+  dressStreet(k, mm);
+  // the marquee in bulbs
   const mq = child(k, [1.4, 3.75, -2.75]);
   mq.box(4.4, 0.18, 1.3, "#4a3d36", [0, -0.5, 0.0]);
   marquee(mq, "采访玛丽莲·梦露的一天", mm, 4.0, 0.68);
-  for (let i = 0; i < 20; i++) mq.ball(0.045, mm ? k.glow("#ffe7a2") : "#7c766c", [-2.1 + i * 0.221, -0.62, 0.62]);
-  // upper floors: windows (lit in gold), a painted vertical blade sign
-  for (let f = 0; f < 3; f++) for (let w = 0; w < 7; w++) k.box(0.55, 0.75, 0.05, mm && (f + w) % 3 ? k.glow("#f2cf7a") : k.flat("#7d8792", 0.35), [-5.0 + w * 1.15, 4.85 + f * 0.8, -3.18]);
+  { const b = new Batch(); for (let i = 0; i < 20; i++) b.ball(0.045, [-2.1 + i * 0.221, -0.62, 0.62]); b.into(mq, mm ? k.glow("#ffe7a2") : "#7c766c"); }
+  // a painted vertical blade sign on the theatre's corner
   k.card(0.5, 2.4, (g, W, H) => { g.fillStyle = "#3a2f2a"; g.fillRect(0, 0, W, H); g.fillStyle = mm ? "#ffe9a8" : "#a89e90"; g.font = `bold ${W * 0.62}px FrSans, sans-serif`; g.textAlign = "center"; "THEATRE".split("").forEach((c, i) => g.fillText(c, W / 2, H * (0.14 + i * 0.125))); }, [2.0, 5.4, -2.95], { ry: -0.25, lit: !mm, ink: true, px: 200 });
-  // shop fronts receding on the left
-  for (let i = 0; i < 4; i++) {
-    const z = -2.6 + i * 2.6, c = ["#7d7470", "#76797e", "#857a6e", "#6f747a"][i];
-    k.box(0.4, 6, 2.5, c, [-5.2, 3, z + 1.2], undefined, { cast: false });
-    k.box(0.1, 1.6, 1.8, mm ? k.glow(["#f6d590", "#ffd88a", "#f2cf7a", "#f6d590"][i]) : k.flat("#9fb0bf", 0.3), [-4.98, 1.3, z + 1.2]);
-    k.box(0.9, 0.08, 2.2, ["#5a6a5a", "#6a5a5a", "#5a5a6a", "#6a6a5a"][i], [-4.6, 2.4, z + 1.2], [0, 0, 0.35]);
-  }
   // THE NEWSSTAND on the left pavement, its front turned toward the walk (and the lens); the vendor at its side
-  newsstand(child(k, [-2.5, 0, 0.3], 0.75));
-  // THE SUBWAY ENTRANCE on the right pavement
-  subwayEntrance(child(k, [1.6, 0, HZ1]), { w: 1.2, d: 2.0, lit: mm });
-  // a street lamp, a hydrant, a mailbox
+  { const ns = child(k, [-2.5, 0, 0.3], 0.75); newsstand(ns); dressNewsstand(ns); }
+  // THE SUBWAY ENTRANCE on the right pavement, with its stairs down to the passage (round 1 note 6)
+  subwayEntrance(child(k, [1.6, 0, HZ1]), { w: 1.2, d: 2.0, lit: mm, stair: subwayStair });
+  // a street lamp, a hydrant
   k.cyl(0.06, 0.08, 4.2, "#2e3034", [2.25, 2.1, 3.4]); k.bar([2.25, 4.1, 3.4], [1.75, 4.25, 3.4], 0.04, "#2e3034");
   k.ball(0.16, mm ? k.glow("#fff0c8") : k.flat("#c9ccd0", 0.4), [1.7, 4.1, 3.4], [1, 1.3, 1]);
-  const hy = child(k, [2.15, 0, -2.0]); hy.cyl(0.11, 0.13, 0.55, "#b8342e", [0, 0.28, 0]); hy.ball(0.12, "#b8342e", [0, 0.56, 0]); hy.cyl(0.04, 0.04, 0.3, "#b8342e", [0, 0.38, 0], [0, 0, Math.PI / 2]);
+  const hy = child(k, [2.43, 0, -0.45]); hy.cyl(0.11, 0.13, 0.55, "#b8342e", [0, 0.28, 0]); hy.ball(0.12, "#b8342e", [0, 0.56, 0]); hy.cyl(0.04, 0.04, 0.3, "#b8342e", [0, 0.38, 0], [0, 0, Math.PI / 2]); hy.cyl(0.14, 0.15, 0.05, "#9a2a26", [0, 0.025, 0]);
   // THE CAB at the kerb (braking in gold)
   taxi(child(k, [3.35, 0, mm ? -2.8 : -5.5], Math.PI + (mm ? -0.08 : 0)), { lit: mm, braking: mm });
-  // the far street: towers (a painted card), the far pedestrians as cut-outs
-  k.card(30, 15, (g, W, H) => {
-    g.fillStyle = mm ? "#5b6176" : "#9aa0a8"; g.fillRect(0, 0, W, H);
-    const cols = ["#7c828c", "#848a92", "#6e747e", "#8a8e96"];
-    for (let i = 0; i < 14; i++) { const x = (i / 14) * W, w = W / 15, h = H * (0.35 + ((i * 37) % 50) / 100); g.fillStyle = cols[i % 4]; g.fillRect(x, H - h, w, h); g.fillStyle = mm ? "#f2cf7a" : "#a9afb7"; for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) if ((r + c + i) % 3) g.fillRect(x + w * (0.15 + c * 0.28), H - h + 20 + r * 30, w * 0.14, 12); }
-  }, [4, 7, -16], { px: 40 });
-  folkCard(k, 6, 1.4, [-1.0, 0.7, -2.7], 9, 3);
-  folkCard(k, 3, 1.35, [4.3, 0.68, -2.2], 3, 5, { ry: -0.3 });
+  // people at the theatre's doors (painted in the cast's own proportions)
+  folkRow(k, 5.2, 1.42, [-1.3, 0.71, -2.78], 7, 3, { back: mm ? 0.15 : 0.6 });
   // THE CROWD: rig extras in winter coats near her; in gold they have turned in and the pack has arrived
   const others: Fig[] = [];
   const walk = (who: string, x: number, z: number, facing: number, gaze = 0): Fig => ({ who, at: [x, 0, z], facing, pose: "walk", expr: "plain", gaze });
@@ -108,7 +85,7 @@ export const p1Street = (k: K): SetDef => {
     for (const [who, x, z] of [["pressShoot", 0.5, 1.75], ["press2", 0.3, 0.25], ["pressShoot", 0.8, -0.85], ["press1", 2.55, 2.0], ["pressShoot", 2.8, 0.35], ["press2", 0.95, -2.1], ["pressShoot", 2.05, -2.2]] as [string, number, number][])
       others.push({ who, at: [x, 0, z], facing: at(x, z), expr: who === "press2" ? "shout" : "plain" });
     for (const [x, y, z, s2] of [[0.62, 1.42, 1.95, 0.55], [2.3, 1.55, -2.1, 0.7], [-1.6, 1.3, -1.2, 0.6]] as [number, number, number, number][]) flashCard(k, [x, y, z], s2);
-    folkCard(k, 3.2, 1.45, [-2.4, 0.72, -1.5], 5, 9, { cam: 2, ry: 0.5 });
+    folkRow(k, 3.2, 1.45, [-2.4, 0.72, -1.5], 5, 9, { cam: 2, ry: 0.5, back: 0.2 });
   }
   // (pass 2, 5 Dec: Jay picked disguise B, the headscarf and dark glasses: it is the default now; "dA" = the scarf alone)
   const herWho = mm ? "herCoatMM" : has(k, "dA") ? "herCoatNJ" : has(k, "dC") ? "herCoatBand" : "herCoatShades";
@@ -127,6 +104,8 @@ export const p1Street = (k: K): SetDef => {
   return {
     group: k.group, her, others, cam,
     sun: { dir: [0.3, 0.8, 0.5], col: mm ? "#ffe2b0" : "#e6ebf2", k: 1.5, hemi: ["#c9d0da", "#6c7279", 1.2], half: 10 },
+    // the subway stairs' own light: the caged lamp half way down, and the passage's glow at the foot
+    lamps: [{ at: [2.0, -0.35, -0.3], col: "#ffe2b0", k: 2.2, dist: 3.2 }, { at: [1.3, -0.7, -2.0], col: "#ffd9a0", k: 3.0, dist: 3.6 }],
     glam: [1.1, 2.7, 3.0],
     bg: mm ? "#3e4258" : "#a7adb5",
   };

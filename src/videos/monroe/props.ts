@@ -6,13 +6,15 @@
 //               over the glass, always facing the lens (k = its strength 0..1); it has no edge and adds nothing where it is black
 //   suitcase    Anna's cheap suitcase (the sets' own: 0.46 x 0.34 x 0.14 m, origin at its foot, its handle on top)
 //   glass       a whiskey glass, a third full (the sets' own, origin at its foot)
+//   scarf       her headscarf, off: a square of pale blue silk caught in the air (0.4 m across, origin at its middle;
+//               k = 0..1 how far it has opened out from a crumple)
 import * as THREE from "three";
 import type { Mats } from "../bt/pbr";
 import { NOINK } from "../../kit/fx/ink";
 import { makeK } from "./sets/kit";
 import { tabloid as tabloidPaper, paintReflection, suitcase as suitcaseBox, glass as glassCup } from "./sets/v8_props";
 
-export type PropName = "flash" | "tabloid" | "reflection" | "suitcase" | "glass";
+export type PropName = "flash" | "tabloid" | "reflection" | "suitcase" | "glass" | "scarf";
 export type PutO = { yaw?: number; pitch?: number; roll?: number; scale?: number; k?: number };
 export type Prop = { group: THREE.Group; put(at: THREE.Vector3 | [number, number, number], o?: PutO): Prop };
 
@@ -38,6 +40,17 @@ export const buildProps = (M: Mats) => {
     tabloid: () => { const g = new THREE.Group(); g.name = "tabloid"; tabloidPaper(makeK(M, "nj", "", g), 0.42, 0.54); return { g }; },
     suitcase: () => { const g = new THREE.Group(); g.name = "suitcase"; suitcaseBox(makeK(M, "nj", "", g)); return { g }; },
     glass: () => { const g = new THREE.Group(); g.name = "glass"; glassCup(makeK(M, "nj", "", g), 0.3); return { g }; },
+    scarf: () => {
+      // a square of silk, folded and flying: two layers of a wavy sheet (the house's flat paint, both sides)
+      const g = new THREE.Group(); g.name = "scarf";
+      const geo = new THREE.PlaneGeometry(0.4, 0.34, 10, 8), pos = geo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i); pos.setZ(i, 0.045 * Math.sin(x * 17 + y * 6) + 0.03 * Math.cos(y * 21 - x * 5)); pos.setY(i, y * (1 - 0.35 * Math.abs(x) / 0.2) + 0.03 * Math.sin(x * 11)); }
+      geo.computeVertexNormals();
+      const mat = M.paint({ color: "#9fb0c8", roughness: 0.8, specular: 0.25, envMapIntensity: 0.9, side: THREE.DoubleSide } as never);
+      const m = new THREE.Mesh(geo, mat); m.castShadow = true; g.add(m);
+      const m2 = new THREE.Mesh(geo, mat); m2.rotation.set(0.5, 0.9, 0.3); m2.scale.setScalar(0.72); m2.position.set(0.05, -0.03, 0.02); g.add(m2);
+      return { g };
+    },
     reflection: () => {
       const g = new THREE.Group(); g.name = "reflection.glow";
       const H = 496, W = Math.round((H * 0.42) / 0.62), full = Math.round((H * 0.9) / 0.62);

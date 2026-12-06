@@ -6,8 +6,15 @@ scripts/kit/day/voice/assemble.py reads: <out>/lines/<id>.wav (48 kHz mono, sile
   python3 scripts/monroe/voice/prep_lines.py <takes dir (fetch_takes.py)> <out dir>
 Only ffmpeg and numpy: the same result in the cloud and on the Mac.
 STAGE (post "stage"): her voice on the stage of the room: a tone and a half lower and a twentieth slower.
-BUILD: both stutters are cut from the start of her own take of "Gimme a whiskey" (TTS cannot stutter): spans of the raw
-take in seconds, with the silences between them."""
+BUILD (no longer used: since the owner's round 1 notes both stutters are takes of their own, run 07; the first cut's were
+cut from the start of her own take of "Gimme a whiskey", and sounded chopped): spans of the raw take in seconds, with
+the silences between them.
+ONSET: the service's character times run late at the start of a take whose text opens with a direction in brackets
+(the direction is given time of its own): by 0.15 to 0.3 s on most takes and by 0.8 s on one (E09 in the first cut:
+its caption came up after 今天的 had been said; the owner's note 26). So the first phrase's times are laid from where
+the take's speech really starts (its level within 20 dB of its peak, held 50 ms) to where that phrase really ends (the
+pause after it, where there is one); the rest of the take is left as the service timed it (mid-take it is within
+0.1 s). A take that opens with a laugh keeps the service's times (the laugh is not the first word)."""
 import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,6 +85,45 @@ def trim(x):
     return y, k0, shift(k1), shift
 
 
+def onset_fix(y, chars, k0, text):
+    """the first phrase's character times, from the speech itself (see ONSET above). y = the trimmed take, chars =
+    [ch, a, b] in the raw take's seconds (the trimmed take starts at k0), text = what was sent (with its direction)"""
+    if re.search(r"\[[^\]]*(laugh|chuckl|giggl)", text or "", re.I): return chars
+    PUNCT = "…，。？！—“”《》·、：,.?!-'\" "
+    spoken = [i for i, c in enumerate(chars) if c[0] not in PUNCT]
+    if not spoken: return chars
+    n = len(y) // HOP
+    db = 20 * np.log10(np.sqrt((y[: n * HOP].reshape(n, HOP) ** 2).mean(1) + 1e-12)); pk = db.max()
+    on = None
+    for i in range(n - 5):
+        if (db[i: i + 5] > pk - 20).all(): on = i * HOP / SR; break
+    if on is None: return chars
+    i0 = spoken[0]; first = chars[i0][1] - k0
+    if first - on < 0.08: return chars
+    # the first phrase: up to the first punctuation mark after a spoken character (or the whole take)
+    i1 = next((i for i in range(i0 + 1, len(chars)) if chars[i][0] in "，。？！…—,.?!" ), len(chars))
+    end_al = chars[i1 - 1][2] - k0                                         # where the service ends the phrase
+    nxt = next((i for i in range(i1, len(chars)) if chars[i][0] not in PUNCT), None)
+    end_real = end_al
+    if nxt is not None:
+        # a real pause (40 dB under the peak for 0.12 s or more) that ends near where the next phrase starts
+        t_next = chars[nxt][1] - k0; quiet = db < pk - 40; i = int(on * SR / HOP)
+        while i < n:
+            if quiet[i]:
+                j = i
+                while j < n and quiet[j]: j += 1
+                a, b = i * HOP / SR, j * HOP / SR
+                if b - a >= 0.12 and b <= t_next + 0.25: end_real = min(end_real, a) if a > on + 0.1 else end_real; break
+                i = j
+            else: i += 1
+    end_real = max(end_real, on + 0.12)
+    f = lambda t: on + (t - first) * (end_real - on) / max(1e-6, end_al - first)
+    out = [list(c) for c in chars]
+    for i in range(i0, i1): out[i][1] = k0 + f(chars[i][1] - k0); out[i][2] = k0 + f(chars[i][2] - k0)
+    for i in range(i0): out[i][1] = out[i][2] = min(out[i][1], k0 + on)
+    return out
+
+
 def build(x, spec):
     """a stutter: spans of the raw take with silences between; returns (samples, chars)"""
     parts = [np.zeros(int(PRE * SR), np.float32)]; chars = []; t = PRE
@@ -110,6 +156,7 @@ def main():
             y, chars = build(x, BUILD[o["build"]]); v0, v1 = 0.0, len(y) / SR; heard = BUILD[o["build"]]["text"]
         else:
             y, k0, k1, shift = trim(x); chars = [[ch, shift(a) , shift(b)] for ch, a, b in chars_of(c)]; v0, v1 = k0, k1; heard = c.get("heard")
+            chars = onset_fix(y, chars, k0, (c.get("lines") or [c.get("text", "")])[0])
         af = None; scale = 1.0
         if o.get("post") == "stage":
             r = 2 ** (STAGE["semitones"] / 12); af = "asetrate=%d,aresample=%d,atempo=%.5f" % (round(SR * r), SR, STAGE["tempo"] / r); scale = 1 / STAGE["tempo"]

@@ -1,5 +1,5 @@
 {
- "note": "采访玛丽莲·梦露的一天 cast (ElevenLabs, eleven_v4). Her voice is a DESIGNED voice (described in words, never cloned from anyone's recordings): the owner picked D out of four on 5 Dec 2026. The reporter keeps the series voice Lin, who also says her two English lines. The New Yorkers are public library voices, chosen from their descriptions on 5 Dec 2026.",
+ "note": "采访玛丽莲·梦露的一天 cast (ElevenLabs, eleven_v4). Her voice is a DESIGNED voice (described in words, never cloned from anyone's recordings): the owner picked D out of four on 5 Dec 2026. The reporter keeps the series voice Lin, who also says her two English lines. The New Yorkers are public library voices, chosen from their descriptions on 5 Dec 2026. The voice upstairs that calls the next name (C07b, round 1 note 14) is Heather Rey, the cast's unused 'mo' voice.",
  "cast": {
   "ji": {"name": "Lin", "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a", "voice_id": "I23uc91tu5zY2PA1tKEN"},
   "je": {"name": "Lin", "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a", "voice_id": "I23uc91tu5zY2PA1tKEN"},
@@ -11,6 +11,7 @@
   "p3": {"name": "Andrew", "owner": "5f9881584d5aaa834c4fe242466342a0d1c4cdf23e0eb90e7874e691b0ee9d22", "voice_id": "QCOsaFukRxK1IUh7WVlM"},
   "fa": {"name": "Dyada", "owner": "2d26f9cbe652aca75011093bf3c9956b70ca64ae060a90970db7b096603ff3f1", "voice_id": "6u6bed4NTCOSBD9afwc7"},
   "tm": {"name": "Tony", "owner": "44782d60ac8f235131ea1db780b2e7431599ab1ae039519e79cc18b03e4a2a2d", "voice_id": "ICwKbPHDHAM3eal5tHEZ"},
-  "mo": {"name": "Heather Rey", "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935", "voice_id": "MnUw1cSnpiLoLhpd3Hqp"}
+  "mo": {"name": "Heather Rey", "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935", "voice_id": "MnUw1cSnpiLoLhpd3Hqp"},
+  "up": {"name": "Heather Rey", "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935", "voice_id": "MnUw1cSnpiLoLhpd3Hqp"}
  }
 }
