@@ -1,144 +1,23 @@
 {
- "id": "thanks-final-01",
+ "id": "monroe-voice-07",
  "own_branch": true,
  "model_prefs": [
   "eleven_v4"
  ],
+ "words": true,
  "items": [
   {
    "type": "dialogue",
-   "name": "qin01_s4242",
+   "name": "A02_a",
    "lang": "zh",
-   "seed": 4242,
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
    "lines": [
     {
-     "text": "[gruff, a little embarrassed] 拍好看点。",
-     "voice": {
-      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
-      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
-      "name": "Haoran"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "qin01_s7171",
-   "lang": "zh",
-   "seed": 7171,
-   "lines": [
-    {
-     "text": "[gruff, a little embarrassed] 拍好看点。",
-     "voice": {
-      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
-      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
-      "name": "Haoran"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "libai02_s4242",
-   "lang": "zh",
-   "seed": 4242,
-   "lines": [
-    {
-     "text": "[very pleased with himself] 早上喝的，叫早酒。",
-     "voice": {
-      "owner": "58791ad7bc6d818a68e8981ab4ccea600a45458a5e4c8c1d032528f2b8c3e6a1",
-      "voice_id": "mZc8T5doZrU7OCI71i3M",
-      "name": "HanBaba"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "libai02_s7171",
-   "lang": "zh",
-   "seed": 7171,
-   "lines": [
-    {
-     "text": "[very pleased with himself] 早上喝的，叫早酒。",
-     "voice": {
-      "owner": "58791ad7bc6d818a68e8981ab4ccea600a45458a5e4c8c1d032528f2b8c3e6a1",
-      "voice_id": "mZc8T5doZrU7OCI71i3M",
-      "name": "HanBaba"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "daiyu25_s4242",
-   "lang": "zh",
-   "seed": 4242,
-   "lines": [
-    {
-     "text": "[cool, raising an eyebrow, a little sardonic] 是单送我一人的，还是别人都有呢？",
-     "voice": {
-      "voice_id": "Dx0qIfXI6Yba6DkPrXr7",
-      "name": "Daiyu H3 (film)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "daiyu25_s7171",
-   "lang": "zh",
-   "seed": 7171,
-   "lines": [
-    {
-     "text": "[cool, raising an eyebrow, a little sardonic] 是单送我一人的，还是别人都有呢？",
-     "voice": {
-      "voice_id": "Dx0qIfXI6Yba6DkPrXr7",
-      "name": "Daiyu H3 (film)"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "romeo36_s4242",
-   "lang": "en",
-   "seed": 4242,
-   "lines": [
-    {
-     "text": "[awestruck, breathless] Did my heart love till now?",
-     "voice": {
-      "owner": "89befade7c13aab22ca8c36dfb1892f659fd750058462eeed6b05ab238204d74",
-      "voice_id": "kmSVBPu7loj4ayNinwWM",
-      "name": "Archie"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "romeo36_s7171",
-   "lang": "en",
-   "seed": 7171,
-   "lines": [
-    {
-     "text": "[awestruck, breathless] Did my heart love till now?",
-     "voice": {
-      "owner": "89befade7c13aab22ca8c36dfb1892f659fd750058462eeed6b05ab238204d74",
-      "voice_id": "kmSVBPu7loj4ayNinwWM",
-      "name": "Archie"
-     }
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "name": "rep29_s4242",
-   "lang": "zh",
-   "seed": 4242,
-   "lines": [
-    {
-     "text": "[warm, sincere] 我会挑一些一直在支持我的老粉。",
+     "text": "[hushed] 我跟了三条街。没有一个人认出她。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -149,16 +28,428 @@
   },
   {
    "type": "dialogue",
-   "name": "rep29_s7171",
+   "name": "A02_b",
    "lang": "zh",
-   "seed": 7171,
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
    "lines": [
     {
-     "text": "[warm, sincere] 我会挑一些一直在支持我的老粉。",
+     "text": "[hushed, excited] 我跟了三条街。没有一个人认出她。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
       "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A10b_a",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[straining, pushing through a crowd] 借过！借过一下！",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "A10b_b",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[out of breath, urgent] 借过！借过一下！",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E09_a",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[softly, sure] 今天，我拍到的是真正的你。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E09_b",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[warmly, simply] 今天，我拍到的是真正的你。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "E09_c",
+   "lang": "zh",
+   "model": "eleven_v4",
+   "seed": 1958,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "今天，我拍到的是真正的你。",
+     "voice": {
+      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+      "voice_id": "I23uc91tu5zY2PA1tKEN",
+      "name": "Lin"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C02_a",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.35
+   },
+   "lines": [
+    {
+     "text": "[nervous, stammering] G... g-gi—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C02_b",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.35
+   },
+   "lines": [
+    {
+     "text": "[nervous, stammering] G... g-gi... gi—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C02_c",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1958,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[stuttering, voice shaking] Gi— g-g-gi— gim—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C02_d",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1959,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[shaky breath] G... [stammers] g-gi— [frustrated sigh]",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C02_e",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1960,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[nervous, stuttering badly] G-g-gimme... gimme a wh— [gives up]",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D02_a",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.35
+   },
+   "lines": [
+    {
+     "text": "[nervous, voice catching] Gi—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D02_b",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[stammers, tense] G-gi—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D02_c",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1958,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[tense, choking on the word] Gim— [swallows]",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "D02_d",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1959,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[nervous, stuttering] Gi... gi—",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C07b_mo_a",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[calling out across a room] Number thirteen! Norma Jeane!",
+     "voice": {
+      "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935",
+      "voice_id": "MnUw1cSnpiLoLhpd3Hqp",
+      "name": "Heather Rey"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C07b_mo_b",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[calling loudly, matter-of-fact] Number thirteen? Norma Jeane?",
+     "voice": {
+      "owner": "eb2542ad3e336d5d4ccecee0483fb924e91414601b1d4da4f24a075fe08a4935",
+      "voice_id": "MnUw1cSnpiLoLhpd3Hqp",
+      "name": "Heather Rey"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C07b_pa_a",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[calling out, gruff] Number thirteen! Norma Jeane!",
+     "voice": {
+      "owner": "b6bc467bfcec8f05df281cfdeb1012c213f18f92ed16ae623b26a3168133ffff",
+      "voice_id": "v54DUrx2qPTkyzeYbsyW",
+      "name": "Uncle Dan"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "C07b_pa_b",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.5
+   },
+   "lines": [
+    {
+     "text": "[calling loudly from far away] Number thirteen! Norma Jeane!",
+     "voice": {
+      "owner": "b6bc467bfcec8f05df281cfdeb1012c213f18f92ed16ae623b26a3168133ffff",
+      "voice_id": "v54DUrx2qPTkyzeYbsyW",
+      "name": "Uncle Dan"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "W_a",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1956,
+   "settings": {
+    "stability": 0.35
+   },
+   "lines": [
+    {
+     "text": "[whispering quickly to herself, monotone, rehearsing] Gimme a whiskey. Ginger ale on the side. And don't be stingy, baby. Gimme a whiskey. Ginger ale on the side. And don't be stingy, baby.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "W_b",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1957,
+   "settings": {
+    "stability": 0.35
+   },
+   "lines": [
+    {
+     "text": "[whispers under her breath, rushing, memorising] Gimme a whiskey... ginger ale on the side... and don't be... and don't be stingy, baby. Gimme a whiskey... ginger ale on the side.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "W_c",
+   "lang": "en",
+   "model": "eleven_v4",
+   "seed": 1958,
+   "settings": {
+    "stability": 0.3
+   },
+   "lines": [
+    {
+     "text": "[barely audible whisper, mumbling fast] Gimme a whiskey, ginger ale on the side, and don't be stingy, baby. Gimme a whiskey, ginger ale on the side, and don't be stingy, baby.",
+     "voice": {
+      "voice_id": "4eqe9MMnOZ2rpFS2Sooy",
+      "name": "Lead D 1950s LA (film)"
      }
     }
    ]
