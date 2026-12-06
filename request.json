@@ -1,5 +1,5 @@
 {
-  "id": "thanks-v3-04",
+  "id": "thanks-v3-05",
   "own_branch": true,
   "model_prefs": [
     "eleven_v4"
@@ -7,12 +7,12 @@
   "items": [
     {
       "type": "dialogue",
-      "name": "rep30c_s4242",
+      "name": "rep12d_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[warm, inviting] 想要一个的话，欢迎加入我们的感恩群。",
+          "text": "[caught out, a small laugh] 被你们发现了，电池电量是进度条。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -23,12 +23,44 @@
     },
     {
       "type": "dialogue",
-      "name": "rep30c_s7171",
+      "name": "rep12d_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[warm, inviting] 想要一个的话，欢迎加入我们的感恩群。",
+          "text": "[caught out, a small laugh] 被你们发现了，电池电量是进度条。",
+          "voice": {
+            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+            "voice_id": "I23uc91tu5zY2PA1tKEN",
+            "name": "Lin"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "name": "rep19d_s4242",
+      "lang": "zh",
+      "seed": 4242,
+      "lines": [
+        {
+          "text": "[gentle, determined] 你们投稿的人物，我一个一个慢慢拍。",
+          "voice": {
+            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
+            "voice_id": "I23uc91tu5zY2PA1tKEN",
+            "name": "Lin"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "name": "rep19d_s7171",
+      "lang": "zh",
+      "seed": 7171,
+      "lines": [
+        {
+          "text": "[gentle, determined] 你们投稿的人物，我一个一个慢慢拍。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
