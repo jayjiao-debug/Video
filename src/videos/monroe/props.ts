@@ -6,6 +6,7 @@
 //               over the glass, always facing the lens (k = its strength 0..1); it has no edge and adds nothing where it is black
 //   suitcase    Anna's cheap suitcase (the sets' own: 0.46 x 0.34 x 0.14 m, origin at its foot, its handle on top)
 //   glass       a whiskey glass, a third full (the sets' own, origin at its foot)
+//   list        the sign-in list on a clipboard (0.17 x 0.23 m, the paper on its +z face, origin at its middle)
 //   scarf       her headscarf, off: a square of pale blue silk caught in the air (0.4 m across, origin at its middle;
 //               k = 0..1 how far it has opened out from a crumple)
 import * as THREE from "three";
@@ -14,7 +15,7 @@ import { NOINK } from "../../kit/fx/ink";
 import { makeK } from "./sets/kit";
 import { tabloid as tabloidPaper, paintReflection, suitcase as suitcaseBox, glass as glassCup } from "./sets/v8_props";
 
-export type PropName = "flash" | "tabloid" | "reflection" | "suitcase" | "glass" | "scarf";
+export type PropName = "flash" | "tabloid" | "reflection" | "suitcase" | "glass" | "scarf" | "list";
 export type PutO = { yaw?: number; pitch?: number; roll?: number; scale?: number; k?: number };
 export type Prop = { group: THREE.Group; put(at: THREE.Vector3 | [number, number, number], o?: PutO): Prop };
 
@@ -40,6 +41,12 @@ export const buildProps = (M: Mats) => {
     tabloid: () => { const g = new THREE.Group(); g.name = "tabloid"; tabloidPaper(makeK(M, "nj", "", g), 0.42, 0.54); return { g }; },
     suitcase: () => { const g = new THREE.Group(); g.name = "suitcase"; suitcaseBox(makeK(M, "nj", "", g)); return { g }; },
     glass: () => { const g = new THREE.Group(); g.name = "glass"; glassCup(makeK(M, "nj", "", g), 0.3); return { g }; },
+    list: () => {
+      const g = new THREE.Group(); g.name = "list"; const K = makeK(M, "nj", "", g);
+      K.box(0.17, 0.23, 0.008, "#7a5a3c", [0, 0, 0]); K.box(0.07, 0.026, 0.014, K.flat("#b9bdc2", 0.4), [0, 0.104, 0.004]);
+      K.card(0.15, 0.2, (c, W, H) => { c.fillStyle = "#ece6d6"; c.fillRect(0, 0, W, H); c.fillStyle = "#6a6470"; for (let l = 0; l < 13; l++) c.fillRect(W * 0.1, H * (0.1 + l * 0.064), W * (0.5 + 0.25 * ((l * 7) % 3) / 2), H * 0.012); c.strokeStyle = "#2a2430"; c.lineWidth = 3; c.strokeRect(0, 0, W, H); }, [0, -0.008, 0.0055], { lit: true, ink: true, px: 700 });
+      return { g };
+    },
     scarf: () => {
       // a square of silk, folded and flying: two layers of a wavy sheet (the house's flat paint, both sides)
       const g = new THREE.Group(); g.name = "scarf";

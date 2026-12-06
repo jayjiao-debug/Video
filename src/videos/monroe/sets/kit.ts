@@ -36,6 +36,9 @@ export type SetDef = {
   lamps?: { at: V3; col: string; k: number; dist: number }[];
   /** grade hints for tools/grade.py (written to the log): blur strength, darken, the spot's screen centre */
   grade?: Record<string, number | string>;
+  /** a living set: the film hands it numbers by name each frame (places.ts: any set param the place itself does not
+   *  know; the train's `ride` = metres run, the stairwell's `door` = how far the door upstairs stands open) */
+  param?: (name: string, v: number) => void;
 };
 
 // --------------------------------------------------------------------------------------------- painting

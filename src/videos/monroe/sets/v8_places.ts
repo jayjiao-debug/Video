@@ -13,6 +13,9 @@ import { child, mottled, paint, paintFolk, rgba, shade, boards, rng, type K, typ
 import { marquee, speedGraphic } from "./props";
 import { newsstand, subwayEntrance, taxi, tabloid, strap, ceilingFan, paintAd, paintReflection, signInSheet, paperCup, workLight, whiskey, glass, suitcase, doorFlat, foldingChair, haze, paintHer } from "./v8_props";
 import { Batch, dressStreet, dressNewsstand, subwayStair, folkRow } from "./dressed";
+import { trainCar } from "./train";
+import { dressStairwell } from "./stairwell";
+import { hallFloor, dressHall, stageFlat, playTable, chairInto, paintBacks } from "./hall";
 
 const SLATE = "#5d636b";
 const has = (k: K, w: string) => k.opt.split("-").includes(w);
@@ -120,50 +123,8 @@ export const p2Subway = (k: K): SetDef => {
   const angle = has(k, "reflect") ? "reflect" : "strap";
   // the hands that hold a strap (world): those straps hang down to the hand
   const hold: V3[] = angle === "strap" ? [[0.5, 1.14, -4.45], [-0.5, 1.15, -5.07]] : [[0.5, 1.14, -3.72]];
-  const Z0 = -6, Z1 = 3.5, X = 1.2, TOP = 2.0;
-  const chromeM = k.flat("#c9ccd2", 0.3);
-  k.floor(-X, X, Z0, Z1, k.tex(paint(256, 256, (g, W, H) => { g.fillStyle = "#5a5652"; g.fillRect(0, 0, W, H); g.fillStyle = "#4a4643"; for (let i = 0; i < 16; i++) g.fillRect(0, i * H / 16, W, H / 32); }, true), 0.8, [1, 1]));
-  const lower = k.flat("#4f6e5c"), upper = k.flat("#d9dcc4"), ceil = k.flat("#e9e6d6");
-  // the side walls: a dark green dado, cream above, black windows cut in as panels, and the ceiling with its coves
-  for (const s of [-1, 1]) {
-    k.box(0.08, 0.85, Z1 - Z0, lower, [s * X, 0.425, (Z0 + Z1) / 2], undefined, { cast: false });
-    k.box(0.08, TOP - 0.85, Z1 - Z0, upper, [s * X, 0.85 + (TOP - 0.85) / 2, (Z0 + Z1) / 2], undefined, { cast: false });
-    k.box(0.5, 0.06, Z1 - Z0, ceil, [s * (X - 0.2), TOP + 0.08, (Z0 + Z1) / 2], [0, 0, s * 0.5], { cast: false });
-    for (let z = Z0 + 0.7; z < Z1 - 0.4; z += 1.2) {
-      const isMine = angle === "reflect" && s > 0 && Math.abs(z - (-4.1)) < 0.1;
-      if (isMine) k.card(0.9, 0.62, paintReflection, [s * (X - 0.045), 1.2, z + 0.45], { ry: -s * Math.PI / 2, px: 400 });
-      else k.box(0.02, 0.62, 0.9, k.flat("#14151a", 0.15), [s * (X - 0.045), 1.2, z + 0.45], undefined, { cast: false });
-      k.box(0.03, 0.05, 0.96, chromeM, [s * (X - 0.05), 0.87, z + 0.45]); k.box(0.03, 0.05, 0.96, chromeM, [s * (X - 0.05), 1.53, z + 0.45]);
-    }
-    // the ad cards on the cove (one card per bay)
-    for (let i = 0, z = Z0 + 0.5; z < Z1 - 0.5; z += 0.85, i++) k.card(0.78, 0.24, (g, W, H) => paintAd(g, W, H, i + (s > 0 ? 3 : 0)), [s * (X - 0.1), 1.8, z + 0.4], { ry: -s * Math.PI / 2, rx: 0, lit: true, ink: true, px: 300 }).rotateX(-0.0);
-    // the long bench (yellow cane) with its back on the wall
-    const cane = k.tex(paint(128, 128, (g, W, H) => { g.fillStyle = "#c9a45e"; g.fillRect(0, 0, W, H); g.strokeStyle = "#a8844a"; g.lineWidth = 2; for (let i = 0; i < W; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 8, H); g.stroke(); g.beginPath(); g.moveTo(i + 8, 0); g.lineTo(i, H); g.stroke(); } }, true), 0.9, [4, 1]);
-    for (const [za, zb] of [[Z0 + 0.25, -2.3], [-1.3, Z1]] as [number, number][]) {
-      k.box(0.42, 0.06, zb - za, cane, [s * (X - 0.27), 0.42, (za + zb) / 2], undefined, { r: 0.02 });
-      k.box(0.08, 0.42, zb - za, cane, [s * (X - 0.08), 0.68, (za + zb) / 2], [0, 0, -s * 0.12], { r: 0.02 });
-      k.box(0.36, 0.38, zb - za, "#3a4a40", [s * (X - 0.27), 0.19, (za + zb) / 2], undefined, { cast: false });
-    }
-    // the sliding doors (rubber edges) in the gap between the benches
-    for (const dz of [-2.0, -1.6]) { k.box(0.04, 1.8, 0.4, k.flat("#8a9488", 0.5), [s * (X - 0.02), 0.9, dz]); k.box(0.02, 0.6, 0.28, k.flat("#14151a", 0.15), [s * (X - 0.05), 1.25, dz]); }
-    k.box(0.05, 1.8, 0.03, "#1e1c22", [s * (X - 0.04), 0.9, -1.8]);
-    // the rail with straps
-    k.bar([s * 0.5, 1.66, Z0 + 0.2], [s * 0.5, 1.66, Z1], 0.018, chromeM);
-    for (let z = Z0 + 0.45; z < Z1; z += 0.34) if (!hold.some(([hx, , hz]) => Math.abs(hx - s * 0.5) < 0.2 && Math.abs(hz - z) < 0.17)) strap(child(k, [s * 0.5, 1.4, z]), 0.15);
-    for (const [hx, hy, hz] of hold) if (Math.abs(hx - s * 0.5) < 0.2) strap(child(k, [s * 0.5, hy - 0.07, hz]), 1.66 - hy - 0.05);
-  }
-  k.box(2 * X, 0.05, Z1 - Z0, ceil, [0, TOP + 0.2, (Z0 + Z1) / 2], undefined, { cast: false });
-  // the end wall and its door with the black window
-  k.box(2 * X, TOP + 0.2, 0.08, upper, [0, (TOP + 0.2) / 2, Z0], undefined, { cast: false });
-  k.box(2 * X, 0.85, 0.09, lower, [0, 0.425, Z0 + 0.005], undefined, { cast: false });
-  k.box(0.62, 1.82, 0.04, k.flat("#8a9488", 0.5), [0, 0.91, Z0 + 0.06]); k.box(0.36, 0.56, 0.02, k.flat("#14151a", 0.15), [0, 1.3, Z0 + 0.09]);
-  k.box(0.06, 0.12, 0.04, chromeM, [0.24, 0.95, Z0 + 0.09]);
-  k.card(0.55, 0.14, (g, W, H) => { g.fillStyle = "#f2efe4"; g.fillRect(0, 0, W, H); g.fillStyle = "#2a2430"; g.font = `bold ${H * 0.55}px FrSans, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NO SMOKING", W / 2, H * 0.55); }, [-0.72, 1.7, Z0 + 0.06], { lit: true, ink: true, px: 400 });
-  // the poles, the fans, the bulbs
-  for (let z = Z0 + 1.3; z < Z1; z += 2.3) for (const s of [-1, 1]) k.cyl(0.022, 0.022, TOP + 0.2, chromeM, [s * 0.62, (TOP + 0.2) / 2, z], undefined, 12);
-  for (let z = Z0 + 1.6; z < Z1; z += 2.4) ceilingFan(child(k, [0, TOP + 0.18, z]));
-  const lamps: SetDef["lamps"] = [];
-  for (let z = Z0 + 0.5; z < Z1; z += 1.2) { k.cyl(0.03, 0.03, 0.05, "#3a3a40", [0, TOP + 0.15, z], undefined, 10); k.ball(0.045, k.glow("#fff2d0"), [0, TOP + 0.09, z]); if (z > -5.8 && z < 1) lamps.push({ at: [0, TOP - 0.05, z], col: "#ffe2b0", k: 1.4, dist: 2.6 }); }
+  // (the car itself, and the tunnel and the station that go by outside it: sets/train.ts, rebuilt for round 1)
+  const car = trainCar(k, hold), lamps = car.lamps;
   // passengers: seated both sides, a few standing at the straps (winter coats, hats), facing across or up the car
   const sitL = (who: string, z: number, f = 0): Fig => ({ who, at: [-0.88, 0, z], facing: Math.PI / 2 + f, seat: 0.45, expr: "plain", gaze: 0.2 });
   const sitR = (who: string, z: number, f = 0): Fig => ({ who, at: [0.88, 0, z], facing: -Math.PI / 2 + f, seat: 0.45, expr: "plain", gaze: -0.2 });
@@ -174,7 +135,9 @@ export const p2Subway = (k: K): SetDef => {
     others.push({ who: "tabloidMan", at: [-0.28, 0, -4.15], facing: 0.15, pose: "hold", hands: [[-0.48, 0.8, -3.8], [-0.08, 0.8, -3.8]], expr: "talk", gaze: 0.5 });
     others.push(sitL("pedW", -4.9, 0.4), sitL("pedA", -3.9, 0.3), sitL("pedW3", -2.9), sitR("pedW2", -5.3, 0.3));
     others.push({ who: "pedD", at: [-0.72, 0, -5.1], facing: 0.4, pose: "hold", hands: [[-0.5, 1.15, -5.07], null], expr: "plain" }, sitL("pedB", -5.5, 0.5));
-    if (!has(k, "film")) tabloid(child(k, [-0.28, 0.8, -3.78], 0.15), 0.42, 0.54);   // (the film opens its own tabloid prop in his hands: opt "strap-film")
+    if (!has(k, "film")) tabloid(child(k, [-0.28, 0.8, -3.78], 0.15), 0.42, 0.54);
+    // (the film's reflection of her stands beyond the corner window: shots/segB.ts; the strap its hand holds, mirrored with it)
+    if (has(k, "film")) strap(child(k, [1.36, 1.07, -5.54]), 0.5);   // (the film opens its own tabloid prop in his hands: opt "strap-film")
     cam = { pos: [-0.35, 1.05, -1.45], look: [0.3, 0.74, -5.5], fov: 46 };
   } else {
     her = { who: "herCoatNJ", at: [0.5, 0, -3.42], facing: 1.75, pose: "hold", hands: [null, [0.5, 1.14, -3.72]], expr: "plain", gaze: 0.7 };
@@ -182,7 +145,7 @@ export const p2Subway = (k: K): SetDef => {
     cam = { pos: [-0.62, 1.3, -1.65], look: [1.0, 1.08, -3.6], fov: 42 };
   }
   return {
-    group: k.group, her, others, cam, lamps,
+    group: k.group, her, others, cam, lamps, param: car.param,
     sun: { dir: [0.1, 1, 0.25], col: "#ffe8c8", k: 1.1, hemi: ["#f2e2c4", "#4a4643", 1.1], half: 7 },
     bg: "#14151a",
   };
@@ -310,33 +273,21 @@ export const p3Church = (k: K): SetDef => {
 // cups on the fourth step. "low": she sits on the third step, we look up from the bottom. "sheet": she stands at it.
 export const p4Stairs = (k: K): SetDef => {
   const angle = has(k, "sheet") ? "sheet" : "low", X = 0.52, RISE = 0.2, RUN = 0.25, N = 12, TOPZ = -N * RUN;
-  const plaster = (seed: number) => k.tex(paint(512, 512, (g, W, H) => {
-    g.fillStyle = "#cfc6a8"; g.fillRect(0, 0, W, H);
-    const r = rng(seed);
-    for (let i = 0; i < 10; i++) { const x = W * r(), y = H * r(), rr = W * (0.1 + 0.15 * r()); const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, rgba("#b8ae90", 0.5)); gr.addColorStop(1, rgba("#b8ae90", 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-    // a few big peeled patches: the older green paint and the grey plaster under it (soft edges, no pits)
-    for (let i = 0; i < 4; i++) { const x = W * r(), y = H * r(), w = W * (0.12 + 0.12 * r()), h = H * (0.06 + 0.08 * r()); g.fillStyle = i % 2 ? "#8fa08a" : "#a8a49a"; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + w * 0.6, y - h * 0.4, x + w, y + h * 0.2, x + w * 0.8, y + h); g.bezierCurveTo(x + w * 0.4, y + h * 1.3, x - w * 0.1, y + h * 0.9, x, y); g.fill(); g.strokeStyle = rgba("#7a7462", 0.6); g.lineWidth = 2; g.stroke(); }
-  }, true), 0.95, [0.28, 0.3]);
-  const wallL = plaster(61), wallR = plaster(62);
-  // the hall floor at the foot, the walls, the slanted ceiling over the flight
+  // (round 1 note 15: the walls, the ceiling, the stringers and the handrail, the wear on the steps, the things on
+  // the walls and the real door at the top are dressed in sets/stairwell.ts; here stay the flight itself, the bulb,
+  // the sheet and the cups)
   k.floor(-X, X, 0, 2.2, k.tex(boards("#6a4a32", 4, 63), 0.85, [1, 2]));
-  k.wall(-X, 2.2, -X, TOPZ - 1.0, 0, 3.6, wallL, 0.1); k.wall(X, TOPZ - 1.0, X, 2.2, 0, 3.6, wallR, 0.1);
-  k.box(2 * X, 0.06, 6.2, "#b9b094", [0, 3.62, -1.2], undefined, { cast: false });
+  const dress = dressStairwell(k, { X, RISE, RUN, N, H: 3.6, Z0: TOPZ - 1.0, Z1: 2.2 });
   // the steps: treads with a worn middle, risers, a stringer each side; the handrail on the right wall
   const tread = k.tex(boards("#7a5638", 3, 64), 0.8, [1, 1]);
   for (let i = 0; i < N; i++) {
     const top = (i + 1) * RISE, zf = -i * RUN;
     k.box(2 * X - 0.02, RISE, RUN + 0.03, "#5e4230", [0, top - RISE / 2, zf - RUN / 2], undefined, { cast: false });
     k.box(2 * X - 0.02, 0.03, RUN + 0.04, tread, [0, top, zf - RUN / 2 + 0.01]);
-    k.box(0.36, 0.005, RUN * 0.8, "#93704e", [0, top + 0.017, zf - RUN / 2], undefined, { cast: false });
   }
-  for (const s2 of [-1, 1]) k.bar([s2 * (X - 0.04), 0.1, 0.05], [s2 * (X - 0.04), N * RISE + 0.1, TOPZ], 0.035, "#4e3626");
   // the landing at the top and the door open on the warm room (light and the backs of chairs, painted)
   const LY = N * RISE;
   k.box(2 * X, 0.06, 1.0, tread, [0, LY - 0.03, TOPZ - 0.5]);
-  k.box(2 * X, 3.6 - LY, 0.1, wallL, [0, LY + (3.6 - LY) / 2, TOPZ - 1.0], undefined, { cast: false });
-  k.card(0.7, 1.15, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#fff0cc"); gr.addColorStop(1, "#f2d29a"); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = "rgba(120,90,60,0.55)"; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(W * (0.15 + i * 0.25), H * 0.62, W * 0.09, 0, 7); g.fill(); g.fillRect(W * (0.08 + i * 0.25), H * 0.7, W * 0.14, H * 0.3); } }, [0.12, LY + 0.6, TOPZ - 0.94], { px: 200 });
-  k.box(0.08, 1.25, 0.12, "#5a3e2a", [-0.27, LY + 0.62, TOPZ - 0.93]); k.box(0.08, 1.25, 0.12, "#5a3e2a", [0.51, LY + 0.62, TOPZ - 0.93]); k.box(0.86, 0.08, 0.12, "#5a3e2a", [0.12, LY + 1.27, TOPZ - 0.93]);
   // the bare bulb on its cord
   const BZ = -1.5, BY = 2.75;
   k.bar([0, 3.6, BZ], [0, BY + 0.08, BZ], 0.006, "#2a2430"); k.cyl(0.025, 0.025, 0.06, "#3a3a40", [0, BY + 0.06, BZ], undefined, 10); k.ball(0.05, k.glow("#fff4dc"), [0, BY, BZ], [1, 1.25, 1]);
@@ -344,7 +295,7 @@ export const p4Stairs = (k: K): SetDef => {
   signInSheet(child(k, [-X + 0.052, 1.22, 0.55], Math.PI / 2, 1.1));
   // the two paper cups on the fourth step, right (both angles; pass 3: no Maureen on the stairs in "low" any more)
   for (const [x, z] of [[0.28, -0.82], [0.36, -0.9]] as [number, number][]) paperCup(child(k, [x, 4 * RISE + 0.015, z]));
-  const lamps: SetDef["lamps"] = [{ at: [0, BY - 0.1, BZ], col: "#ffe2b0", k: 2.6, dist: 4.5 }, { at: [0.1, LY + 0.7, TOPZ - 0.6], col: "#ffd9a0", k: 3.5, dist: 4 }];
+  const lamps: SetDef["lamps"] = [{ at: [0, BY - 0.1, BZ], col: "#ffe2b0", k: 2.6, dist: 4.5 }];   // (the door's own lamp is in sets/stairwell.ts: it follows the door)
   let her: Fig, cam: SetDef["cam"];
   const others: Fig[] = [];
   if (angle === "low") {
@@ -357,7 +308,7 @@ export const p4Stairs = (k: K): SetDef => {
     cam = { pos: [0.38, 1.28, 0.72], look: [-0.46, 1.16, 0.53], fov: 50 };
   }
   return {
-    group: k.group, her, others, cam, lamps,
+    group: k.group, her, others, cam, lamps, param: dress.param,
     sun: { dir: [0.1, 0.8, -0.6], col: "#ffe6c0", k: 0.7, hemi: ["#e9dcc0", "#5e4230", 0.8], half: 5 },
     bg: "#2a2420",
   };
@@ -370,8 +321,10 @@ export const p4Stairs = (k: K): SetDef => {
 // a stand. Cigarette haze. The near rows are rig figures (backs to us), the far rows painted. We stand at the back
 // wall (z 4.8). "back": wide over the heads; "play": the playing area, medium.
 export const p5Hall = (k: K): SetDef => {
-  const angle = has(k, "play") ? "play" : "back";
-  k.floor(-4, 4, -5.2, 5.2, k.tex(boards("#9a7450", 7, 51), 0.9, [0.4, 0.4]));
+  const angle = has(k, "play") ? "play" : "back", film = has(k, "film");
+  // (the film, round 1 notes 17 and 18: the room is dressed by sets/hall.ts: the floor, the end wall, the flat and its door, the table, the chairs, the painted rows)
+  k.floor(-4, 4, -5.2, 5.2, film ? hallFloor(k) : k.tex(boards("#9a7450", 7, 51), 0.9, [0.4, 0.4]));
+  if (film) dressHall(k);
   const pl = k.tex(mottled("#b3a890", 52, 0.06), 0.95, [0.3, 0.3]);
   k.wall(-4, 5.2, -4, -5.2, 0, 4.6, pl); k.wall(4, -5.2, 4, 5.2, 0, 4.6, pl); k.wall(-4, -5.2, 4, -5.2, 0, 4.6, pl); k.wall(4, 5.2, -4, 5.2, 0, 4.6, pl);
   k.box(8, 0.12, 10.4, "#9e9480", [0, 4.66, 0], undefined, { cast: false });
@@ -384,17 +337,24 @@ export const p5Hall = (k: K): SetDef => {
   // a radiator on the right wall
   k.box(0.18, 0.6, 1.0, "#c9c2b4", [3.82, 0.35, 1.0], undefined, { r: 0.04 });
   // THE PLAYING AREA: the door flat, the table, two chairs, the bottle and glasses, the suitcase, the work light
-  doorFlat(child(k, [-0.7, 0, -4.55]), { w: 2.4, h: 2.3, open: has(k, "film") ? 2.6 : 0 });   // (the film: the door stands wide open, swung back toward the flat; she walks in through it with her case)
+  if (film) stageFlat(child(k, [-0.7, 0, -4.55]), 2.45); else doorFlat(child(k, [-0.7, 0, -4.55]), { w: 2.4, h: 2.3, open: 0 });   // (the film: the door stands wide open, swung back toward the flat; she walks in through it with her case)
   const tb = child(k, [0.35, 0, -3.55]);
-  tb.box(0.9, 0.04, 0.6, "#6a4a32", [0, 0.62, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.bar([sx * 0.4, 0, sz * 0.25], [sx * 0.4, 0.62, sz * 0.25], 0.018, "#4e3626");
+  if (film) playTable(tb); else { tb.box(0.9, 0.04, 0.6, "#6a4a32", [0, 0.62, 0]); for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.bar([sx * 0.4, 0, sz * 0.25], [sx * 0.4, 0.62, sz * 0.25], 0.018, "#4e3626"); }
+  // (the film: every chair goes into two batches, one mesh of wood and one of iron)
+  const chWood = new Batch(), chIron = new Batch();
+  const chair = (at: V3, ry: number, coat?: string) => {
+    if (!film) { foldingChair(child(k, at, ry), coat); return; }
+    chairInto(chWood, chIron, at, ry); if (coat) child(k, at, ry).box(0.42, 0.45, 0.08, coat, [0, 0.58, -0.24], [0.15, 0, 0], { r: 0.04 });
+  };
   whiskey(child(k, [0.45, 0.64, -3.6])); if (!has(k, "film")) glass(child(k, [0.18, 0.64, -3.45]), 0.35); glass(child(k, [0.6, 0.64, -3.38]), 0);   // (the film: her glass is its own prop: she drinks from it)
   // (pass 2: the right-hand chair moved behind the table for Maureen; it stood at the right end, out of the play frame)
-  foldingChair(child(k, [has(k, "film") ? 0.3 : -0.02, 0, -3.98], -0.25)); foldingChair(child(k, [-0.42, 0, -3.66], Math.PI / 2 + 0.25)); // (and the left one 17 cm out, clear of her knees; was -0.25, -3.55) (the film: her partner sits 32 cm further along the table: she sits down too, and two heads need the room)
+  chair([film ? 0.3 : -0.02, 0, -3.98], -0.25); chair([-0.42, 0, -3.66], Math.PI / 2 + 0.25); // (and the left one 17 cm out, clear of her knees; was -0.25, -3.55) (the film: her partner sits 32 cm further along the table: she sits down too, and two heads need the room)
   if (!has(k, "film")) suitcase(child(k, [-0.95, 0, -3.15], 0.3));   // (the film: she carries it in: its own prop)
   workLight(child(k, [1.3, 0, -4.2], -0.55), { h: 2.15 });
   // THE CHAIRS packed to the walls: seven rows of eleven, an aisle on the right
   const rowZ = (r: number) => -1.7 + r * 0.82, colX = (c: number) => -3.55 + c * 0.6 + (c > 8 ? 0.3 : 0);
-  for (let r = 0; r < 7; r++) for (let c = 0; c < 11; c++) foldingChair(child(k, [colX(c), 0, rowZ(r)], Math.PI), (r * 11 + c) % 9 === 4 ? "#5a5a52" : undefined);
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 11; c++) chair([colX(c), 0, rowZ(r)], Math.PI, (r * 11 + c) % 9 === 4 ? "#5a5a52" : undefined);
+  chWood.into(k, "#8a6a4a"); chIron.into(k, "#4a3a2c");
   // the audience: rig figures in the two rows nearest us, painted backs in the rows in front of them
   const others: Fig[] = [];
   const crowd = ["pedA", "pedW", "pedC", "pedW3", "pedB", "pedW2", "pedD"], R0 = angle === "back" ? 5 : 0;
@@ -414,7 +374,12 @@ export const p5Hall = (k: K): SetDef => {
   };
   const lastPainted = angle === "back" ? 5 : 7;
   if (angle === "back") for (const c of [0, 1, 9, 10]) others.push({ who: crowd[(c + 2) % crowd.length], at: [colX(c), 0, rowZ(6)], facing: Math.PI, seat: 0.46, expr: "plain" });
-  for (let r = angle === "back" ? 0 : 1; r < lastPainted; r++) k.card(7.2, 0.8, (g, W, H) => backs(g, W, H, 11, 70 + r), [-0.3, 0.88, rowZ(r) + 0.05], { px: 110, alpha: true, lit: true });
+  for (let r = angle === "back" ? 0 : 1; r < lastPainted; r++) {
+    if (!film) { k.card(7.2, 0.8, (g, W, H) => backs(g, W, H, 11, 70 + r), [-0.3, 0.88, rowZ(r) + 0.05], { px: 110, alpha: true, lit: true }); continue; }
+    // (the film: the painted rows at the cast's own size, one to a chair; the chairs with a coat over the back stay empty)
+    const xs: number[] = []; for (let c = 0; c < 11; c++) xs.push((r * 11 + c) % 9 === 4 ? -1 : (colX(c) + 3.9) / 7.2);
+    k.card(7.2, 0.9, (g, W, H) => paintBacks(g, W, H, xs, 70 + r, 0.19 * 150, (1.32 - 1.03) * 150), [-0.3, 0.87, rowZ(r) + 0.05], { px: 150, alpha: true, lit: true });
+  }
   // the cigarette haze
   haze(k, 8, 1.6, [0, 2.5, -1.0], 0.1); haze(k, 6, 1.4, [0.4, 2.2, -3.0], 0.09);
   const lamps: SetDef["lamps"] = [{ at: [1.15, 2.25, -3.95], col: "#fff4e0", k: 9, dist: 6 }];

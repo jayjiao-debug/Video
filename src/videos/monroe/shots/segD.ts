@@ -39,7 +39,7 @@ import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put,
 const S = seg("D");
 const RM = (x: number, z: number, y = 0) => at("room", x, y, z);
 const {
-  d02, e02, d03, ginger, d04, baby, e04,
+  d02, e02, d03, ginger, e03, d04, stingy, baby, e04,
   OPEN, HUSH, HUSHED, DUCK, FRONT, ENTER, MARK, THUD, STUCK, CREAK, NOSE, BEGIN, ONE, TWO, STOP, DRAINED, OPENS,
   TOCHAIR, SITS, SAT, GLASS, SIP, SIPPED, DOWN, TALKS, TALKED, OURS, CLAP1, CLAP2, ROOM, BLACK,
 } = BD;
@@ -93,8 +93,11 @@ const KEYS_FRONT: ShotKey[] = [
   // she comes to her mark: the lens goes with her, and holds, all of her in it, small on the boards: the stuck line,
   // the gold, the two seconds, the two lines
   { f: MARK + 2, pos: PLAY, at: herHead, sx: 540, sy: 700, fov: 57 },
-  { f: TOCHAIR, pos: PLAY, at: herHead, sx: 540, sy: 700, fov: 57 },
-  // to the table: the lens goes with her: she and her partner
+  { f: OPENS - 4, pos: PLAY, at: herHead, sx: 540, sy: 700, fov: 57 },
+  // (round 1 note 20) she has found it: the lens leans in on her, slowly, through the first line, and stays there
+  { f: ginger, pos: PLAY, at: herHead, sx: 540, sy: 690, fov: 37 },
+  { f: TOCHAIR, pos: PLAY, at: herHead, sx: 540, sy: 690, fov: 37 },
+  // to the table: the lens goes with her and opens again: she and her partner
   { f: SAT + 4, pos: PLAY, at: TWOSHOT, sx: 540, sy: 790, fov: 57 },
   // the one slow push, as they play: to her; it is there when she stops; and it does not move again
   // (her face a little right of the middle: her partner stays out of the frame's right edge)
@@ -118,7 +121,8 @@ const herFace = (f: number): RigState["expr"] =>
               : f < e04 + 12 ? WRY                            // "…baby."
                 : f < TALKS + 26 ? face("plain") : f < CLAP1 ? SOFT
                   : f < ROOM + 4 ? STARTLED                   // one clap. Another
-                    : CAUGHT;                                 // the whole room. She does not smile: caught
+                    : f < ROOM + 44 ? CAUGHT                  // the whole room. She does not know what to do with it: caught
+                      : WRY;                                  // (round 1 note 22) ...and then, under a long blink, she lets a little of it in: bittersweet
 
 export const SEG: Segment = {
   id: "D", from: S.from, to: S.to,
@@ -171,7 +175,21 @@ export const SEG: Segment = {
     // it begins: her right hand goes to the knot under her chin... and comes down again
     const knot = ky(f, [[BEGIN + 2, 0], [BEGIN + 12, 1], [STOP + 2, 1], [STOP + 14, 0]]);
     if (knot > 0.01) right = (f < STOP ? rel(p, fc, -0.05, 0.6, 0.14) : hang(p, fc, 0)).lerp(rel(p, fc, -0.03, 0.82, 0.19), smooth(knot));
-    const left = f >= STOP && f < STOP + 14 ? rel(p, fc, 0.05, 0.6, 0.14).lerp(hang(p, fc, 1), smooth((f - STOP - 2) / 12)) : null;       // (and her other hand lets go too)
+    let left = f >= STOP && f < STOP + 14 ? rel(p, fc, 0.05, 0.6, 0.14).lerp(hang(p, fc, 1), smooth((f - STOP - 2) / 12)) : null;       // (and her other hand lets go too)
+    // (round 1 note 21) the low voice has hands. Her left, the bar's side, lifts for the whiskey and flicks the ginger
+    // ale aside; then a fist on her hip, and a finger for "stingy" that opens on "baby"
+    {
+      const wA = ky(f, [[d03 - 4, 0], [d03 + 6, 1], [ginger - 2, 1], [ginger + 6, 0]]), wB = ky(f, [[ginger - 2, 0], [ginger + 6, 1], [e03, 1], [e03 + 12, 0]]);
+      const wC = ky(f, [[d04 - 3, 0], [d04 + 7, 1], [baby - 3, 1], [baby + 5, 0]]), wD = ky(f, [[baby - 3, 0], [baby + 5, 1], [e04 + 1, 1], [e04 + 8, 0]]);
+      const wR = ky(f, [[d04 - 6, 0], [d04 + 4, 1], [e04 + 1, 1], [e04 + 8, 0]]);
+      if (wA + wB + wC + wD > 0.001) {
+        const h = hang(p, fc, 1), beat = 0.03 * (hit(f, stingy, 7) + hit(f, d03 + 8, 7));
+        const A = rel(p, fc, 0.25, 0.74 + beat, 0.17), B = rel(p, fc, 0.36, 0.66, 0.08), C = rel(p, fc, 0.17, 0.8 + beat, 0.24), D = rel(p, fc, 0.28, 0.7, 0.2);
+        left = h.clone().add(A.sub(h).multiplyScalar(wA)).add(B.sub(h).multiplyScalar(wB)).add(C.sub(h).multiplyScalar(wC)).add(D.sub(h).multiplyScalar(wD));
+      }
+      if (wR > 0.001) right = hang(p, fc, 0).lerp(rel(p, fc, -0.19, 0.56, 0.05), wR);
+      if (wC + wD > 0.3) st.armFront = [undefined, true];
+    }
     // the glass: off the corner of the table, to her lips, and back
     const sip = Math.min(smooth((f - SIP) / 8), 1 - smooth((f - (SIPPED - 4)) / (DOWN - SIPPED + 4)));
     if (f >= GLASS && f < DOWN + 8) {
@@ -204,14 +222,14 @@ export const SEG: Segment = {
       { dy: 0.09 * lift, tilt: 3 * ky(f, [[ONE, 0], [TWO, 1], [STOP, 1], [STOP + 8, 0]]) },                // the breath: taller; the head a little to one side
       accent("pop", f, ONE, { amp: 0.5 }), accent("pop", f, TWO, { amp: 0.6 }),
       accent("shake", f, STOP + 1, { amp: 0.5 }),
-      accent("nod", f, d03, { amp: 0.5 }), accent("lean", f, ginger, { dur: 1.1, dir: 1 }), accent("nod", f, baby, { amp: 0.6 }),
+      accent("nod", f, d03, { amp: 0.5 }), accent("lean", f, ginger, { dur: 1.1, dir: 1 }), accent("nod", f, stingy, { amp: 0.4 }), accent("nod", f, baby, { amp: 0.6 }),
       { dy: 0.03 * sip },
       accent("nod", f, TALKS + 6, { amp: 0.5 }), accent("lean", f, TALKS + 28, { dur: 0.9, dir: -1 }), accent("nod", f, TALKS + 42, { amp: 0.4 }),
       accent("jolt", f, CLAP1 + 1, { amp: 0.6 }), accent("jolt", f, CLAP2 + 1, { amp: 0.4 }),
-      { dy: -0.03 * smooth((f - ROOM) / 16) },                                                              // the whole room: she sinks a little. Caught
+      { dy: -0.03 * smooth((f - ROOM) / 16) * (1 - smooth((f - (ROOM + 44)) / 14)), tilt: 3 * smooth((f - (ROOM + 46)) / 16) },   // the whole room: she sinks a little. Caught; and comes up out of it, her head a little to one side
     );
     if (f >= STOP && f < OPENS + 3) st.blink = f < OPENS ? 1 : 0.5;                                          // her eyes shut; two full seconds; they open
-    if ((f >= SIP + 7 && f < SIPPED - 5) || (f >= ROOM + 26 && f < ROOM + 32)) st.blink = 1;                 // the drink; and a long blink under the applause
+    if ((f >= SIP + 7 && f < SIPPED - 5) || (f >= ROOM + 40 && f < ROOM + 47)) st.blink = 1;                 // the drink; and a long blink under the applause (her face changes under it)
     Object.assign(st, talk("mm", f, 0));
     if (f > e02 && f < STUCK + 8) st.mouth = "half";                                                        // "Gi—": her mouth stays on it
     if (talks) st.mouth = say(f);                                                                           // the scene: we don't need the words

@@ -93,6 +93,16 @@ export const reachHands = (rig: { handWorld(i: 0 | 1): THREE.Vector3 }, facing: 
 };
 /** 0..1 up over n frames from `on`, down over m frames to `off` */
 export const win = (f: number, on: number, off: number, n = 8, m = n) => Math.min(smooth((f - on) / n), 1 - smooth((f - (off - m)) / m));
+/** A HEAD SEEN FROM BELOW (the owner, round 1 note 16: "when we are looking at character from downward angle, her head is
+ *  covering the clothes"): the rig draws a figure's head over its own body, which is right from eye level and wrong from
+ *  under the chin, where the collar should come up over the head's lower edge. So the head rides up, by as much as a
+ *  quarter of its radius, the steeper the lens looks up at it: nothing under 9 degrees, all of it at 22. Give the result
+ *  to heads() with the figure's other head moves. `head` = the head's middle (world). */
+export const fromBelow = (camera: { pos: readonly number[] | THREE.Vector3 }, head: THREE.Vector3): { dy: number } => {
+  const c = camera.pos instanceof THREE.Vector3 ? camera.pos : new THREE.Vector3(camera.pos[0], camera.pos[1], camera.pos[2]);
+  const up = Math.atan2(head.y - c.y, Math.hypot(head.x - c.x, head.z - c.z)) * 180 / Math.PI;
+  return { dy: 0.25 * smooth((up - 9) / 13) };
+};
 /** an impulse at `on` that dies over n frames (1 on the first frame) */
 export const hit = (f: number, on: number, n = 10) => (f < on || f >= on + n ? 0 : Math.pow(1 - (f - on) / n, 2));
 /** a speaker's lip sync on this frame (nothing outside their lines) */

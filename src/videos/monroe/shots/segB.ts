@@ -25,11 +25,11 @@
 import * as THREE from "three";
 import { seg, FPS, type Segment, type Fx } from "../story";
 import { BB } from "./beatsB";
-import { nudge } from "../cam";
+import { nudge, lensCam, toScreen } from "../cam";
 import { setDef } from "../places";
 import { PLAIN, BLOOM } from "../look";
 import type { RigPose, RigState, RigMouth } from "../../group/kit/rig3d";
-import { V, at, ky, walkAlong, lerpA, accent, heads, headPx, shake, rel, hang, lid, stage, put, fig, face, talk, smooth, clamp01, hit, shotCam, type ShotKey } from "./common";
+import { V, at, ky, walkAlong, lerpA, accent, heads, shake, rel, hang, lid, stage, put, fig, face, talk, smooth, clamp01, hit, shotCam, lensKeys, type ShotKey } from "./common";
 
 const S = seg("B");
 const TR = (x: number, z: number, y = 0) => at("train", x, y, z);
@@ -48,14 +48,26 @@ const MAN = TR(-0.28, -4.15), MANF = 0.15;
 const F_US = -0.22, F_WIN = 2.2, F_MIR = 1.45;
 /** the tabloid: as he reads it (the sets' own staging), and dropped and tipped toward her to show her the page */
 const READ = { at: [-0.28, 0.8, -3.78], yaw: 0.15, pitch: 0 }, SHOW = { at: [-0.2, 0.67, -3.8], yaw: 0.34, pitch: -0.22 };
-/** her reflection in the black window beside her: a ghost of light just off the glass, on the line from our lens to the
- *  middle of that window (so it sits inside the window as we see it) */
-const GLASS: [number, number, number] = [0.973, 1.075, -4.444];
+/** HER REFLECTION in the black glass of the corner window (the owner, round 1: "make this like a reflection"): a second
+ *  figure of her, her mirror image in the plane of the glass (x 1.2), moved as a whole to where our whispering lens finds
+ *  it in the middle of that window. Everything she does it does, mirrored, on the same frame. The set does the rest
+ *  (sets/train.ts): the dark pane dims it and keeps the ink line off it, the tunnel's lamps pass over it, and the station
+ *  wipes it away as the brakes come on. */
+const GLASS_X = TR(1.2, 0).x, GHOST_SHIFT = V(-0.54, 0, -1.09);
+const mirrored = (v: THREE.Vector3) => new THREE.Vector3(2 * GLASS_X - v.x, v.y, v.z).add(GHOST_SHIFT);
 /** the right-hand doors: where she is going */
 const DOOR = TR(1.05, -1.95);
 
 /** the car's sway: everything that stands rocks a little, each at their own phase */
 const sway = (f: number, id: number) => 0.012 * Math.sin(f * 0.173 + id * 1.3) + 0.006 * Math.sin(f * 0.377 + id * 0.7);
+/** THE RIDE: metres run since the scene began (the set scrolls the tunnel by it; a slow train, so a lamp is seen to cross
+ *  a window), then the brakes take it down to a crawl. The station's near end reaches the corner window at ARRIVE: it
+ *  slides over her reflection as her last word ends, and the brakes scream. */
+const V_RUN = 4.2, V_CRAWL = 0.9, DECEL = 3.4, ARRIVE = BRAKE - 7;
+const ride = (f: number) => {
+  const t = (Math.min(f, BRAKE) - S.from) / FPS, b = Math.max(0, f - BRAKE) / FPS, tb = (V_RUN - V_CRAWL) / DECEL;
+  return V_RUN * t + (b < tb ? V_RUN * b - 0.5 * DECEL * b * b : V_RUN * tb - 0.5 * DECEL * tb * tb + V_CRAWL * (b - tb));
+};
 /** the brakes: everyone is thrown down the car and comes back */
 const lurch = (f: number) => -0.1 * hit(f, BRAKE, 16) + 0.04 * hit(f, BRAKE + 9, 12);
 
@@ -99,6 +111,15 @@ const KEYS: ShotKey[] = [
   { f: S.to, pos: [-0.3, 1.1, -2.0], at: herHead, sx: 640, sy: 800, fov: 46 },
 ];
 
+/** 本人: the editor's pencil rings her on a HELD picture (the owner, round 1: "this 本人 label moves around"). The ring has
+ *  one place on the frame for its whole life: where her head rests in the two-shot (the lens's own key, without the car's
+ *  rattle; her standing place, without her sway). */
+const SELF_PX = (() => {
+  const c = lensCam(dumb + 12, lensKeys("train", KEYS)), h = HER.clone().add(V(0, 1.04, 0));
+  const a = toScreen(c, h), b = toScreen(c, h.clone().add(V(0, 0.19, 0)));
+  return { x: a.x, y: a.y, r: Math.abs(a.y - b.y) };
+})();
+
 /** her lips at her line, under her breath (no sound of ours: the murmur is laid by the sound) */
 const MUTTER: RigMouth[] = ["line", "small", "pill", "small", "line", "half", "small", "pill", "line", "line"];
 const mutter = (f: number): RigMouth => MUTTER[Math.floor(f / 2.5) % MUTTER.length];
@@ -109,6 +130,7 @@ export const SEG: Segment = {
   pose(w, f) {
     const t = f / FPS;
     const bg = stage(w, "train", { v: "plain", her: [0.3, 0, -4.42] });
+    w.set.param("ride", ride(f)); w.set.param("stop", ride(ARRIVE));
     // ------------------------------------------------------------------------------------------ the camera
     let camera = shotCam("train", f, KEYS, { mood: [[S.from, "excited"], [FOUND, "calm"], [BRAKE, "excited"]], walk: [[S.from, 0.8], [FOUND - 6, 0.5], [FOUND + 6, 0], [BRAKE + 8, 0], [GOES + 6, 0.8]], amp: 0.6 });
     camera = nudge(camera, { up: 0.0035 * Math.sin(f * 1.9) + 0.002 * Math.sin(f * 3.1), roll: 0.3 * Math.sin(f * 0.19) });   // the car rattles and rocks
@@ -148,7 +170,16 @@ export const SEG: Segment = {
     Object.assign(st, talk("mm", f, 0));
     // her lips at her line: until she sees us, and again while we ask our question (her face to the window)
     if (f < SEES || (f >= b02 - 4 && f < e02 + 6)) st.mouth = mutter(f);
-    const herRig = put(w, f < OFF || f >= ON ? "herCoatShades" : "herShadesRight", st);
+    put(w, f < OFF || f >= ON ? "herCoatShades" : "herShadesRight", st);
+    // her reflection (from before the lens can see that window until the station has covered it)
+    if (f >= LEAN && f < BRAKE) {
+      const hs = st.hands as (THREE.Vector3 | null)[] | undefined, hd = st.head;
+      put(w, "herShadesInHand", {
+        ...st, at: mirrored(p), facing: -fc, gaze: -(st.gaze ?? 0),
+        hands: hs ? [hs[1] ? mirrored(hs[1]) : null, hs[0] ? mirrored(hs[0]) : null] : undefined,
+        head: hd ? { ...hd, dx: -(hd.dx ?? 0), tilt: -(hd.tilt ?? 0) } : undefined,
+      } as Partial<RigState>, "glass");
+    }
 
     // ------------------------------------------------------------------------------------------ the man with the tabloid
     {
@@ -177,13 +208,11 @@ export const SEG: Segment = {
       const q = TR(F.at[0], F.at[2]).add(V(seatd ? 0 : sway(f, id), 0, seatd ? 0.4 * lurch(f) : lurch(f)));
       fig(w, "train", f, F, id, { at: q, head: heads(accent("jolt", f, DOORS + (i % 3)), accent("jolt", f, BRAKE + 1 + (i % 3)), { tilt: 1.6 * Math.sin(f * 0.173 + id * 1.3) }) }, `o${i}`);
     });
-    // her reflection in the black window, once her face is to the glass
-    if (f >= MIRROR + 2 && f < ON) w.prop("reflection").put(TR(GLASS[0], GLASS[2], GLASS[1]), { k: 0.95 * Math.min(smooth((f - MIRROR - 2) / 8), 1 - smooth((f - BRAKE - 2) / 4)) });
 
     w.update();
     const fx: Fx = { grain: 0, white: 0 };
-    // the editor's pencil rings her (本人: Film.tsx SELF, hud/skin.tsx SelfNote): her head on the frame
-    if (f >= dumb && f <= betcha) { const c = headPx(w, herRig); fx.head = { x: c.x, y: c.y, r: c.r }; }
+    // the editor's pencil rings her (本人: Film.tsx SELF, hud/skin.tsx SelfNote): one place on the frame
+    if (f >= dumb && f <= betcha) fx.head = SELF_PX;
     return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "B train" };
   },
 };

@@ -11,7 +11,7 @@ const S = seg("D");
 const d01 = startOf("D01"), e01 = endOf("D01");
 const d02 = startOf("D02"), e02 = endOf("D02");
 const d03 = startOf("D03"), ginger = wordAt("D03", "Ginger"), e03 = endOf("D03");
-const d04 = startOf("D04"), baby = wordAt("D04", "baby"), e04 = endOf("D04");
+const d04 = startOf("D04"), stingy = wordAt("D04", "stingy"), baby = wordAt("D04", "baby"), e04 = endOf("D04");
 const C = CARDS.find((c) => c.id === "D04")!;
 /** the 真事 stamp: from the card's first frame to the end of the scene */
 const CARD = { from: C.from, to: Math.min(C.to, S.to) };
@@ -41,7 +41,7 @@ const OURS = CARD.from - 46, CLAP1 = CARD.from - 31, CLAP2 = CARD.from - 17, ROO
 const BLACK = S.to - 7;
 
 export const BD = {
-  S, d01, e01, d02, e02, d03, ginger, e03, d04, baby, e04, CARD,
+  S, d01, e01, d02, e02, d03, ginger, e03, d04, stingy, baby, e04, CARD,
   OPEN, HUSH, HUSHED, DUCK, FRONT, ENTER, DOORWAY, MARK, THUD, INSTEPS, STUCK, CREAK, NOSE, BEGIN, ONE, TWO, STOP, DRAINED, OPENS,
   PUSH, TOCHAIR, SITS, SAT, GLASS, SIP, SIPPED, DOWN, TALKS, TALKED, OURS, CLAP1, CLAP2, ROOM, BLACK,
 };

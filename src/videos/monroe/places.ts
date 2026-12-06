@@ -58,7 +58,7 @@ type Built = {
   /** the gold street: one dark cover per character of the marquee's title (left to right) */
   covers: THREE.Object3D[];
 };
-type Live = { place: Place; cur: Built | null; built: Map<string, Built>; gold: number; t: [number, number, number]; flashes: boolean; marquee: number };
+type Live = { place: Place; cur: Built | null; built: Map<string, Built>; gold: number; t: [number, number, number]; flashes: boolean; marquee: number; /** the set's own numbers (SetDef.param) */ own: Record<string, number> };
 const LIVE = {} as Record<Place, Live>;
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -125,7 +125,7 @@ const marqueeCovers = (K: Kit, group: THREE.Group): THREE.Object3D[] => {
 const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
   const root = new THREE.Group(); root.name = place; root.position.x = ISLAND[place];
   const first = VARIANTS[place][0];
-  const live: Live = (LIVE[place] = { place, cur: null, built: new Map(), gold: 1, t: [0, 0, 0], flashes: false, marquee: 99 });
+  const live: Live = (LIVE[place] = { place, cur: null, built: new Map(), gold: 1, t: [0, 0, 0], flashes: false, marquee: 99, own: {} });
   let want = first.key;
   const ensure = (key: string): Built => {
     let B = live.built.get(key);
@@ -165,6 +165,7 @@ const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
     const B = ensure(want);
     for (const b of live.built.values()) b.group.visible = b === B;
     live.cur = B;
+    for (const [n, x] of Object.entries(live.own)) B.S.param?.(n, x);
     apply();
   };
   return {
@@ -177,6 +178,7 @@ const buildPlace = (place: Place) => (K: Kit): PlaceBuild => {
       else if (name === "tz") live.t[2] = Number(v);
       else if (name === "flashes") live.flashes = !!v;
       else if (name === "marquee") live.marquee = Number(v);
+      else { live.own[name] = Number(v); live.cur?.S.param?.(name, Number(v)); return; }
       apply();
     },
     // (the World asks for the figures' light of the place that shows: the moment a place is first really needed)
@@ -191,7 +193,7 @@ const lookOf = (place: Place): PlaceLook => ({
   bloom: 0.3,
 });
 /** every place has the same params (a place without a gold state ignores gold and the target) */
-const PARAMS = (place: Place): Record<string, ParamValue> => ({ v: VARIANTS[place][0].key, gold: 1, tx: 0, ty: 0, tz: 0, flashes: false, marquee: 99 });
+const PARAMS = (place: Place): Record<string, ParamValue> => ({ v: VARIANTS[place][0].key, gold: 1, tx: 0, ty: 0, tz: 0, flashes: false, marquee: 99, ride: 0, stop: 1e6, door: 0 });
 const DEF = Object.fromEntries(PLACES.map((p) => [p, { look: lookOf(p), params: PARAMS(p), build: buildPlace(p) } as PlaceDef])) as Record<Place, PlaceDef>;
 
 export const buildSets = (gl: THREE.WebGLRenderer) => makeSets(gl, PLACES, DEF, { name: "monroe", baked: BAKED });

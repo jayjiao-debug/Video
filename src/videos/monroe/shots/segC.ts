@@ -27,16 +27,16 @@ import { nudge } from "../cam";
 import { PLAIN, BLOOM } from "../look";
 import type { RigPose, RigState } from "../../group/kit/rig3d";
 import { setSeat } from "../../../kit/acc/garb";
-import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, shotCam, who, getUp, type ShotKey } from "./common";
+import { V, at, ky, walkAlong, lerpA, accent, heads, rel, hang, lid, stage, put, face, talk, smooth, clamp01, mix, shotCam, who, getUp, fromBelow, type ShotKey } from "./common";
 
 const S = seg("C");
 const CH = (x: number, z: number, y = 0) => at("church", x, y, z);
 const STR = (x: number, z: number, y = 0) => at("stairs", x, y, z);
 const {
-  c01, c02, stuck, e02, c05, c06, c07, listened, c08, love, c09, c10, norma, c11, c12, norma2, e12, c13, here, iGo,
-  RUSH, DARK, INSIDE, SIGNED, CLIMB, SITS, SAT, OFF, POCKET, KNUCK, LIFT, UNKNUCK, COME, THERE, SCRAPE, UPLOOK, DOWNLOOK, HANDS, STAND, STOOD, WIPE, GOUP, WHITE,
+  c01, c02, stuck, stuck2, e02, c05, c06, c07, listened, c07b, normaCall, e07b, c08, love, c09, c10, norma, c11, c12, norma2, e12, c13, here, iGo,
+  RUSH, DARK, INSIDE, SIGNED, CLIMB, SITS, SAT, OFF, POCKET, LEAN, LEANT, KNUCK, LIFT, UNKNUCK, COME, THERE, DOOR, SCRAPE, UPLOOK, SHUT, DOWNLOOK, HANDS, STAND, STOOD, WIPE, GOUP, WHITE,
 } = BC;
-void c09; void SCRAPE; void UNKNUCK;
+void c09; void SCRAPE; void UNKNUCK; void c07; void c08;
 
 // ------------------------------------------------------------------------------------------------------ the two flights
 /** the church's stoop (sets/v8_places.ts p3Church): four steps of 0.18 from z -0.4, 0.28 deep, to the landing at 0.9 */
@@ -77,6 +77,9 @@ const KEYS_CH: ShotKey[] = [
   { f: INSIDE, pos: [0.2, 1.0, -0.6], at: [0.0, 1.9, -2.4], sx: 540, sy: 960, fov: 50, ease: (t) => t * t },
 ];
 const LOW: [number, number, number] = [0.12, 0.3, 1.75], LOWAT: [number, number, number] = [-0.02, 1.55, -2.2], NEAR: [number, number, number] = [0.12, 0.8, 1.1];
+/** (round 1 note 12: "a slight closer zoom in to feel more intimate, then the closer zoom in as interviewer say") once she
+ *  has sat down and the glasses are off we shuffle a little nearer along the floor, before the move that takes us to her */
+const MID: [number, number, number] = [0.12, 0.44, 1.5];
 /** her head when she stands on the second step (for the lens) */
 const HEAD_UP = STR(-0.08, -0.42, lvl(1) + 1.04);
 const KEYS_ST: ShotKey[] = [
@@ -86,7 +89,10 @@ const KEYS_ST: ShotKey[] = [
   { f: SIGNED + 2, pos: [0.2, 1.15, 2.75], at: [-0.36, 1.1, 0.5], sx: 440, sy: 840, fov: 50 },
   // she sits: we get down on the floor at the foot of the flight
   { f: SAT - 2, pos: LOW, at: LOWAT, sx: 540, sy: 960, fov: 62 },
-  { f: COME, pos: LOW, at: LOWAT, sx: 540, sy: 960, fov: 62 },
+  { f: LEAN, pos: LOW, at: LOWAT, sx: 540, sy: 960, fov: 62 },
+  // the glasses are off: a little nearer, her face a third larger
+  { f: LEANT, pos: MID, at: HEAD_SAT, sx: 540, sy: 730, fov: 52 },
+  { f: COME, pos: MID, at: HEAD_SAT, sx: 540, sy: 730, fov: 52 },
   // it won't come: we go to her, and sit two steps below
   { f: THERE, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
   { f: UPLOOK, pos: NEAR, at: HEAD_SAT, sx: 540, sy: 760, fov: 46 },
@@ -134,6 +140,10 @@ export const SEG: Segment = {
 
     // ========================================================================================== the stairs
     const bg = stage(w, "stairs", { v: "plain", her: [-0.08, 0.6, -0.6] });
+    // the door at the top (round 1 note 14): shut on the room's noise; it opens for the call; it is left ajar; and it
+    // swings wide as she starts up, the room's light down the whole flight
+    const door = Math.max(0.85 * smooth((f - DOOR) / 10) * (1 - 0.74 * smooth((f - SHUT) / 10)), smooth((f - (GOUP + 8)) / 14));
+    w.set.param("door", door);
     const camera = shotCam("stairs", f, KEYS_ST, {
       mood: [[INSIDE, "calm"]],
       walk: [[INSIDE, 0.8], [INSIDE + 12, 0.2], [SIGNED, 0], [SIGNED + 8, 0.5], [SAT - 10, 0.5], [SAT, 0], [COME, 0], [COME + 8, 0.4], [THERE - 8, 0.4], [THERE, 0]],
@@ -199,7 +209,8 @@ export const SEG: Segment = {
         : f < GOUP ? 14 * (1 - smooth((f - STAND) / 10)) + 12 * Math.min(smooth((f - (here - 8)) / 6), 1 - smooth((f - (here + 12)) / 8))   // "she stays down here": a look at the step
         : 0;
     st.head = heads(
-      accent("jolt", f, c02, { amp: 0.5 }), accent("jolt", f, stuck, { amp: 0.7 }), accent("jolt", f, stuck + 7, { amp: 0.8 }),
+      accent("jolt", f, c02, { amp: 0.5 }), accent("jolt", f, stuck, { amp: 0.7 }), accent("jolt", f, stuck + 6, { amp: 0.5 }), accent("jolt", f, stuck2, { amp: 0.85 }),
+      accent("pop", f, normaCall + 2),                                                                   // her own name, called down the stairs
       accent("lean", f, c06 + 4, { dur: 1.4, dir: 1 }), accent("nod", f, listened, { amp: 0.7 }),
       accent("lean", f, c10 + 6, { dur: 1.6, dir: -1 }), accent("nod", f, norma, { amp: 0.5 }), accent("nod", f, norma2, { amp: 0.5 }),
       accent("nod", f, here, { amp: 0.6 }), accent("pop", f, iGo + 4), accent("jolt", f, UPLOOK - 3, { amp: 0.6 }),
@@ -208,7 +219,33 @@ export const SEG: Segment = {
     if (f >= UPLOOK - 2 && f < DOWNLOOK + 4) st.gaze = 1;
     if ((f >= e12 + 2 && f < e12 + 9) || (f >= KNUCK + 5 && f < LIFT - 2)) st.blink = 1;                 // a long blink, before she gets up; her eyes shut while it won't come                                                       // a long blink, before she gets up
     Object.assign(st, talk("mm", f, 0));
+    // (round 1 note 16: seen from under her chin, the rig's head hides her collar: it rides a little higher the steeper we look up)
+    st.head = heads(st.head, fromBelow(camera, V(p.x, (sat ? SEAT_Y - 0.47 : p.y) + 1.04, p.z)));
+    if (f >= normaCall && f < normaCall + 26) st.expr = OPEN;                                             // (it is her name)
+    // (...and it turns her round on the step: the name is hers, and the audience should see that it is)
+    if (sat) st.twist = 0.7 * Math.min(smooth((f - normaCall - 1) / 6), 1 - smooth((f - (DOWNLOOK - 3)) / 9));
     setSeat(put(w, figName, st), sat ? BENCH : null, fc);
+
+    // ------------------------------------------------------------------------------------------ the voice upstairs
+    // (round 1 note 14) a man with the list leans out of the door, reads the next entry and calls it down the well: her
+    // number, and the name she was born with. He does not wait: he goes back in and leaves the door ajar.
+    if (f >= DOOR + 3 && f < SHUT + 8) {
+      // (he waits clear of the leaf, which swings into the room, until it stands open, and is back there before it closes;
+      // he calls from just inside the doorway: the landing's ceiling is too low for him to stand under)
+      const k = Math.min(smooth((f - DOOR - 9) / 11), 1 - smooth((f - (e07b + 1)) / 9));
+      const q = STR(0.02, -4.95, 2.4).lerp(STR(0.1, -4.3, 2.4), k), calling = f >= c07b - 3 && f < e07b + 2;
+      const listAt = rel(q, 0, 0.13, 0.74, 0.17), mouth = rel(q, 0, -0.13, 0.93, 0.2), cup = smooth((f - (c07b - 5)) / 5) * (1 - smooth((f - e07b) / 6));
+      const st4: Partial<RigState> = {
+        at: q, facing: 0.0, blink: lid(t, 7), gaze: 0, lookDown: 15 * (1 - smooth((f - (c07b - 10)) / 6)) + 12 * smooth((f - e07b - 2) / 5), expr: face("plain"),
+        pose: { kind: "hold", t } as RigPose, hands: [hang(q, 0, 0).lerp(mouth, cup), listAt],
+      };
+      if (cup > 0.3) st4.armFront = [true, undefined];
+      st4.head = heads(accent("pop", f, c07b), accent("pop", f, normaCall), { tilt: 2 * Math.sin(f * 0.11) });
+      Object.assign(st4, talk("up", f, 7));
+      void calling;
+      put(w, "pedC", st4);
+      w.prop("list").put(listAt.clone().add(V(0.0, 0.05, 0.03)), { yaw: Math.PI, pitch: 0.45 });
+    }
 
     w.update();
     return { camera, post: { bg, grade: PLAIN, bloom: BLOOM.plain }, fx, slate: "C stairs" };

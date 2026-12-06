@@ -174,17 +174,88 @@ export const paintTabloid = (g: G2, W: number, H: number) => {
   const py = H * 0.185 + fs * 2.25, ph = H * 0.5;
   g.fillStyle = "#c9c2b2"; g.fillRect(W * 0.05, py, W * 0.5, ph);
   paintHer(g, W * 0.3, py + ph * 0.42, W * 0.14, 4, { mono: true });
-  g.strokeStyle = "#2a2430"; g.lineWidth = 2; g.strokeRect(W * 0.05, py, W * 0.5, ph);
   g.font = `bold ${H * 0.028}px ${FONT}`; g.fillStyle = "#2a2430"; g.fillText("“SHE CAN'T EVEN SPELL IT!”", W * 0.05, py + ph + H * 0.01);
-  // the columns
-  g.fillStyle = "#8a8478";
-  for (let c = 0; c < 2; c++) for (let l = 0; l < 22; l++) { const x = W * (0.6 + c * 0.19), y = py + l * ph / 22; g.fillRect(x, y, W * (0.16 - ((l * 7 + c) % 5 === 0 ? 0.05 : 0)), H * 0.009); }
-  for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++) g.fillRect(W * (0.05 + c * 0.23), py + ph + H * 0.06 + l * H * 0.025, W * 0.2, H * 0.008);
+  // halftone on the photo, its credit
+  g.save(); g.beginPath(); g.rect(W * 0.05, py, W * 0.5, ph); g.clip(); g.fillStyle = "rgba(42,36,48,0.16)";
+  for (let y = py, j = 0; y < py + ph; y += W * 0.011, j++) for (let x = W * 0.05 + (j % 2) * W * 0.0055; x < W * 0.55; x += W * 0.011) { g.beginPath(); g.arc(x, y, W * 0.0022, 0, 7); g.fill(); }
+  g.restore();
+  g.strokeStyle = "#2a2430"; g.lineWidth = Math.max(2, W * 0.004); g.strokeRect(W * 0.05, py, W * 0.5, ph);
+  // the columns: small print, a drop of bold at each paragraph, a cross-head
+  const r = rng(56);
+  for (let c = 0; c < 2; c++) {
+    const x0 = W * (0.6 + c * 0.19), x1 = x0 + W * 0.165;
+    for (let l = 0; l < 30; l++) {
+      const y = py + l * ph / 30;
+      if (c === 1 && l === 11) { g.fillStyle = "#2a2430"; g.font = `900 ${H * 0.017}px ${FONT}`; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("'A JOKE,' SAYS PAL", x0, y - H * 0.004); continue; }
+      newsprint(g, r, x0 + (l % 7 === 0 ? W * 0.015 : 0), x1, y, H * 0.0062, l % 7 === 0 ? "#3a3440" : "#6e6860", l % 7 === 6 ? 0.4 : 0);
+    }
+  }
+  g.fillStyle = "#2a2430"; g.fillRect(W * 0.578, py, W * 0.003, ph); g.fillRect(W * 0.768, py, W * 0.0025, ph);
+  // under the fold: a second story and the day's small change
+  const y2 = py + ph + H * 0.052;
+  g.fillRect(W * 0.04, y2 - H * 0.008, W * 0.92, H * 0.003);
+  g.font = `900 ${H * 0.03}px ${FONT}`; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("FARE STAYS 15¢, CITY SAYS", W * 0.05, y2);
+  for (let c = 0; c < 4; c++) for (let l = 0; l < 5; l++) newsprint(g, r, W * (0.05 + c * 0.23), W * (0.05 + c * 0.23) + W * 0.2, y2 + H * 0.042 + l * H * 0.0145, H * 0.0062, "#6e6860", l === 4 ? 0.5 : 0);
+  // the ears by the masthead, the fold across the middle, a thumbed corner
+  for (const [x, a2, b2] of [[0.045, "FINAL", "★★★★"], [0.845, "COLD", "flurries"]] as [number, string, string][]) { g.strokeStyle = "#2a2430"; g.lineWidth = Math.max(1.5, W * 0.003); g.strokeRect(W * x, H * 0.034, W * 0.11, H * 0.058); g.fillStyle = "#2a2430"; g.textAlign = "center"; g.font = `900 ${H * 0.02}px ${FONT}`; g.fillText(a2, W * (x + 0.055), H * 0.04); g.font = `${H * 0.014}px ${FONT}`; g.fillText(b2, W * (x + 0.055), H * 0.067); }
+  { const f = g.createLinearGradient(0, H * 0.49, 0, H * 0.53); f.addColorStop(0, "rgba(60,50,40,0)"); f.addColorStop(0.5, "rgba(60,50,40,0.2)"); f.addColorStop(1, "rgba(60,50,40,0)"); g.fillStyle = f; g.fillRect(0, H * 0.49, W, H * 0.04); }
+  { const f = g.createRadialGradient(W, H, 0, W, H, W * 0.3); f.addColorStop(0, "rgba(90,70,50,0.22)"); f.addColorStop(1, "rgba(90,70,50,0)"); g.fillStyle = f; g.fillRect(W * 0.7, H - W * 0.3, W * 0.3, W * 0.3); }
+};
+/** word-like dashes of small print from x0 to x1 on the line y (h high); `short` leaves the line's end empty */
+const newsprint = (g: G2, r: () => number, x0: number, x1: number, y: number, h: number, col: string, short = 0) => {
+  g.fillStyle = col; let x = x0; const end = x1 - (x1 - x0) * short;
+  while (x < end - h) { const w = h * (1.2 + 3.4 * r()); g.fillRect(x, y, Math.min(w, end - x), h); x += w + h * 0.95; }
+};
+/** THE TABLOID'S BACK PAGE (what the car sees while he reads): the sports final of the same invented paper, our own
+ *  words: a fight, the racing results, a hat shop's advertisement */
+export const paintTabloidBack = (g: G2, W: number, H: number) => {
+  const INKC = "#2a2430", r = rng(88);
+  g.fillStyle = "#e6e0d1"; g.fillRect(0, 0, W, H);
+  g.fillStyle = INKC; g.textBaseline = "top"; g.textAlign = "center";
+  g.font = `${H * 0.02}px ${FONT}`; g.fillText("32  ·  THE EVENING FLASH  ·  FRIDAY, FEBRUARY 17, 1956", W / 2, H * 0.022);
+  g.fillRect(W * 0.04, H * 0.052, W * 0.92, H * 0.07); g.fillStyle = "#e6e0d1"; g.font = `900 ${H * 0.058}px ${FONT}`; g.fillText("SPORTS  FINAL", W / 2, H * 0.057);
+  g.fillStyle = INKC; g.textAlign = "left";
+  let fs = H * 0.085; g.font = `900 ${fs}px ${FONT}`; const h1 = "CHAMP FLOORED", h2 = "IN THE THIRD!";
+  while (g.measureText(h1).width > W * 0.9 && fs > 4) { fs *= 0.95; g.font = `900 ${fs}px ${FONT}`; }
+  g.fillText(h1, W * 0.05, H * 0.135); g.fillText(h2, W * 0.05, H * 0.135 + fs * 1.05);
+  // the picture: the ring, one man standing with his gloves up, one on the canvas
+  const py = H * 0.135 + fs * 2.25, ph = H * 0.33, px0 = W * 0.36, pw = W * 0.59;
+  g.fillStyle = "#bdb6a6"; g.fillRect(px0, py, pw, ph);
+  g.save(); g.beginPath(); g.rect(px0, py, pw, ph); g.clip();
+  g.fillStyle = "#8f887a"; g.fillRect(px0, py + ph * 0.72, pw, ph * 0.28);
+  g.strokeStyle = "#f2ecde"; g.lineWidth = W * 0.008; for (const k of [0.3, 0.46, 0.62]) { g.beginPath(); g.moveTo(px0, py + ph * k); g.lineTo(px0 + pw, py + ph * (k - 0.04)); g.stroke(); }
+  g.strokeStyle = INKC; g.lineWidth = W * 0.007; g.lineJoin = "round";
+  const man = (x: number, y: number, k: number, down: boolean) => {
+    g.fillStyle = "#5a554e"; g.beginPath();
+    if (down) g.roundRect(x - k * 1.9, y - k * 0.5, k * 2.6, k * 0.9, k * 0.4); else g.roundRect(x - k * 0.55, y - k * 2.3, k * 1.1, k * 1.5, k * 0.4);
+    g.fill(); g.stroke();
+    g.fillStyle = "#f6f1e6"; g.beginPath(); g.arc(down ? x + k * 1.1 : x, down ? y - k * 0.25 : y - k * 2.9, k * 0.72, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#3a3632"; for (const sd of [-1, 1]) { g.beginPath(); g.arc(down ? x - k * (1.2 + sd * 0.5) : x + sd * k * 0.95, down ? y - k * 0.75 : y - k * 3.5, k * 0.36, 0, 7); g.fill(); g.stroke(); }
+    if (!down) { g.fillStyle = "#3a3632"; g.fillRect(x - k * 0.5, y - k * 0.85, k * 0.42, k * 0.85); g.fillRect(x + k * 0.08, y - k * 0.85, k * 0.42, k * 0.85); }
+  };
+  man(px0 + pw * 0.34, py + ph * 0.84, pw * 0.085, false); man(px0 + pw * 0.68, py + ph * 0.9, pw * 0.075, true);
+  g.fillStyle = "rgba(42,36,48,0.16)"; for (let y = py, j = 0; y < py + ph; y += W * 0.011, j++) for (let x = px0 + (j % 2) * W * 0.0055; x < px0 + pw; x += W * 0.011) { g.beginPath(); g.arc(x, y, W * 0.0022, 0, 7); g.fill(); }
+  g.restore(); g.strokeStyle = INKC; g.lineWidth = Math.max(2, W * 0.004); g.strokeRect(px0, py, pw, ph);
+  g.fillStyle = INKC; g.font = `bold ${H * 0.019}px ${FONT}`; g.fillText("DOWN HE GOES: the count reached ten.", px0, py + ph + H * 0.008);
+  // the story beside the picture, three columns under it
+  for (let l = 0; l < 24; l++) newsprint(g, r, W * 0.05 + (l % 8 === 0 ? W * 0.02 : 0), W * 0.33, py + l * ph / 24, H * 0.0062, l % 8 === 0 ? "#3a3440" : "#6e6860", l % 8 === 7 ? 0.45 : 0);
+  const y3 = py + ph + H * 0.045;
+  g.fillStyle = INKC; g.fillRect(W * 0.04, y3 - H * 0.006, W * 0.92, H * 0.003);
+  g.font = `900 ${H * 0.026}px ${FONT}`; g.fillText("RACING RESULTS", W * 0.05, y3);
+  for (let l = 0; l < 9; l++) { const y = y3 + H * 0.04 + l * H * 0.0165; newsprint(g, r, W * 0.05, W * 0.2, y, H * 0.0062, "#55504a"); for (const x of [0.23, 0.27, 0.31]) { g.fillStyle = "#55504a"; g.fillRect(W * x, y, W * 0.022, H * 0.0062); } }
+  for (let c = 0; c < 2; c++) for (let l = 0; l < 11; l++) newsprint(g, r, W * (0.37 + c * 0.2) + (l % 6 === 0 ? W * 0.015 : 0), W * (0.37 + c * 0.2) + W * 0.175, y3 + l * H * 0.0165 + H * 0.004, H * 0.0062, "#6e6860", l % 6 === 5 ? 0.4 : 0);
+  // the advertisement: a hat shop
+  const ax = W * 0.77, ay = y3, aw = W * 0.185, ah = H * 0.19;
+  g.strokeStyle = INKC; g.lineWidth = Math.max(2, W * 0.005); g.strokeRect(ax, ay, aw, ah);
+  g.fillStyle = INKC; g.textAlign = "center"; g.font = `900 ${H * 0.036}px ${FONT}`; g.fillText("HATS", ax + aw / 2, ay + ah * 0.06);
+  g.beginPath(); g.ellipse(ax + aw / 2, ay + ah * 0.56, aw * 0.36, ah * 0.07, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(ax + aw * 0.3, ay + ah * 0.34, aw * 0.4, ah * 0.22, aw * 0.06); g.fill();
+  g.font = `900 ${H * 0.03}px ${FONT}`; g.fillText("$3.95", ax + aw / 2, ay + ah * 0.66); g.font = `${H * 0.014}px ${FONT}`; g.fillText("for every head", ax + aw / 2, ay + ah * 0.86);
+  { const f = g.createLinearGradient(0, H * 0.49, 0, H * 0.53); f.addColorStop(0, "rgba(60,50,40,0)"); f.addColorStop(0.5, "rgba(60,50,40,0.2)"); f.addColorStop(1, "rgba(60,50,40,0)"); g.fillStyle = f; g.fillRect(0, H * 0.49, W, H * 0.04); }
 };
 /** the open tabloid held at the edges: the front page facing +z (w x h), the back page behind it, folded edges */
 export const tabloid = (k: K, w = 0.46, h = 0.6) => {
-  k.card(w, h, paintTabloid, [0, 0, 0.004], { lit: true, ink: true, px: 700 });
-  k.card(w, h, (g, W, H) => { g.fillStyle = "#e3ddcf"; g.fillRect(0, 0, W, H); g.fillStyle = "#8a8478"; for (let c = 0; c < 4; c++) for (let l = 0; l < 30; l++) g.fillRect(W * (0.05 + c * 0.235), H * (0.06 + l * 0.03), W * 0.2, H * 0.008); }, [0, 0, -0.004], { ry: Math.PI, lit: true, ink: true, px: 300 });
+  k.card(w, h, paintTabloid, [0, 0, 0.004], { lit: true, ink: true, px: 1500 });
+  k.card(w, h, paintTabloidBack, [0, 0, -0.004], { ry: Math.PI, lit: true, ink: true, px: 1200 });
 };
 /** a leather strap hanging from the rail: a strap down to a loop (the loop's bottom at the origin) */
 export const strap = (k: K, len = 0.3) => {
@@ -262,11 +333,13 @@ export const signInSheet = (k: K, o: { signed?: boolean } = {}) => {
     const PEN = "#55555e";
     pencilLine(g, "Friday  Feb. 17", x0 + w * 0.1, y0 + h * 0.085, h * 0.05, PEN, 0.9, 401);
     g.strokeStyle = PEN; g.globalAlpha = 0.6; g.lineWidth = h * 0.003; g.beginPath(); g.moveTo(x0 + w * 0.09, y0 + h * 0.1); g.quadraticCurveTo(x0 + w * 0.35, y0 + h * 0.106, x0 + w * 0.6, y0 + h * 0.098); g.stroke(); g.globalAlpha = 1;
-    const names = ["J. Hale", "R. Okun", "M. Byrne", "T. Fiore", "E. Carr", "D. Weiss", "L. Marsh", "A. Pirro", "S. Kaye", "B. Dunn"];
-    const row = (i: number) => y0 + h * (0.17 + i * 0.066);
-    names.forEach((nm, i) => pencilLine(g, nm, x0 + w * (0.1 + 0.025 * ((i * 5) % 3)), row(i), h * (0.042 + 0.005 * ((i * 3) % 3)), PEN, 0.78 + 0.12 * ((i * 7) % 3) / 2, 410 + i));
+    // (round 1 note 14: the sheet is numbered, twelve names before hers; she signs the name she was born with, and
+    // that is the name the voice upstairs calls: "Number thirteen! Norma Jeane!")
+    const names = ["J. Hale", "R. Okun", "M. Byrne", "T. Fiore", "E. Carr", "D. Weiss", "L. Marsh", "A. Pirro", "S. Kaye", "B. Dunn", "G. Lund", "P. Novak"];
+    const row = (i: number) => y0 + h * (0.165 + i * 0.0585);
+    names.forEach((nm, i) => pencilLine(g, `${i + 1}. ${nm}`, x0 + w * (0.08 + 0.02 * ((i * 5) % 3)), row(i), h * (0.039 + 0.004 * ((i * 3) % 3)), PEN, 0.78 + 0.12 * ((i * 7) % 3) / 2, 410 + i));
     // her entry: very faint, slightly shaky, light grey
-    if (o.signed !== false) pencilLine(g, "Marilyn Monroe", x0 + w * 0.11, row(10), h * 0.043, "#8e8e96", 0.5, 431, 0.85);
+    if (o.signed !== false) pencilLine(g, "13. Norma Jeane", x0 + w * 0.085, row(12), h * 0.041, "#8e8e96", 0.55, 431, 0.85);
     g.restore();
     // the paper's edge, thin
     g.strokeStyle = "rgba(60,50,40,0.55)"; g.lineWidth = Math.max(1, px * 0.0012); g.strokeRect(x0, y0, w, h);
