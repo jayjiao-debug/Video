@@ -1,5 +1,5 @@
 {
- "id": "thanks-demo-01",
+ "id": "thanks-final-01",
  "own_branch": true,
  "model_prefs": [
   "eleven_v4"
@@ -7,250 +7,138 @@
  "items": [
   {
    "type": "dialogue",
-   "name": "ty_A",
+   "name": "qin01_s4242",
    "lang": "zh",
    "seed": 4242,
    "lines": [
     {
-     "text": "[flat, dry, deadpan] 这话我没有说过。",
-     "voice": {
-      "voice_id": "ljGjaiU0wAV9gLkUfavZ",
-      "name": "LuXun K1 (film)"
-     }
-    },
-    {
-     "text": "[whispers] 嘘——",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[softly, a little mysterious] 今天，不采访你们。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[offended, imperious] 不拍朕，拍谁？",
+     "text": "[gruff, a little embarrassed] 拍好看点。",
      "voice": {
       "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
       "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
       "name": "Haoran"
      }
-    },
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "qin01_s7171",
+   "lang": "zh",
+   "seed": 7171,
+   "lines": [
     {
-     "text": "[warm, gentle] 你的一天，有1440分钟。",
+     "text": "[gruff, a little embarrassed] 拍好看点。",
      "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm, sincere] 其中有几分钟，是留给我们的。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
+      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
+      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
+      "name": "Haoran"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "ty_B",
+   "name": "libai02_s4242",
    "lang": "zh",
    "seed": 4242,
    "lines": [
     {
-     "text": "[curious, playful] 你们最好奇什么？",
+     "text": "[very pleased with himself] 早上喝的，叫早酒。",
      "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[teasing, a small laugh] ……保密。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[curious] 你们还发现了什么？",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[caught out, laughing softly] 被你们发现了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm, curious] 你们想看我采访谁？",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[proud, happy] 采访过了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[happy] 也采访过了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[amused, touched] 第七次了。我都看到了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[softer, a little sad] 可我就一个人，真的拍不过来。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[sincere, quiet] 对不起。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[gentle, determined] 你们点的人，我一个一个慢慢拍。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
+      "owner": "58791ad7bc6d818a68e8981ab4ccea600a45458a5e4c8c1d032528f2b8c3e6a1",
+      "voice_id": "mZc8T5doZrU7OCI71i3M",
+      "name": "HanBaba"
      }
     }
    ]
   },
   {
    "type": "dialogue",
-   "name": "ty_C",
+   "name": "libai02_s7171",
+   "lang": "zh",
+   "seed": 7171,
+   "lines": [
+    {
+     "text": "[very pleased with himself] 早上喝的，叫早酒。",
+     "voice": {
+      "owner": "58791ad7bc6d818a68e8981ab4ccea600a45458a5e4c8c1d032528f2b8c3e6a1",
+      "voice_id": "mZc8T5doZrU7OCI71i3M",
+      "name": "HanBaba"
+     }
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "daiyu25_s4242",
    "lang": "zh",
    "seed": 4242,
    "lines": [
-    {
-     "text": "[quiet, tender] 他们每一位，我只陪了一天。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[tender, grateful] 一路陪着我的，是你们。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm, a little excited] 我们快到10万了。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[amused, fond] 你们老说要给我买电池。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm, shy] 这次换我，送你们一份小礼物。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
     {
      "text": "[cool, raising an eyebrow, a little sardonic] 是单送我一人的，还是别人都有呢？",
      "voice": {
-      "voice_id": "APSIkVZudNbPAwyPoeVO",
-      "name": "zh-Sage"
+      "voice_id": "Dx0qIfXI6Yba6DkPrXr7",
+      "name": "Daiyu H3 (film)"
      }
-    },
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "daiyu25_s7171",
+   "lang": "zh",
+   "seed": 7171,
+   "lines": [
     {
-     "text": "[caught, hesitant] ……还真不是人人都有。",
+     "text": "[cool, raising an eyebrow, a little sardonic] 是单送我一人的，还是别人都有呢？",
      "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
+      "voice_id": "Dx0qIfXI6Yba6DkPrXr7",
+      "name": "Daiyu H3 (film)"
      }
-    },
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "romeo36_s4242",
+   "lang": "en",
+   "seed": 4242,
+   "lines": [
     {
-     "text": "[apologetic] 一共只做了150个。",
+     "text": "[awestruck, breathless] Did my heart love till now?",
      "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
+      "owner": "89befade7c13aab22ca8c36dfb1892f659fd750058462eeed6b05ab238204d74",
+      "voice_id": "kmSVBPu7loj4ayNinwWM",
+      "name": "Archie"
      }
-    },
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "romeo36_s7171",
+   "lang": "en",
+   "seed": 7171,
+   "lines": [
     {
-     "text": "[sincere, apologetic] 没法每个人都送到，又要说对不起了。",
+     "text": "[awestruck, breathless] Did my heart love till now?",
      "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
+      "owner": "89befade7c13aab22ca8c36dfb1892f659fd750058462eeed6b05ab238204d74",
+      "voice_id": "kmSVBPu7loj4ayNinwWM",
+      "name": "Archie"
      }
-    },
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "name": "rep29_s4242",
+   "lang": "zh",
+   "seed": 4242,
+   "lines": [
     {
-     "text": "[warm, inviting] 如果你一直在评论区陪着我们，",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm] 想要一个的话，私信我就好。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[warm, reassuring] 国内包邮，你一分钱都不用花。",
+     "text": "[warm, sincere] 我会挑一些一直在支持我的老粉。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -261,64 +149,16 @@
   },
   {
    "type": "dialogue",
-   "name": "ty_D",
+   "name": "rep29_s7171",
    "lang": "zh",
-   "seed": 4242,
+   "seed": 7171,
    "lines": [
     {
-     "text": "[whispers, playful] 还有一个小秘密。",
+     "text": "[warm, sincere] 我会挑一些一直在支持我的老粉。",
      "voice": {
       "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
       "voice_id": "I23uc91tu5zY2PA1tKEN",
       "name": "Lin"
-     }
-    },
-    {
-     "text": "[softly] 罗密欧和朱丽叶，有十对会拆开寄。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[softly, romantic] 分别寄给两个陌生人，编号一模一样。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[dreamy, tender] 如果你收到14号罗密欧，在某个地方，就有一个人拿着14号朱丽叶。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[quiet, fading] 最后这点电，留给这句话。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[tender, heartfelt] 谢谢你。10万那天见。",
-     "voice": {
-      "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-      "voice_id": "I23uc91tu5zY2PA1tKEN",
-      "name": "Lin"
-     }
-    },
-    {
-     "text": "[proud, booming] 拍好看——",
-     "voice": {
-      "owner": "adc9f3ee76562072a32fad7d72edc6b3e523b1628c749f160e836396cd54ef0e",
-      "voice_id": "pU9NaAwkoR3v0Mrg3uKz",
-      "name": "Haoran"
      }
     }
    ]
