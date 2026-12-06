@@ -78,8 +78,8 @@ beds = [
     {"label": "C the stairwell's air", "clip": "amb_hall", "at": at(Cb["INSIDE"]), "until": ["C", "to", 0.0], "fade": 0.5, "fade_out": 0.3, "gain": G["stairwell"], "lp": [1500]},
     # (round 1 note 14) the door upstairs opens on the room: its noise comes down the stairs while the name is called;
     # the door swings to and stays ajar (the room thin behind it); at the end she goes up into it
-    {"label": "C the room upstairs, through the open door", "clip": "amb_murmur", "loop": True, "at": at(Cb["DOOR"]), "until": at(Cb["c07b"] - 2), "fade": 0.45, "fade_out": 0.12, "gain": G["room_up"] + 9, "lp": [1800]},
-    {"label": "C ...it quietens for the name", "clip": "amb_murmur", "loop": True, "in": 1.2, "at": at(Cb["c07b"] - 3), "until": at(Cb["SHUT"] + 3), "fade": 0.12, "fade_out": 0.25, "gain": G["room_up"], "lp": [1800]},
+    {"label": "C the room upstairs, through the open door", "clip": "amb_murmur", "loop": True, "at": at(Cb["DOOR"]), "until": at(Cb["c07b"] - 2), "fade": 0.45, "fade_out": 0.12, "gain": G["room_up"] + 12, "lp": [1800]},
+    {"label": "C ...it quietens for the name", "clip": "amb_murmur", "loop": True, "in": 1.2, "at": at(Cb["c07b"] - 3), "until": at(Cb["SHUT"] + 3), "fade": 0.12, "fade_out": 0.25, "gain": G["room_up"] - 4, "lp": [1800]},
     {"label": "C the room upstairs, the door ajar", "clip": "amb_murmur", "loop": True, "in": 1.7, "at": at(Cb["SHUT"]), "until": at(Cb["GOUP"]), "fade": 0.15, "fade_out": 0.5, "gain": G["room_up"] - 9, "lp": [900]},
     {"label": "C the room upstairs: she goes up into it", "clip": "amb_murmur", "loop": True, "in": 0.6, "at": at(Cb["GOUP"]), "until": ["C", "to", 0.0], "fade": 0.6, "fade_out": 0.1, "gain": G["room_up"] + 5, "lp": [2600]},
     # D

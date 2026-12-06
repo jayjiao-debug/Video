@@ -254,8 +254,10 @@ export const SEG: Segment = {
       // the back of a hand across her brow (round 1 note 23: the sweat): her right from its own temple to the middle of
       // her brow; then her left across its side, where the drop is (each hand on its own side: an arm across her face
       // read as a hand on her nose)
-      { const k = win(f, WIPE, WIPE + 14, 5, 5); if (k > 0.01) { right = [rel(pe, fc, mix(-0.16, 0.02, smooth((f - WIPE - 5) / 5)), 1.13, 0.17), k]; inFront = [k > 0.3, false]; } }
-      { const k = win(f, WIPE2, WIPE2 + 14, 5, 5); if (k > 0.01) { left = [rel(pe, fc, mix(0.17, -0.01, smooth((f - WIPE2 - 5) / 5)), 1.13, 0.16), k]; inFront = [false, k > 0.3]; } }
+      // (her arms are short: the hand reaches the height of her eyes; she bows her head into it, so it is her brow it
+      // goes across: st.lookDown below)
+      { const k = win(f, WIPE, WIPE + 14, 5, 5); if (k > 0.01) { right = [rel(pe, fc, mix(-0.16, 0.02, smooth((f - WIPE - 5) / 5)), 1.08, 0.2), k]; inFront = [k > 0.3, false]; } }
+      { const k = win(f, WIPE2, WIPE2 + 14, 5, 5); if (k > 0.01) { left = [rel(pe, fc, mix(0.17, -0.01, smooth((f - WIPE2 - 5) / 5)), 1.08, 0.19), k]; inFront = [false, k > 0.3]; } }
       // on her feet: both palms down her cheeks (her hands come up together in front of her, by way of her chin, and
       // go down the same way)
       const fw = win(f, FACEWIPE, FACEWIPED, 7, 8);
@@ -291,7 +293,7 @@ export const SEG: Segment = {
     const tilt = 4.5 * (win(f, LAUGH, HEARS, 6, 8) + smooth((f - SMILE + 6) / 8));                        // the crooked smile: her head a little to one side
     if (!gold) {
       st.lookDown =
-        f < e03 - 6 ? 13 * (1 - 0.6 * win(f, x02 - 28, x02 + 6, 8, 8))                                    // her eyes on the step; up at us for a second: you saw it
+        f < e03 - 6 ? 13 * (1 - 0.6 * win(f, x02 - 28, x02 + 6, 8, 8)) + 15 * (win(f, WIPE, WIPE + 14, 4, 5) + win(f, WIPE2, WIPE2 + 14, 4, 5))   // her eyes on the step (her head bowed into each wipe); up at us for a second: you saw it
           : f < e04 + 40 ? 9 * (1 - smooth((f - e04 - 28) / 12))                                           // "…I knew it.": away
             : f < SEES ? 9 * win(f, TAKES, SEES + 4, 8, 8)                                                 // she takes it in
               : f < STAND ? 0

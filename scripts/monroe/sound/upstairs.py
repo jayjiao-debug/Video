@@ -15,7 +15,7 @@ t0, t1 = T["C07b"]["start"] - 0.03, min(T["C07b"]["end"] + 0.9, nxt - 0.05)
 i0, i1 = int(t0 * SR), int(t1 * SR)
 seg = y[i0:i1].copy()
 p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-af", "highpass=f=300:poles=2,lowpass=f=3000:poles=2,aecho=0.9:0.6:65|150:0.34|0.2,volume=-2dB",
+                    "-af", "highpass=f=300:poles=2,lowpass=f=3000:poles=2,aecho=0.9:0.6:65|150:0.34|0.2,volume=1dB",
                     "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=seg.tobytes(), capture_output=True, check=True)
 wet = np.frombuffer(p.stdout, np.float32)[: len(seg)]
 wet = np.pad(wet, (0, len(seg) - len(wet)))
