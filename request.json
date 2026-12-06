@@ -1,5 +1,5 @@
 {
-  "id": "thanks-v3-02",
+  "id": "thanks-v3-03",
   "own_branch": true,
   "model_prefs": [
     "eleven_v4"
@@ -7,12 +7,12 @@
   "items": [
     {
       "type": "dialogue",
-      "name": "rep26b_s4242",
+      "name": "rep27c_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。",
+          "text": "[warm, a little playful, letting you in on a secret] 一共做了一百五十个，还偷偷藏了几个隐藏款。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -23,76 +23,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep26b_s7171",
+      "name": "rep27c_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep27b_s4242",
-      "lang": "zh",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[apologetic, gentle] 一共做了一百四十个。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep27b_s7171",
-      "lang": "zh",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[apologetic, gentle] 一共做了一百四十个。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep33b_s4242",
-      "lang": "zh",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep33b_s7171",
-      "lang": "zh",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。",
+          "text": "[warm, a little playful, letting you in on a secret] 一共做了一百五十个，还偷偷藏了几个隐藏款。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
