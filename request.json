@@ -1,5 +1,5 @@
 {
-  "id": "thanks-v3-01",
+  "id": "thanks-v3-02",
   "own_branch": true,
   "model_prefs": [
     "eleven_v4"
@@ -7,12 +7,12 @@
   "items": [
     {
       "type": "dialogue",
-      "name": "rep08_s4242",
+      "name": "rep26b_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[warm, sincere] 谢谢你愿意把几分钟留给我们。",
+          "text": "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -23,12 +23,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep08_s7171",
+      "name": "rep26b_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[warm, sincere] 谢谢你愿意把几分钟留给我们。",
+          "text": "[sincere, a little apologetic] 我也想每个人都有，但是财力有限。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -39,44 +39,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep12_s4242",
-      "lang": "zh",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[caught out, a small laugh] 被你们发现了。电用完，这条视频就结束了。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep12_s7171",
-      "lang": "zh",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[caught out, a small laugh] 被你们发现了。电用完，这条视频就结束了。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep16_s4242",
+      "name": "rep27b_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[gently amused, fond] 七次了。我都有看到。",
+          "text": "[apologetic, gentle] 一共做了一百四十个。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -87,12 +55,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep16_s7171",
+      "name": "rep27b_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[gently amused, fond] 七次了。我都有看到。",
+          "text": "[apologetic, gentle] 一共做了一百四十个。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -103,12 +71,12 @@
     },
     {
       "type": "dialogue",
-      "name": "rep26_s4242",
+      "name": "rep33b_s4242",
       "lang": "zh",
       "seed": 4242,
       "lines": [
         {
-          "text": "[sincere, a little sorry] 我也想人人都有啊。",
+          "text": "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
@@ -119,176 +87,16 @@
     },
     {
       "type": "dialogue",
-      "name": "rep26_s7171",
+      "name": "rep33b_s7171",
       "lang": "zh",
       "seed": 7171,
       "lines": [
         {
-          "text": "[sincere, a little sorry] 我也想人人都有啊。",
+          "text": "[softly] 罗密欧和朱丽叶，每一对都会拆开寄。",
           "voice": {
             "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
             "voice_id": "I23uc91tu5zY2PA1tKEN",
             "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep38_s4242",
-      "lang": "zh",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[tender, grateful, quiet] 谢谢你一路的陪伴。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "rep38_s7171",
-      "lang": "zh",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[tender, grateful, quiet] 谢谢你一路的陪伴。",
-          "voice": {
-            "owner": "8ef98e23c1198e4a1eddd0480344160e4f2dce44147dfc18c034756c42071e4a",
-            "voice_id": "I23uc91tu5zY2PA1tKEN",
-            "name": "Lin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_juliet_s4242",
-      "lang": "en",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[playful, scolding] O, swear not by the moon!",
-          "voice": {
-            "owner": "76c9cb1aa5bde66e61587de2b16dd92ca167852393360a9c1f7e567f229a31b4",
-            "voice_id": "rCmVtv8cYU60uhlsOo1M",
-            "name": "Ana"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_juliet_s7171",
-      "lang": "en",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[playful, scolding] O, swear not by the moon!",
-          "voice": {
-            "owner": "76c9cb1aa5bde66e61587de2b16dd92ca167852393360a9c1f7e567f229a31b4",
-            "voice_id": "rCmVtv8cYU60uhlsOo1M",
-            "name": "Ana"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_newton_s4242",
-      "lang": "en",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[startled, excited] An apple!",
-          "voice": {
-            "owner": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
-            "voice_id": "L1aJrPa7pLJEyYlh3Ilq",
-            "name": "Oliver"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_newton_s7171",
-      "lang": "en",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[startled, excited] An apple!",
-          "voice": {
-            "owner": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
-            "voice_id": "L1aJrPa7pLJEyYlh3Ilq",
-            "name": "Oliver"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_sherlock_s4242",
-      "lang": "en",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[dry, superior] I never guess.",
-          "voice": {
-            "owner": "a72a436938f959ab051e6a27b035db67a4b75945b4d6e8c86ed40e6e946a2e11",
-            "voice_id": "6sFKzaJr574YWVu4UuJF",
-            "name": "Cornelius"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_sherlock_s7171",
-      "lang": "en",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[dry, superior] I never guess.",
-          "voice": {
-            "owner": "a72a436938f959ab051e6a27b035db67a4b75945b4d6e8c86ed40e6e946a2e11",
-            "voice_id": "6sFKzaJr574YWVu4UuJF",
-            "name": "Cornelius"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_dracula_s4242",
-      "lang": "en",
-      "seed": 4242,
-      "lines": [
-        {
-          "text": "[low, suspicious] Hmm?",
-          "voice": {
-            "owner": "34c483aaa9f266050bb548d8a3495b18c266f138401947fae23df13770cb6f7b",
-            "voice_id": "0lp4RIz96WD1RUtvEu3Q",
-            "name": "Grandfather"
-          }
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "name": "ch_dracula_s7171",
-      "lang": "en",
-      "seed": 7171,
-      "lines": [
-        {
-          "text": "[low, suspicious] Hmm?",
-          "voice": {
-            "owner": "34c483aaa9f266050bb548d8a3495b18c266f138401947fae23df13770cb6f7b",
-            "voice_id": "0lp4RIz96WD1RUtvEu3Q",
-            "name": "Grandfather"
           }
         }
       ]
